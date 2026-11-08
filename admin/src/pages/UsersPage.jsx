@@ -146,86 +146,86 @@ export default function UsersPage() {
   return (
     <div className="space-y-6 max-w-7xl">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-            <Users className="w-7 h-7 text-primary-600" />
-            <span>Registered Customers &amp; Users</span>
+          <h1 className="text-2xl font-bold text-white flex items-center gap-2.5">
+            <Users className="w-6 h-6 text-amber-400" />
+            <span>Customers &amp; Users</span>
           </h1>
-          <p className="text-slate-500 text-sm mt-1">
-            Authoritative directory separating free shopping accounts from active VIP membership holders.
+          <p className="text-slate-400 text-sm mt-0.5">
+            Directory separating free shopping accounts from active VIP membership holders.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <Link to="/memberships">
-            <Button variant="outline" rightIcon={<ShieldCheck className="w-4 h-4 text-amber-600" />}>
-              VIP Memberships Console
+            <Button variant="outline" size="sm" rightIcon={<ShieldCheck className="w-3.5 h-3.5 text-amber-400" />}>
+              VIP Memberships
             </Button>
           </Link>
-          <Button variant="ghost" onClick={fetchUsers} disabled={loading}>
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+          <Button variant="secondary" size="sm" onClick={fetchUsers} disabled={loading}>
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           </Button>
         </div>
       </div>
 
       {/* KPI Stats Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-            <Users className="w-6 h-6" />
+        <Card className="p-4 border-slate-800 bg-[#111827] flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center shrink-0">
+            <Users className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-2xl font-extrabold text-slate-900">{stats.total_users}</div>
-            <div className="text-xs font-medium text-slate-500">Total Registered</div>
+            <div className="text-2xl font-bold text-white">{stats.total_users}</div>
+            <div className="text-xs text-slate-400 font-medium">Total Registered</div>
           </div>
-        </div>
+        </Card>
 
-        <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-            <ShoppingBag className="w-6 h-6" />
+        <Card className="p-4 border-slate-800 bg-[#111827] flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+            <ShoppingBag className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-2xl font-extrabold text-slate-900">{stats.total_normal}</div>
-            <div className="text-xs font-medium text-slate-500">Normal Users (Free)</div>
+            <div className="text-2xl font-bold text-white">{stats.total_normal}</div>
+            <div className="text-xs text-slate-400 font-medium">Normal Users (Free)</div>
           </div>
-        </div>
+        </Card>
 
-        <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-            <Crown className="w-6 h-6" />
+        <Card className="p-4 border-slate-800 bg-[#111827] flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+            <Crown className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-2xl font-extrabold text-amber-600">{stats.total_members}</div>
-            <div className="text-xs font-medium text-slate-500">VIP Athlete Members</div>
+            <div className="text-2xl font-bold text-amber-400">{stats.total_members}</div>
+            <div className="text-xs text-slate-400 font-medium">VIP Athlete Members</div>
           </div>
-        </div>
+        </Card>
 
-        <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-            <TrendingUp className="w-6 h-6" />
+        <Card className="p-4 border-slate-800 bg-[#111827] flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center shrink-0">
+            <TrendingUp className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-2xl font-extrabold text-purple-600">{stats.new_7d}</div>
-            <div className="text-xs font-medium text-slate-500">Joined Last 7 Days</div>
+            <div className="text-2xl font-bold text-purple-400">{stats.new_7d}</div>
+            <div className="text-xs text-slate-400 font-medium">Joined Last 7 Days</div>
           </div>
-        </div>
+        </Card>
       </div>
 
       {/* Filter Tabs and Search Toolbar */}
-      <Card className="p-4 sm:p-5">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <Card className="p-4 border-slate-800 bg-[#111827]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Account Type Tabs */}
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200/60 w-fit">
+          <div className="flex items-center gap-1.5 p-1 rounded-lg bg-[#0b0f19] border border-slate-800 w-fit">
             <button
               type="button"
               onClick={() => {
                 setAccountType('');
                 setPage(1);
               }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                 accountType === ''
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-amber-500 text-slate-950 font-semibold'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               All Users ({stats.total_users})
@@ -236,14 +236,14 @@ export default function UsersPage() {
                 setAccountType('NORMAL');
                 setPage(1);
               }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer ${
                 accountType === 'NORMAL'
-                  ? 'bg-emerald-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-amber-500 text-slate-950 font-semibold'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               <ShoppingBag className="w-3.5 h-3.5" />
-              <span>Normal Users ({stats.total_normal})</span>
+              <span>Normal ({stats.total_normal})</span>
             </button>
             <button
               type="button"
@@ -251,14 +251,14 @@ export default function UsersPage() {
                 setAccountType('MEMBER');
                 setPage(1);
               }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer ${
                 accountType === 'MEMBER'
-                  ? 'bg-amber-500 text-slate-950 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-amber-500 text-slate-950 font-semibold'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               <Crown className="w-3.5 h-3.5" />
-              <span>VIP Members ({stats.total_members})</span>
+              <span>VIP ({stats.total_members})</span>
             </button>
           </div>
 
@@ -267,12 +267,12 @@ export default function UsersPage() {
             <div className="relative flex-1">
               <input
                 type="text"
-                placeholder="Search name, mobile, email, or referral code..."
+                placeholder="Search name, mobile, email..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-slate-300 bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
               />
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-2.5" />
             </div>
 
             <select
@@ -281,14 +281,14 @@ export default function UsersPage() {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="py-2 px-3 text-xs rounded-xl border border-slate-300 bg-white text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="py-1.5 px-3 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
             >
               <option value="">All Statuses</option>
-              <option value="ACTIVE">Active Only</option>
-              <option value="SUSPENDED">Suspended Only</option>
+              <option value="ACTIVE">Active</option>
+              <option value="SUSPENDED">Suspended</option>
             </select>
 
-            <Button type="submit" variant="primary" size="sm">
+            <Button type="submit" variant="secondary" size="sm">
               Search
             </Button>
           </form>

@@ -495,31 +495,34 @@ export default function ProductsPage() {
   return (
     <div className="space-y-6 max-w-7xl">
       {/* Header and Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-            <Package className="w-7 h-7 text-primary-600" /> Catalog & Product Management
+          <h1 className="text-2xl font-bold text-white flex items-center gap-2.5">
+            <Package className="w-6 h-6 text-amber-400" />
+            <span>Products &amp; Store</span>
           </h1>
-          <p className="text-slate-500 text-sm mt-1">
-            Authoritative store inventory: prices, member discounts, stock levels, and media synced with MongoDB.
+          <p className="text-slate-400 text-sm mt-0.5">
+            Store inventory, sports gear, pricing, member discounts, and stock levels.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           {activeTab === 'products' ? (
             <Button
               variant="primary"
+              size="sm"
               onClick={openCreateProductModal}
               leftIcon={<Plus className="w-4 h-4" />}
             >
-              Add New Product
+              Add Product
             </Button>
           ) : (
             <Button
               variant="primary"
+              size="sm"
               onClick={openCreateCatModal}
               leftIcon={<Plus className="w-4 h-4" />}
             >
-              Add New Category
+              Add Category
             </Button>
           )}
         </div>

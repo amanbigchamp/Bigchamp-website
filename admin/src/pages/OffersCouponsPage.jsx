@@ -283,18 +283,19 @@ export default function OffersCouponsPage() {
   return (
     <div className="space-y-6 max-w-7xl">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-            <Tag className="w-7 h-7 text-primary-600" /> Offers & Coupons Management
+          <h1 className="text-2xl font-bold text-white flex items-center gap-2.5">
+            <Tag className="w-6 h-6 text-emerald-400" />
+            <span>Offers &amp; Coupons</span>
           </h1>
-          <p className="text-slate-500 text-sm mt-1">
-            Authoritative promotional vouchers, percentage and flat discounts, eligibility rules, and usage ceilings.
+          <p className="text-slate-400 text-sm mt-0.5">
+            Promotional vouchers, percentage and flat discounts, and usage limits.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <Button variant="primary" onClick={openCreateModal} leftIcon={<Plus className="w-4 h-4" />}>
-            Create New Offer
+        <div className="flex items-center gap-2.5">
+          <Button variant="primary" size="sm" onClick={openCreateModal} leftIcon={<Plus className="w-4 h-4" />}>
+            Create Offer
           </Button>
         </div>
       </div>

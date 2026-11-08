@@ -3,6 +3,7 @@ import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { Input } from '../components/ui/Input';
+import { Building2, Search, RefreshCw, Plus, CheckCircle2, AlertCircle, X } from 'lucide-react';
 import { get, patch, post } from '../services/api';
 
 export default function PartnersPage() {
@@ -83,9 +84,9 @@ export default function PartnersPage() {
     setActionLoading(true);
     try {
       const amtPaise = Math.round(parseFloat(settleAmount) * 100);
-      await post(`/partners/admin/${selectedPartner.id}/settlement`, {
-        amount_paise: amtPaise,
-        payment_reference: settleRef,
+      await post(`/partners/admin/${selectedPartner.id}/settle`, {
+        settlement_amount_paise: amtPaise,
+        payout_reference: settleRef || undefined,
         notes: settleNotes || undefined,
       });
       setFeedbackMsg({ type: 'success', text: `Settlement of ₹${settleAmount} recorded successfully!` });
@@ -127,7 +128,7 @@ export default function PartnersPage() {
       case 'REJECTED':
         return <Badge variant="danger">Rejected</Badge>;
       case 'SUSPENDED':
-        return <Badge variant="neutral">Suspended</Badge>;
+        return <Badge variant="default">Suspended</Badge>;
       default:
         return <Badge variant="default">{status}</Badge>;
     }
@@ -136,15 +137,24 @@ export default function PartnersPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">Offline Partners & Ecosystem</h1>
-          <p className="text-slate-500 text-sm mt-1">
+          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
+            <Building2 className="w-6 h-6 text-amber-400" />
+            <span>Partners &amp; Facilities</span>
+          </h1>
+          <p className="text-slate-400 text-sm mt-0.5">
             Manage partner sports hostels, dormitories, physio clinics, commissions, and payouts.
           </p>
         </div>
-        <div className="flex items-center gap-3">
-          <Button variant="outline" onClick={fetchPartners} disabled={loading}>
+        <div className="flex items-center gap-2.5">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={fetchPartners}
+            disabled={loading}
+            leftIcon={<RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />}
+          >
             Refresh
           </Button>
         </div>
@@ -152,46 +162,49 @@ export default function PartnersPage() {
 
       {feedbackMsg && (
         <div
-          className={`p-4 rounded-xl border text-sm flex justify-between items-center ${
+          className={`p-3.5 rounded-lg border text-xs font-medium flex justify-between items-center ${
             feedbackMsg.type === 'success'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-              : 'bg-rose-50 border-rose-200 text-rose-800'
+              ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-300'
+              : 'bg-rose-500/10 border-rose-500/20 text-rose-300'
           }`}
         >
           <span>{feedbackMsg.text}</span>
-          <button onClick={() => setFeedbackMsg(null)} className="font-bold text-xs ml-4">
-            DISMISS
+          <button onClick={() => setFeedbackMsg(null)} className="text-slate-400 hover:text-white ml-4">
+            <X className="w-4 h-4" />
           </button>
         </div>
       )}
 
       {/* Filter and Search Bar */}
-      <Card className="p-4 bg-white/70 backdrop-blur-sm shadow-sm border border-slate-200/80">
-        <div className="flex flex-col md:flex-row gap-4 justify-between items-center">
-          <div className="flex flex-wrap gap-2">
+      <Card className="p-4 border-slate-800 bg-[#111827]">
+        <div className="flex flex-col md:flex-row gap-3 justify-between items-center">
+          <div className="flex flex-wrap gap-1.5 w-full md:w-auto">
             {['', 'PENDING', 'ACTIVE', 'REJECTED', 'SUSPENDED'].map((st) => (
               <button
                 key={st}
                 onClick={() => setStatusFilter(st)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
                   statusFilter === st
-                    ? 'bg-slate-900 text-white shadow-sm'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'bg-amber-500 text-slate-950 font-semibold'
+                    : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-700/60'
                 }`}
               >
-                {st === '' ? 'ALL PARTNERS' : st}
+                {st === '' ? 'All Partners' : st}
               </button>
             ))}
           </div>
 
           <form onSubmit={handleSearchSubmit} className="flex gap-2 w-full md:w-auto">
-            <input
-              type="text"
-              placeholder="Search by name, city, email..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 w-full md:w-64"
-            />
+            <div className="relative w-full md:w-64">
+              <input
+                type="text"
+                placeholder="Search by name, city, email..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/30"
+              />
+              <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-2.5" />
+            </div>
             <Button type="submit" size="sm" variant="secondary">
               Search
             </Button>
@@ -200,21 +213,21 @@ export default function PartnersPage() {
       </Card>
 
       {/* Partners Table */}
-      <Card className="overflow-hidden shadow-sm border border-slate-200/80">
+      <Card className="overflow-hidden border-slate-800 bg-[#111827] p-0">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-slate-600">
-            <thead className="bg-slate-50 text-xs font-semibold text-slate-700 uppercase tracking-wider border-b border-slate-200">
+          <table className="w-full text-left text-xs text-slate-300">
+            <thead className="bg-[#0f172a] text-slate-400 font-semibold uppercase tracking-wider border-b border-slate-800">
               <tr>
-                <th className="px-6 py-3.5">Business Name</th>
-                <th className="px-6 py-3.5">Type & Location</th>
-                <th className="px-6 py-3.5">Contact</th>
-                <th className="px-6 py-3.5">Commission Rate</th>
-                <th className="px-6 py-3.5">Pending Payout</th>
-                <th className="px-6 py-3.5">Status</th>
-                <th className="px-6 py-3.5 text-right">Actions</th>
+                <th className="px-5 py-3">Business Name</th>
+                <th className="px-5 py-3">Type &amp; Location</th>
+                <th className="px-5 py-3">Contact</th>
+                <th className="px-5 py-3">Commission</th>
+                <th className="px-5 py-3">Pending Payout</th>
+                <th className="px-5 py-3">Status</th>
+                <th className="px-5 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
+            <tbody className="divide-y divide-slate-800">
               {loading ? (
                 <tr>
                   <td colSpan="7" className="px-6 py-12 text-center text-slate-400">
@@ -224,46 +237,50 @@ export default function PartnersPage() {
               ) : partners.length === 0 ? (
                 <tr>
                   <td colSpan="7" className="px-6 py-12 text-center text-slate-400">
-                    No partners found matching the selected filter.
+                    <Building2 className="w-8 h-8 text-slate-600 mx-auto mb-2" />
+                    <p className="text-sm font-medium text-slate-300">No partners found</p>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      {statusFilter ? `No partners with status "${statusFilter}"` : 'Partner registrations will appear here.'}
+                    </p>
                   </td>
                 </tr>
               ) : (
                 partners.map((p) => {
                   const pendingRupees = (p.pending_payout_paise || 0) / 100;
                   return (
-                    <tr key={p.id} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="px-6 py-4 font-semibold text-slate-900">
+                    <tr key={p.id} className="hover:bg-slate-800/40 transition-colors">
+                      <td className="px-5 py-3.5 font-medium text-white">
                         {p.business_name}
-                        <div className="text-xs font-normal text-slate-400 font-mono mt-0.5">{p.id}</div>
+                        <div className="text-[10px] text-slate-500 font-mono mt-0.5">{p.id}</div>
                       </td>
-                      <td className="px-6 py-4">
-                        <span className="font-medium text-slate-800">{p.business_type}</span>
-                        <div className="text-xs text-slate-500">
+                      <td className="px-5 py-3.5">
+                        <span className="font-medium text-slate-200">{p.business_type}</span>
+                        <div className="text-[11px] text-slate-400">
                           {p.city}, {p.state}
                         </div>
                       </td>
-                      <td className="px-6 py-4">
-                        <div className="text-slate-800 font-medium">{p.contact_person}</div>
-                        <div className="text-xs text-slate-500">{p.email}</div>
-                        <div className="text-xs text-slate-500">{p.phone}</div>
+                      <td className="px-5 py-3.5">
+                        <div className="text-slate-200 font-medium">{p.contact_person}</div>
+                        <div className="text-[11px] text-slate-400">{p.email}</div>
+                        <div className="text-[11px] text-slate-500">{p.phone}</div>
                       </td>
-                      <td className="px-6 py-4 font-mono font-medium text-slate-700">
-                        {p.commission_rate_percent}%
+                      <td className="px-5 py-3.5 font-mono text-slate-300">
+                        {p.commission_rate_percent !== undefined ? `${p.commission_rate_percent}%` : 'Standard'}
                       </td>
-                      <td className="px-6 py-4">
-                        <div className="font-bold text-slate-900 font-mono">₹{pendingRupees.toFixed(2)}</div>
-                        <div className="text-xs text-slate-400">
+                      <td className="px-5 py-3.5 font-medium">
+                        <span className="text-white font-mono">₹{pendingRupees.toFixed(2)}</span>
+                        <div className="text-[10px] text-slate-500">
                           Settled: ₹{((p.total_settled_paise || 0) / 100).toFixed(2)}
                         </div>
                       </td>
-                      <td className="px-6 py-4">{getStatusBadge(p.status)}</td>
-                      <td className="px-6 py-4 text-right space-x-2">
+                      <td className="px-5 py-3.5">{getStatusBadge(p.status)}</td>
+                      <td className="px-5 py-3.5 text-right space-x-1.5 whitespace-nowrap">
                         <Button
-                          size="xs"
+                          size="sm"
                           variant="outline"
                           onClick={() => {
                             setSelectedPartner(p);
-                            setTargetStatus(p.status);
+                            setTargetStatus(p.status || 'ACTIVE');
                             setCustomCommRate(p.commission_rate_percent || '');
                             setStatusModalOpen(true);
                           }}
@@ -271,27 +288,27 @@ export default function PartnersPage() {
                           Status
                         </Button>
                         <Button
-                          size="xs"
+                          size="sm"
                           variant="secondary"
                           onClick={() => {
                             setSelectedPartner(p);
-                            setSettleAmount(pendingRupees > 0 ? pendingRupees.toFixed(2) : '');
+                            setSettleAmount(pendingRupees > 0 ? pendingRupees.toString() : '');
                             setSettleModalOpen(true);
                           }}
-                          disabled={pendingRupees <= 0}
                         >
-                          Payout
+                          Settle
                         </Button>
                         <Button
-                          size="xs"
+                          size="sm"
                           variant="ghost"
                           onClick={() => {
                             setSelectedPartner(p);
-                            setBookingSourceId(`BKG-${Date.now().toString().slice(-6)}`);
+                            setBookingAmount('');
+                            setBookingSourceId('');
                             setCommModalOpen(true);
                           }}
                         >
-                          + Commission
+                          + Comm
                         </Button>
                       </td>
                     </tr>
@@ -303,188 +320,186 @@ export default function PartnersPage() {
         </div>
       </Card>
 
-      {/* Modal 1: Update Partner Status */}
-      {statusModalOpen && selectedPartner && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-          <Card className="max-w-md w-full p-6 bg-white space-y-4 shadow-xl">
-            <h3 className="text-lg font-bold text-slate-900">
-              Manage Partner Status: {selectedPartner.business_name}
-            </h3>
-            <form onSubmit={handleUpdateStatus} className="space-y-4 text-sm">
+      {/* Modals with Clean Dark Theme */}
+      {statusModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-[#111827] p-6 rounded-xl max-w-md w-full border border-slate-800 space-y-4">
+            <h3 className="font-semibold text-base text-white">Update Partner Status</h3>
+            <p className="text-xs text-slate-400">
+              Change verification status or override commission percentage for{' '}
+              <strong className="text-white">{selectedPartner?.business_name}</strong>.
+            </p>
+            <form onSubmit={handleUpdateStatus} className="space-y-3 pt-2">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Status</label>
+                <label className="block text-xs font-medium text-slate-300 mb-1">Status</label>
                 <select
                   value={targetStatus}
                   onChange={(e) => setTargetStatus(e.target.value)}
-                  className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-500 bg-white"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
                 >
                   <option value="ACTIVE">ACTIVE (Approved & Live)</option>
-                  <option value="PENDING">PENDING (Under Review)</option>
-                  <option value="REJECTED">REJECTED</option>
-                  <option value="SUSPENDED">SUSPENDED</option>
+                  <option value="PENDING">PENDING (Review Needed)</option>
+                  <option value="REJECTED">REJECTED (Declined)</option>
+                  <option value="SUSPENDED">SUSPENDED (Temporarily Blocked)</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">
-                  Commission Percentage (%)
+                <label className="block text-xs font-medium text-slate-300 mb-1">
+                  Custom Commission Rate (%)
                 </label>
-                <Input
+                <input
                   type="number"
-                  step="0.5"
-                  min="0"
-                  max="100"
+                  step="0.1"
+                  placeholder="Leave empty for category default"
                   value={customCommRate}
                   onChange={(e) => setCustomCommRate(e.target.value)}
-                  placeholder="e.g. 15.0"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Notes / Reason</label>
+                <label className="block text-xs font-medium text-slate-300 mb-1">Review Notes</label>
                 <textarea
-                  rows="3"
+                  rows="2"
+                  placeholder="Optional review reason or notes..."
                   value={statusNotes}
                   onChange={(e) => setStatusNotes(e.target.value)}
-                  placeholder="Operational notes or verification details..."
-                  className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-500 text-sm"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div className="flex justify-end gap-2 pt-2">
-                <Button type="button" variant="outline" onClick={() => setStatusModalOpen(false)}>
+                <Button type="button" variant="outline" size="sm" onClick={() => setStatusModalOpen(false)}>
                   Cancel
                 </Button>
-                <Button type="submit" disabled={actionLoading}>
-                  {actionLoading ? 'Saving...' : 'Save Status'}
+                <Button type="submit" size="sm" isLoading={actionLoading}>
+                  Save Status
                 </Button>
               </div>
             </form>
-          </Card>
+          </div>
         </div>
       )}
 
-      {/* Modal 2: Payout Settlement */}
-      {settleModalOpen && selectedPartner && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-          <Card className="max-w-md w-full p-6 bg-white space-y-4 shadow-xl">
-            <h3 className="text-lg font-bold text-slate-900">Record Payout Settlement</h3>
-            <p className="text-xs text-slate-500">
-              Partner: <span className="font-semibold text-slate-800">{selectedPartner.business_name}</span> |
-              Available Pending: <span className="font-bold text-amber-600 font-mono">₹{((selectedPartner.pending_payout_paise || 0) / 100).toFixed(2)}</span>
+      {settleModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-[#111827] p-6 rounded-xl max-w-md w-full border border-slate-800 space-y-4">
+            <h3 className="font-semibold text-base text-white">Execute Partner Settlement</h3>
+            <p className="text-xs text-slate-400">
+              Record bank transfer or UPI payout for{' '}
+              <strong className="text-white">{selectedPartner?.business_name}</strong>.
             </p>
-            <form onSubmit={handleExecuteSettlement} className="space-y-4 text-sm">
+            <form onSubmit={handleExecuteSettlement} className="space-y-3 pt-2">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">
-                  Settlement Amount (₹)
-                </label>
-                <Input
+                <label className="block text-xs font-medium text-slate-300 mb-1">Settlement Amount (₹) *</label>
+                <input
                   type="number"
                   step="0.01"
-                  min="1"
-                  max={(selectedPartner.pending_payout_paise || 0) / 100}
+                  required
+                  placeholder="e.g. 1500"
                   value={settleAmount}
                   onChange={(e) => setSettleAmount(e.target.value)}
-                  required
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">
-                  Bank / UPI / NEFT Transaction Reference
+                <label className="block text-xs font-medium text-slate-300 mb-1">
+                  Bank Reference / UTR Number
                 </label>
-                <Input
+                <input
                   type="text"
+                  placeholder="e.g. UTR12345678"
                   value={settleRef}
                   onChange={(e) => setSettleRef(e.target.value)}
-                  placeholder="e.g. UTR-20261025-998811"
-                  required
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Notes</label>
-                <Input
-                  type="text"
+                <label className="block text-xs font-medium text-slate-300 mb-1">Settlement Notes</label>
+                <textarea
+                  rows="2"
+                  placeholder="Transaction details..."
                   value={settleNotes}
                   onChange={(e) => setSettleNotes(e.target.value)}
-                  placeholder="Monthly settlement cycle..."
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div className="flex justify-end gap-2 pt-2">
-                <Button type="button" variant="outline" onClick={() => setSettleModalOpen(false)}>
+                <Button type="button" variant="outline" size="sm" onClick={() => setSettleModalOpen(false)}>
                   Cancel
                 </Button>
-                <Button type="submit" disabled={actionLoading}>
-                  {actionLoading ? 'Processing...' : 'Confirm Payout'}
+                <Button type="submit" size="sm" isLoading={actionLoading}>
+                  Record Settlement
                 </Button>
               </div>
             </form>
-          </Card>
+          </div>
         </div>
       )}
 
-      {/* Modal 3: Record Manual Commission */}
-      {commModalOpen && selectedPartner && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-          <Card className="max-w-md w-full p-6 bg-white space-y-4 shadow-xl">
-            <h3 className="text-lg font-bold text-slate-900">Record Transaction Commission</h3>
-            <p className="text-xs text-slate-500">
-              Partner: <span className="font-semibold text-slate-800">{selectedPartner.business_name}</span> (Rate: {selectedPartner.commission_rate_percent}%)
+      {commModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-[#111827] p-6 rounded-xl max-w-md w-full border border-slate-800 space-y-4">
+            <h3 className="font-semibold text-base text-white">Manual Commission Credit</h3>
+            <p className="text-xs text-slate-400">
+              Credit booking commission for{' '}
+              <strong className="text-white">{selectedPartner?.business_name}</strong>.
             </p>
-            <form onSubmit={handleRecordCommission} className="space-y-4 text-sm">
+            <form onSubmit={handleRecordCommission} className="space-y-3 pt-2">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Source Type</label>
+                <label className="block text-xs font-medium text-slate-300 mb-1">Booking Value (₹) *</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  required
+                  placeholder="e.g. 500"
+                  value={bookingAmount}
+                  onChange={(e) => setBookingAmount(e.target.value)}
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-slate-300 mb-1">
+                  Booking Reference / Source ID *
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. BK-2026-001"
+                  value={bookingSourceId}
+                  onChange={(e) => setBookingSourceId(e.target.value)}
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-slate-300 mb-1">Booking Type</label>
                 <select
                   value={bookingType}
                   onChange={(e) => setBookingType(e.target.value)}
-                  className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-amber-500 bg-white"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
                 >
-                  <option value="BOOKING">DORMITORY / BED BOOKING</option>
-                  <option value="PHYSIO">PHYSIOTHERAPY SESSION</option>
-                  <option value="REFERRAL">CUSTOMER REFERRAL</option>
+                  <option value="BOOKING">Dormitory / Bed Booking</option>
+                  <option value="PHYSIO">Physiotherapy Session</option>
+                  <option value="MEMBERSHIP_PRIVILEGE">Card Check-in Privilege</option>
                 </select>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">
-                  Gross Booking / Fee Amount (₹)
-                </label>
-                <Input
-                  type="number"
-                  step="1"
-                  min="10"
-                  value={bookingAmount}
-                  onChange={(e) => setBookingAmount(e.target.value)}
-                  placeholder="e.g. 1000"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">
-                  Booking / Order Identifier
-                </label>
-                <Input
-                  type="text"
-                  value={bookingSourceId}
-                  onChange={(e) => setBookingSourceId(e.target.value)}
-                  placeholder="BKG-992812"
-                  required
-                />
-              </div>
-
               <div className="flex justify-end gap-2 pt-2">
-                <Button type="button" variant="outline" onClick={() => setCommModalOpen(false)}>
+                <Button type="button" variant="outline" size="sm" onClick={() => setCommModalOpen(false)}>
                   Cancel
                 </Button>
-                <Button type="submit" disabled={actionLoading}>
-                  {actionLoading ? 'Recording...' : 'Credit Commission'}
+                <Button type="submit" size="sm" isLoading={actionLoading}>
+                  Credit Commission
                 </Button>
               </div>
             </form>
-          </Card>
+          </div>
         </div>
       )}
     </div>

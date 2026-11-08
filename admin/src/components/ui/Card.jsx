@@ -17,22 +17,22 @@ export function Card({
   const paddings = {
     none: 'p-0',
     sm: 'p-4',
-    md: 'p-6',
-    lg: 'p-8',
+    md: 'p-5 sm:p-6',
+    lg: 'p-6 sm:p-8',
   };
 
   const shadows = {
     none: 'shadow-none',
-    sm: 'shadow-md shadow-black/40',
-    md: 'shadow-xl shadow-black/60',
-    lg: 'shadow-2xl shadow-black/80',
+    sm: 'shadow-sm',
+    md: 'shadow-md shadow-black/20',
+    lg: 'shadow-lg shadow-black/30',
   };
 
   return (
     <div
       className={cn(
-        'bg-[#060b16]/85 backdrop-blur-xl rounded-2xl text-slate-100 transition-all duration-200',
-        border && 'border border-white/10 hover:border-white/20',
+        'bg-[#111827] rounded-xl text-slate-100 transition-colors',
+        border && 'border border-slate-800',
         paddings[padding],
         shadows[shadow],
         className

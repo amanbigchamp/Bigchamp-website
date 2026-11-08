@@ -157,18 +157,21 @@ export default function OrdersPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Order Management</h1>
-          <p className="text-slate-500 text-sm mt-0.5">
-            Track customer orders, manage shipments, inspect authoritative invoices, and record state transitions.
+          <h1 className="text-2xl font-bold text-white flex items-center gap-2.5">
+            <ShoppingBag className="w-6 h-6 text-sky-400" />
+            <span>Order Management</span>
+          </h1>
+          <p className="text-slate-400 text-sm mt-0.5">
+            Track customer orders, manage shipments, inspect invoices, and update delivery status.
           </p>
         </div>
         <Button
           variant="secondary"
           size="sm"
           onClick={fetchOrders}
-          leftIcon={<RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />}
+          leftIcon={<RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />}
         >
           Refresh Orders
         </Button>
@@ -176,50 +179,50 @@ export default function OrdersPage() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <Card className="p-4 border border-slate-200">
+        <Card className="p-4 border-slate-800 bg-[#111827]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-primary-100 text-primary-800 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-lg bg-sky-500/10 text-sky-400 flex items-center justify-center font-bold">
               <ShoppingBag className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs font-semibold text-slate-500">Total Orders</p>
-              <p className="text-xl font-extrabold text-slate-900">{total}</p>
+              <p className="text-xs font-medium text-slate-400">Total Orders</p>
+              <p className="text-xl font-bold text-white">{total}</p>
             </div>
           </div>
         </Card>
 
-        <Card className="p-4 border border-amber-200 bg-amber-50/30">
+        <Card className="p-4 border-slate-800 bg-[#111827]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold">
               <Clock className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs font-semibold text-amber-700">Pending Payment</p>
-              <p className="text-xl font-extrabold text-amber-900">{pendingCount}</p>
+              <p className="text-xs font-medium text-slate-400">Pending Payment</p>
+              <p className="text-xl font-bold text-amber-400">{pendingCount}</p>
             </div>
           </div>
         </Card>
 
-        <Card className="p-4 border border-blue-200 bg-blue-50/30">
+        <Card className="p-4 border-slate-800 bg-[#111827]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold">
               <Package className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs font-semibold text-blue-700">Confirmed / In-Transit</p>
-              <p className="text-xl font-extrabold text-blue-900">{confirmedCount + processingCount}</p>
+              <p className="text-xs font-medium text-slate-400">Confirmed / In-Transit</p>
+              <p className="text-xl font-bold text-blue-400">{confirmedCount + processingCount}</p>
             </div>
           </div>
         </Card>
 
-        <Card className="p-4 border border-emerald-200 bg-emerald-50/30">
+        <Card className="p-4 border-slate-800 bg-[#111827]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold">
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs font-semibold text-emerald-700">Delivered</p>
-              <p className="text-xl font-extrabold text-emerald-900">{deliveredCount}</p>
+              <p className="text-xs font-medium text-slate-400">Delivered</p>
+              <p className="text-xl font-bold text-emerald-400">{deliveredCount}</p>
             </div>
           </div>
         </Card>

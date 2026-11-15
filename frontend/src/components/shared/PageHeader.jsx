@@ -20,11 +20,11 @@ export function PageHeader({ title, description, children, breadcrumbs, backLink
       </div>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight font-display">
+          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-display">
             {title}
           </h1>
           {description && (
-            <p className="mt-1.5 text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed font-normal">
+            <p className="mt-1 text-xs sm:text-sm text-slate-400 max-w-2xl leading-relaxed font-normal">
               {description}
             </p>
           )}

@@ -14,9 +14,11 @@ class WalletStatus(str, Enum):
 class TransactionType(str, Enum):
     ADJUSTMENT = "ADJUSTMENT"
     ORDER_PAYMENT = "ORDER_PAYMENT"
+    ORDER_PAYMENT_DEBIT = "ORDER_PAYMENT_DEBIT"
     REFUND = "REFUND"
     CASHBACK = "CASHBACK"
     MEMBERSHIP_BENEFIT = "MEMBERSHIP_BENEFIT"
+    CLAIM_REWARD_CREDIT = "CLAIM_REWARD_CREDIT"
 
 
 class TransactionDirection(str, Enum):

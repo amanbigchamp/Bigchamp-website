@@ -1,14 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { NavLink, Outlet, useNavigate, Navigate, Link } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate, Navigate, Link, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
   Package,
-  Tag,
+  ShoppingBag,
   Users,
   ShieldCheck,
-  ShoppingBag,
   CreditCard,
+  Tag,
   Building2,
+  Image as ImageIcon,
+  HelpCircle,
+  Settings,
   ChevronLeft,
   ChevronRight,
   LogOut,
@@ -16,6 +19,8 @@ import {
   Menu,
   X,
   ExternalLink,
+  Search,
+  Gift,
 } from 'lucide-react';
 import { useAdminAuthStore } from '../../store/adminAuthStore';
 
@@ -24,6 +29,7 @@ export function AdminLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { adminUser, isAuthenticated, clearAuth, fetchMe } = useAdminAuthStore();
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -40,80 +46,110 @@ export function AdminLayout() {
     navigate('/login');
   };
 
-  // Exactly the 8 core items requested by the user:
-  // 1. Dashboard
-  // 2. Products & Store
-  // 3. Offers & Coupons
-  // 4. Users
-  // 5. Membership
-  // 6. Orders
-  // 7. Payments
-  // 8. Partners
-  const navItems = [
-    { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
-    { label: 'Products & Store', to: '/products', icon: Package },
-    { label: 'Offers & Coupons', to: '/coupons', icon: Tag },
-    { label: 'Users', to: '/users', icon: Users },
-    { label: 'Membership', to: '/memberships', icon: ShieldCheck },
-    { label: 'Orders', to: '/orders', icon: ShoppingBag },
-    { label: 'Payments', to: '/payments', icon: CreditCard },
-    { label: 'Partners', to: '/partners', icon: Building2 },
+  // Logical grouping like Shopify / Stripe / Linear
+  const navSections = [
+    {
+      title: 'Overview',
+      items: [
+        { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
+      ],
+    },
+    {
+      title: 'Store & Commerce',
+      items: [
+        { label: 'Products', to: '/products', icon: Package },
+        { label: 'Orders', to: '/orders', icon: ShoppingBag },
+        { label: 'Offers & Coupons', to: '/coupons', icon: Tag },
+        { label: 'Payments', to: '/payments', icon: CreditCard },
+      ],
+    },
+    {
+      title: 'Ecosystem & Members',
+      items: [
+        { label: 'Users', to: '/users', icon: Users },
+        { label: 'Memberships', to: '/memberships', icon: ShieldCheck },
+        { label: 'Periodic Claims', to: '/claims', icon: Gift },
+        { label: 'Partners', to: '/partners', icon: Building2 },
+      ],
+    },
+    {
+      title: 'Platform',
+      items: [
+        { label: 'Banners', to: '/banners', icon: ImageIcon },
+        { label: 'FAQs', to: '/faqs', icon: HelpCircle },
+        { label: 'Settings', to: '/settings', icon: Settings },
+      ],
+    },
   ];
 
+  // Derive simple breadcrumb from pathname
+  const currentPath = location.pathname.split('/').filter(Boolean)[0] || 'dashboard';
+  const formatBreadcrumb = (segment) => {
+    const titles = {
+      dashboard: 'Dashboard',
+      products: 'Products & Store',
+      orders: 'Orders',
+      coupons: 'Offers & Coupons',
+      users: 'Users Directory',
+      memberships: 'Memberships',
+      claims: 'Membership Periodic Claims',
+      payments: 'Payments & Transactions',
+      partners: 'Partners',
+      banners: 'Promotional Banners',
+      faqs: 'Frequently Asked Questions',
+      settings: 'Settings & Business Rules',
+      kyc: 'KYC Verification',
+      cookey: 'Cookey Rewards',
+      'lucky-draw': 'Lucky Draw',
+      finance: 'Finance & Wallet',
+    };
+    return titles[segment] || segment.charAt(0).toUpperCase() + segment.slice(1);
+  };
+
   return (
-    <div className="min-h-screen bg-[#0b0f19] text-slate-100 flex font-sans antialiased">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex font-sans antialiased">
       {/* Mobile Backdrop */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden"
+          className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 lg:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
       {/* Clean Admin Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 bg-[#0f172a] border-r border-slate-800 text-slate-300 transition-all duration-200 ease-in-out lg:static flex flex-col justify-between shrink-0 ${
+        className={`fixed inset-y-0 left-0 z-50 bg-white border-r border-slate-200/80 transition-all duration-200 ease-in-out lg:static flex flex-col justify-between shrink-0 shadow-xs lg:shadow-none ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
-        } ${collapsed ? 'w-20' : 'w-64'}`}
+        } ${collapsed ? 'w-18' : 'w-60'}`}
       >
         <div className="flex flex-col h-full">
           {/* Header & Logo */}
-          <div className="h-16 px-4 flex items-center justify-between border-b border-slate-800 shrink-0">
+          <div className="h-14 px-4 flex items-center justify-between border-b border-slate-200/80 shrink-0">
             {!collapsed ? (
               <Link to="/dashboard" className="flex items-center gap-2.5">
-                <img
-                  src="/assets/logo.png"
-                  alt="Bigchamp"
-                  className="h-7 w-auto shrink-0"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                  }}
-                />
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-base tracking-tight text-white">
+                <div className="w-7 h-7 rounded-md bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-xs shadow-2xs">
+                  BC
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="font-semibold text-sm tracking-tight text-slate-900">
                     Bigchamp
                   </span>
-                  <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                  <span className="text-[10px] font-medium text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
                     Admin
                   </span>
                 </div>
               </Link>
             ) : (
               <Link to="/dashboard" className="mx-auto">
-                <img
-                  src="/assets/logo.png"
-                  alt="Bigchamp"
-                  className="h-7 w-auto"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                  }}
-                />
+                <div className="w-7 h-7 rounded-md bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-xs">
+                  BC
+                </div>
               </Link>
             )}
 
             <button
               onClick={() => setCollapsed(!collapsed)}
-              className="hidden lg:flex p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+              className="hidden lg:flex p-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
               title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             >
               {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -121,113 +157,118 @@ export function AdminLayout() {
 
             <button
               onClick={() => setMobileOpen(false)}
-              className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+              className="lg:hidden p-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Clean Navigation Links */}
-          <nav className="p-3 space-y-1 overflow-y-auto flex-1 custom-scrollbar">
-            <div className="px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-              {!collapsed && 'Main Menu'}
-            </div>
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setMobileOpen(false)}
-                  title={collapsed ? item.label : undefined}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
-                      isActive
-                        ? 'bg-amber-500/10 text-amber-400 border-l-2 border-amber-400 font-semibold'
-                        : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60'
-                    } ${collapsed ? 'justify-center px-0' : ''}`
-                  }
-                >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  {!collapsed && <span className="truncate">{item.label}</span>}
-                </NavLink>
-              );
-            })}
+          {/* Navigation Links */}
+          <nav className="p-3 space-y-5 overflow-y-auto flex-1 custom-scrollbar">
+            {navSections.map((sec) => (
+              <div key={sec.title} className="space-y-1">
+                {!collapsed && (
+                  <p className="px-2.5 text-[11px] font-medium uppercase tracking-wider text-slate-600 mb-1">
+                    {sec.title}
+                  </p>
+                )}
+                {sec.items.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setMobileOpen(false)}
+                      title={collapsed ? item.label : undefined}
+                      className={({ isActive }) =>
+                        `flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                          isActive
+                            ? 'bg-amber-500/10 text-amber-900 font-semibold shadow-2xs'
+                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
+                        } ${collapsed ? 'justify-center px-0' : ''}`
+                      }
+                    >
+                      <Icon className="w-4 h-4 shrink-0 text-slate-500 group-hover:text-slate-800" />
+                      {!collapsed && <span className="truncate">{item.label}</span>}
+                    </NavLink>
+                  );
+                })}
+              </div>
+            ))}
           </nav>
 
-          {/* Footer with Sign Out */}
-          <div className="p-3 border-t border-slate-800 shrink-0">
-            <button
-              onClick={handleLogout}
-              title={collapsed ? 'Logout' : undefined}
-              className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer ${
-                collapsed ? 'justify-center px-0' : ''
-              }`}
-            >
-              <LogOut className="w-4 h-4 shrink-0" />
-              {!collapsed && <span>Sign Out</span>}
-            </button>
+          {/* Bottom user footer */}
+          <div className="p-3 border-t border-slate-200/80 shrink-0">
+            <div className={`flex items-center ${collapsed ? 'justify-center' : 'justify-between'}`}>
+              {!collapsed && (
+                <div className="flex items-center gap-2 overflow-hidden">
+                  <div className="w-7 h-7 rounded-full bg-slate-900 text-white flex items-center justify-center font-medium text-xs shrink-0">
+                    {(adminUser?.full_name || adminUser?.name || 'AD').slice(0, 2).toUpperCase()}
+                  </div>
+                  <div className="truncate">
+                    <p className="text-xs font-medium text-slate-900 truncate">
+                      {adminUser?.full_name || adminUser?.name || 'Admin'}
+                    </p>
+                    <p className="text-[10px] text-slate-500 truncate">
+                      {adminUser?.email || 'admin@bigchamp.in'}
+                    </p>
+                  </div>
+                </div>
+              )}
+              <button
+                onClick={handleLogout}
+                title="Sign out"
+                className="p-1.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </div>
       </aside>
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Clean Top Navigation Bar */}
-        <header className="h-16 bg-[#0f172a] border-b border-slate-800 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
+        {/* Top Header */}
+        <header className="h-14 bg-white border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg cursor-pointer"
+              className="lg:hidden p-1.5 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-md cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="flex items-center gap-2.5">
-              <span className="text-sm font-medium text-slate-300">Admin Control Panel</span>
-              <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                Live
-              </span>
+            <div className="flex items-center gap-2 text-xs">
+              <span className="text-slate-600 font-medium">Bigchamp</span>
+              <span className="text-slate-400">/</span>
+              <span className="font-semibold text-slate-900">{formatBreadcrumb(currentPath)}</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 sm:gap-4">
-            {/* Live Storefront Link */}
+          <div className="flex items-center gap-3">
+            {/* Live Store link */}
             <a
               href="http://localhost:3000/store"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800/60 text-slate-200 hover:bg-slate-800 text-xs font-medium transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
             >
-              <span>Visit Store</span>
-              <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+              <span>View Storefront</span>
+              <ExternalLink className="w-3 h-3 text-slate-400" />
             </a>
 
-            {/* Notification Bell */}
-            <div className="relative p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg cursor-pointer transition-colors">
-              <Bell className="w-4 h-4" />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-400 rounded-full" />
-            </div>
+            <div className="h-4 w-px bg-slate-200 hidden sm:block" />
 
-            {/* Admin Profile Pill */}
-            <div className="flex items-center gap-2.5 pl-3 border-l border-slate-800">
-              <div className="w-8 h-8 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center font-bold text-xs uppercase">
-                {(adminUser?.full_name || adminUser?.name || 'AD').slice(0, 2)}
-              </div>
-              <div className="hidden sm:block text-left">
-                <p className="text-xs font-semibold text-white leading-tight">
-                  {adminUser?.full_name || adminUser?.name || 'Super Admin'}
-                </p>
-                <p className="text-[10px] text-slate-400 font-medium">
-                  {adminUser?.role || 'SUPER_ADMIN'}
-                </p>
-              </div>
-            </div>
+            {/* Status indicator */}
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/60 text-[11px] font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              Operational
+            </span>
           </div>
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
           <Outlet />
         </main>
       </div>

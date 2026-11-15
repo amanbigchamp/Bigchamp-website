@@ -10,12 +10,15 @@ import {
   LayoutDashboard,
   Package,
   Sparkles,
+  Wallet,
 } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
+import { useWalletStore } from '../../store/walletStore';
 import { useCartStore } from '../../store/cartStore';
 
 export function MobileNav({ isOpen, onClose }) {
   const { isAuthenticated, user, logout } = useAuthStore();
+  const { balanceRupees } = useWalletStore();
   const cartCount = useCartStore((state) => state.getCount());
   const navigate = useNavigate();
 
@@ -137,6 +140,20 @@ export function MobileNav({ isOpen, onClose }) {
                 >
                   <LayoutDashboard className="w-4 h-4 text-slate-400" />
                   <span>Dashboard</span>
+                </NavLink>
+
+                <NavLink
+                  to="/dashboard/wallet"
+                  onClick={onClose}
+                  className="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Wallet className="w-4 h-4 text-emerald-600" />
+                    <span>My Wallet</span>
+                  </div>
+                  <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                    ₹{balanceRupees}
+                  </span>
                 </NavLink>
                 <NavLink
                   to="/dashboard/orders"

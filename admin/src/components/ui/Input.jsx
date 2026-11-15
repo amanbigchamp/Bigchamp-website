@@ -29,10 +29,10 @@ export const Input = React.forwardRef(
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-xs font-medium text-slate-300"
+            className="block text-xs font-medium text-slate-700"
           >
             {label}
-            {required && <span className="text-amber-400 ml-1">*</span>}
+            {required && <span className="text-rose-500 ml-1">*</span>}
           </label>
         )}
         <div className="relative">
@@ -43,20 +43,20 @@ export const Input = React.forwardRef(
             type={type}
             disabled={disabled}
             className={cn(
-              'w-full px-3.5 py-2 text-sm rounded-lg border bg-[#0b0f19] text-white placeholder-slate-500 transition-colors',
-              'focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/30',
-              'disabled:bg-slate-900 disabled:text-slate-500 disabled:cursor-not-allowed',
+              'w-full px-3 py-2 text-sm rounded-lg border bg-white text-slate-900 placeholder-slate-400 transition-colors shadow-2xs',
+              'focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20',
+              'disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed',
               error
-                ? 'border-rose-500 text-rose-200 focus:border-rose-500 focus:ring-rose-500/20'
-                : 'border-slate-700 hover:border-slate-600',
+                ? 'border-rose-300 text-rose-900 focus:border-rose-500 focus:ring-rose-500/20'
+                : 'border-slate-300 hover:border-slate-400',
               className
             )}
             {...props}
           />
         </div>
-        {error && <p className="text-xs text-rose-400 mt-1">{error}</p>}
+        {error && <p className="text-xs text-rose-600 mt-1">{error}</p>}
         {!error && helperText && (
-          <p className="text-xs text-slate-400 mt-1">{helperText}</p>
+          <p className="text-xs text-slate-500 mt-1">{helperText}</p>
         )}
       </div>
     );

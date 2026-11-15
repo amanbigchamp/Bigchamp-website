@@ -1,10 +1,10 @@
 from motor.motor_asyncio import AsyncIOMotorClient
 from app.core.config import settings
 
-# Create Motor client with a 3-second selection timeout to prevent hanging on ping if DB is down
+# Create Motor client with a 15-second selection timeout for robust Atlas TLS handshake
 client = AsyncIOMotorClient(
     settings.MONGO_URI,
-    serverSelectionTimeoutMS=3000,
+    serverSelectionTimeoutMS=15000,
 )
 
 db = client[settings.MONGO_DB_NAME]

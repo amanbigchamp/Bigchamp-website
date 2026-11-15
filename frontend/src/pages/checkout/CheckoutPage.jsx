@@ -17,16 +17,21 @@ import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { useCartStore } from '../../store/cartStore';
 import { useAuthStore } from '../../store/authStore';
+import { useWalletStore } from '../../store/walletStore';
 import orderService from '../../services/orderService';
 import couponService from '../../services/couponService';
 import paymentService from '../../services/paymentService';
 import api from '../../services/api';
+import { Wallet } from 'lucide-react';
 
 export default function CheckoutPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { items, getTotal, clearCart } = useCartStore();
   const { user, isAuthenticated } = useAuthStore();
+  const { balancePaise, balanceRupees, fetchWallet } = useWalletStore();
+
+  const [useWallet, setUseWallet] = useState(false);
 
   const [address, setAddress] = useState({
     full_name: user?.name || '',
@@ -113,11 +118,10 @@ export default function CheckoutPage() {
   };
 
   useEffect(() => {
-    const initialCoupon = searchParams.get('coupon');
-    if (initialCoupon && items.length > 0) {
-      handleValidateCoupon(initialCoupon);
+    if (isAuthenticated) {
+      fetchWallet();
     }
-  }, [items.length]);
+  }, [isAuthenticated, fetchWallet]);
 
   const discountPaise = appliedCoupon ? appliedCoupon.discount_paise : 0;
   const standardDelivery = businessRules?.standard_delivery_charge_paise ?? 0;
@@ -127,6 +131,12 @@ export default function CheckoutPage() {
   const taxableAmount = Math.max(0, subtotalPaise - discountPaise);
   const taxPaise = taxPercent > 0 ? Math.round(taxableAmount * (taxPercent / 100)) : 0;
   const finalPayablePaise = Math.max(0, subtotalPaise - discountPaise + deliveryChargePaise + taxPaise);
+
+  // Authoritative Wallet Calculation in UI
+  const availableWalletPaise = Math.max(0, balancePaise || 0);
+  const eligibleWalletDeductionPaise = useWallet && availableWalletPaise > 0 ? Math.min(availableWalletPaise, finalPayablePaise) : 0;
+  const remainingPayablePaise = finalPayablePaise - eligibleWalletDeductionPaise;
+  const isFullyPaidByWallet = useWallet && eligibleWalletDeductionPaise >= finalPayablePaise;
 
   const minOrderValuePaise = businessRules?.min_order_value_paise ?? 0;
   const isBelowMinOrder = minOrderValuePaise > 0 && subtotalPaise < minOrderValuePaise;
@@ -171,6 +181,7 @@ export default function CheckoutPage() {
           pin_code: address.pin_code.trim(),
         },
         coupon_code: appliedCoupon?.code || null,
+        use_wallet: useWallet && availableWalletPaise > 0,
         idempotency_key: idempotencyKey,
         notes: address.notes.trim() || null,
       };
@@ -181,7 +192,16 @@ export default function CheckoutPage() {
         setPendingOrder(order);
       }
 
-      // Open Razorpay Checkout Modal
+      // If order was 100% paid by wallet, it is already CONFIRMED & PAID!
+      if (order.payment_status === 'PAID' || order.order_status === 'CONFIRMED' || (order.payment_method === 'WALLET' && (order.remaining_payable_paise ?? 0) === 0)) {
+        clearCart();
+        setIsSubmitting(false);
+        fetchWallet();
+        navigate(`/checkout/success?order_number=${order.order_number}`);
+        return;
+      }
+
+      // Otherwise, open Razorpay Checkout Modal for remaining balance
       await paymentService.openRazorpayCheckout({
         order,
         user,
@@ -525,6 +545,41 @@ export default function CheckoutPage() {
               )}
             </div>
 
+            {/* Customer Wallet Payment Option */}
+            <div className="pt-2 border-t border-slate-100">
+              <div className={`p-3 rounded-xl border transition-all ${
+                useWallet ? 'bg-emerald-50/80 border-emerald-300' : 'bg-slate-50 border-slate-200'
+              }`}>
+                <label className="flex items-start gap-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={useWallet}
+                    disabled={availableWalletPaise <= 0}
+                    onChange={(e) => setUseWallet(e.target.checked)}
+                    className="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
+                        <Wallet className="w-4 h-4 text-emerald-600" />
+                        <span>Pay Using Bigchamp Wallet</span>
+                      </span>
+                      <span className="font-mono text-xs font-black text-emerald-700">
+                        Balance: ₹{balanceRupees}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      {availableWalletPaise <= 0
+                        ? 'No balance available in wallet. Earn periodic rewards to pay with wallet.'
+                        : eligibleWalletDeductionPaise >= finalPayablePaise
+                        ? `Full amount covered! Wallet will be debited ₹${(finalPayablePaise / 100).toFixed(2)}.`
+                        : `Use ₹${(eligibleWalletDeductionPaise / 100).toFixed(2)} from wallet. Remaining ₹${(remainingPayablePaise / 100).toFixed(2)} via Gateway.`}
+                    </p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
             {/* Price Breakdown */}
             <div className="pt-3 border-t border-slate-100 space-y-2 text-xs">
               <div className="flex justify-between text-slate-600">
@@ -571,10 +626,19 @@ export default function CheckoutPage() {
                 </div>
               )}
 
+              {useWallet && eligibleWalletDeductionPaise > 0 && (
+                <div className="flex justify-between text-emerald-700 font-bold">
+                  <span>Wallet Deduction</span>
+                  <span>-₹{(eligibleWalletDeductionPaise / 100).toFixed(2)}</span>
+                </div>
+              )}
+
               <div className="pt-3 border-t border-slate-200 flex justify-between items-baseline">
-                <span className="font-extrabold text-slate-900 text-sm">Payable Amount</span>
-                <span className="font-extrabold text-xl text-primary-950">
-                  ₹{(finalPayablePaise / 100).toFixed(2)}
+                <span className="font-extrabold text-slate-900 text-sm">
+                  {useWallet && isFullyPaidByWallet ? 'Net Payable via Wallet' : 'Remaining Payable'}
+                </span>
+                <span className="font-extrabold text-xl text-primary-950 font-mono">
+                  ₹{(remainingPayablePaise / 100).toFixed(2)}
                 </span>
               </div>
             </div>
@@ -585,7 +649,9 @@ export default function CheckoutPage() {
               variant="primary"
               size="lg"
               disabled={isSubmitting || isBelowMinOrder || exceedsMaxItems}
-              className="w-full font-bold shadow-md shadow-primary-900/10"
+              className={`w-full font-bold shadow-md ${
+                useWallet && isFullyPaidByWallet ? 'bg-emerald-600 hover:bg-emerald-500' : 'shadow-primary-900/10'
+              }`}
               rightIcon={
                 isSubmitting ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -595,9 +661,13 @@ export default function CheckoutPage() {
               }
             >
               {isSubmitting
-                ? 'Processing Razorpay Checkout...'
+                ? 'Processing Order & Payment...'
+                : useWallet && isFullyPaidByWallet
+                ? `Pay ₹${(finalPayablePaise / 100).toFixed(2)} with Wallet Now`
                 : pendingOrder
-                ? `Pay Now for Order #${pendingOrder.order_number}`
+                ? `Pay ₹${(remainingPayablePaise / 100).toFixed(2)} with Razorpay`
+                : useWallet && eligibleWalletDeductionPaise > 0
+                ? `Pay ₹${(remainingPayablePaise / 100).toFixed(2)} via Razorpay`
                 : 'Confirm & Pay with Razorpay'}
             </Button>
           </Card>

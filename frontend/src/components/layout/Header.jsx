@@ -14,10 +14,12 @@ import {
   LogOut,
   ChevronDown,
   LayoutDashboard,
+  Wallet,
 } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
 import { useCartStore } from '../../store/cartStore';
 import { useLanguageStore } from '../../store/languageStore';
+import { useWalletStore } from '../../store/walletStore';
 import { MobileNav } from './MobileNav';
 
 export function Header() {
@@ -28,14 +30,18 @@ export function Header() {
   const { language, toggleLanguage, t } = useLanguageStore();
 
   const { isAuthenticated, user, logout, fetchMe } = useAuthStore();
+  const { balanceRupees, fetchWallet, reset: resetWallet } = useWalletStore();
   const cartCount = useCartStore((state) => state.getCount());
 
   useEffect(() => {
     // If authenticated but user data missing or stale in local storage, fetch me
-    if (isAuthenticated && !user) {
-      fetchMe();
+    if (isAuthenticated) {
+      if (!user) {
+        fetchMe();
+      }
+      fetchWallet();
     }
-  }, [isAuthenticated, user, fetchMe]);
+  }, [isAuthenticated, user, fetchMe, fetchWallet]);
 
   // Click outside listener to close dropdown
   useEffect(() => {
@@ -50,6 +56,7 @@ export function Header() {
 
   const handleLogout = async () => {
     setDropdownOpen(false);
+    resetWallet();
     await logout();
     toast.success('Logged out successfully');
     navigate('/');
@@ -145,7 +152,18 @@ export function Header() {
 
               {/* Auth Controls */}
               {isAuthenticated ? (
-                <div className="relative" ref={dropdownRef}>
+                <div className="flex items-center gap-2">
+                  {/* Customer Wallet Pill */}
+                  <Link
+                    to="/dashboard/wallet"
+                    className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200 transition-colors"
+                    title="View Customer Wallet & Balance"
+                  >
+                    <Wallet className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>₹{balanceRupees}</span>
+                  </Link>
+
+                  <div className="relative" ref={dropdownRef}>
                   {/* User Trigger Button */}
                   <button
                     type="button"
@@ -173,7 +191,7 @@ export function Header() {
                         <p className="text-xs text-slate-500 truncate mt-0.5">
                           {user?.email || user?.mobile}
                         </p>
-                        <div className="mt-2">
+                        <div className="mt-2 flex items-center gap-2">
                           {hasMembership ? (
                             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
                               <span>💎</span> Member
@@ -183,6 +201,10 @@ export function Header() {
                               Free Account
                             </span>
                           )}
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold border border-emerald-200">
+                            <Wallet className="w-3 h-3 text-emerald-600" />
+                            ₹{balanceRupees}
+                          </span>
                         </div>
                       </div>
 
@@ -195,6 +217,20 @@ export function Header() {
                         >
                           <LayoutDashboard className="w-4 h-4 text-slate-400" />
                           <span>Dashboard</span>
+                        </Link>
+
+                        <Link
+                          to="/dashboard/wallet"
+                          onClick={() => setDropdownOpen(false)}
+                          className="flex items-center justify-between px-4 py-2 hover:bg-slate-50 transition-colors"
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <Wallet className="w-4 h-4 text-emerald-600" />
+                            <span>My Wallet</span>
+                          </div>
+                          <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                            ₹{balanceRupees}
+                          </span>
                         </Link>
 
                         <Link

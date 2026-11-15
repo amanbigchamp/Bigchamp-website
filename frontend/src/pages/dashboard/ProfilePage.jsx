@@ -4,12 +4,15 @@ import { Card } from '../../components/ui/Card';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
 import { useAuthStore } from '../../store/authStore';
+import { useWalletStore } from '../../store/walletStore';
 import { authService } from '../../services/authService';
-import { ShieldCheck, UserCheck, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, UserCheck, AlertCircle, CheckCircle2, Wallet, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 
 export default function ProfilePage() {
   const { user, setUser } = useAuthStore();
+  const { balanceRupees, fetchWallet } = useWalletStore();
 
   const [fullName, setFullName] = useState(user?.full_name || '');
   const [email, setEmail] = useState(user?.email || '');
@@ -17,6 +20,10 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+
+  useEffect(() => {
+    fetchWallet();
+  }, [fetchWallet]);
 
   useEffect(() => {
     if (user) {
@@ -67,6 +74,30 @@ export default function ProfilePage() {
         backLink="/store"
         backText="Back to Store"
       />
+
+      {/* Customer Wallet Quick Card */}
+      <div className="p-5 rounded-2xl bg-gradient-to-r from-emerald-950/60 via-slate-900 to-teal-950/60 border border-emerald-500/30 flex items-center justify-between shadow-md">
+        <div className="flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center border border-emerald-500/30">
+            <Wallet className="w-6 h-6" />
+          </div>
+          <div>
+            <span className="text-[11px] uppercase tracking-wider text-emerald-400 font-bold block">
+              Customer Digital Wallet
+            </span>
+            <span className="text-2xl font-black text-white font-mono">
+              ₹{balanceRupees}
+            </span>
+          </div>
+        </div>
+        <Link
+          to="/wallet"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-colors"
+        >
+          <span>View Ledger</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
+      </div>
 
       {error && (
         <div className="p-4 rounded-xl bg-rose-950/70 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">

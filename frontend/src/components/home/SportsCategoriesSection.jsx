@@ -88,7 +88,7 @@ export function SportsCategoriesSection() {
             <Layers className="w-3.5 h-3.5" />
             <span>Curated Disciplines</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight font-display">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-display">
             Shop by Sport Category
           </h2>
           <p className="text-sm text-slate-300 max-w-xl">

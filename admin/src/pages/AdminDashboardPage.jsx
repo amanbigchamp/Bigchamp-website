@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Card } from '../components/ui/Card';
+import { Button } from '../components/ui/Button';
+import { Badge } from '../components/ui/Badge';
 import {
   Users,
   ShoppingBag,
@@ -12,7 +14,8 @@ import {
   ExternalLink,
   RefreshCw,
   ArrowRight,
-  Activity,
+  TrendingUp,
+  Clock,
   CheckCircle2,
 } from 'lucide-react';
 import api from '../services/api';
@@ -114,273 +117,230 @@ export default function AdminDashboardPage() {
     fetchDashboardData();
   }, []);
 
-  const coreModules = [
+  const metricCards = [
     {
-      title: 'Products & Store',
-      description: 'Manage store catalog, pricing, inventory and categories.',
+      title: 'Total Orders',
+      value: stats.total_orders.toLocaleString(),
+      subtext: 'Customer checkout volume',
+      to: '/orders',
+      icon: ShoppingBag,
+    },
+    {
+      title: 'Active Passholders',
+      value: stats.total_members.toLocaleString(),
+      subtext: '₹100 VIP digital passes',
+      to: '/memberships',
+      icon: ShieldCheck,
+    },
+    {
+      title: 'Registered Users',
+      value: stats.total_users.toLocaleString(),
+      subtext: `${stats.total_normal} customers • ${stats.total_members} members`,
+      to: '/users',
+      icon: Users,
+    },
+    {
+      title: 'Online Payments',
+      value: stats.total_payments.toLocaleString(),
+      subtext: 'Captured transactions',
+      to: '/payments',
+      icon: CreditCard,
+    },
+  ];
+
+  const quickNav = [
+    {
+      title: 'Product Catalog',
+      desc: 'Add gear, track stock levels, and set member pricing.',
       to: '/products',
       icon: Package,
       count: stats.total_products,
       countLabel: 'Products',
-      color: 'text-amber-400',
-      bgColor: 'bg-amber-500/10',
     },
     {
-      title: 'Orders',
-      description: 'Track customer dispatches, fulfillment and shipment status.',
+      title: 'Order Fulfillment',
+      desc: 'Review order dispatches, return approvals, and statuses.',
       to: '/orders',
       icon: ShoppingBag,
       count: stats.total_orders,
       countLabel: 'Orders',
-      color: 'text-sky-400',
-      bgColor: 'bg-sky-500/10',
     },
     {
-      title: 'Offers & Coupons',
-      description: 'Create and monitor percentage and flat discount vouchers.',
+      title: 'Promotions & Coupons',
+      desc: 'Create discount codes and seasonal percent vouchers.',
       to: '/coupons',
       icon: Tag,
       count: stats.total_coupons,
-      countLabel: 'Active Offers',
-      color: 'text-emerald-400',
-      bgColor: 'bg-emerald-500/10',
+      countLabel: 'Coupons',
     },
     {
-      title: 'Users',
-      description: 'View customer directory, registration history, and status.',
-      to: '/users',
-      icon: Users,
-      count: stats.total_users,
-      countLabel: 'Registered',
-      color: 'text-blue-400',
-      bgColor: 'bg-blue-500/10',
-    },
-    {
-      title: 'Membership',
-      description: 'Manage ₹100 VIP athlete passholders and digital cards.',
-      to: '/memberships',
-      icon: ShieldCheck,
-      count: stats.total_members,
-      countLabel: 'Passholders',
-      color: 'text-indigo-400',
-      bgColor: 'bg-indigo-500/10',
-    },
-    {
-      title: 'Payments',
-      description: 'Inspect Razorpay transactions, gateway logs and refunds.',
-      to: '/payments',
-      icon: CreditCard,
-      count: stats.total_payments,
-      countLabel: 'Transactions',
-      color: 'text-purple-400',
-      bgColor: 'bg-purple-500/10',
-    },
-    {
-      title: 'Partners',
-      description: 'Manage sports physio clinics and student athlete dormitories.',
+      title: 'Partner Facilities',
+      desc: 'Manage student hostels, dorms, and physio clinics.',
       to: '/partners',
       icon: Building2,
       count: stats.total_partners,
-      countLabel: 'Partners',
-      color: 'text-teal-400',
-      bgColor: 'bg-teal-500/10',
+      countLabel: 'Facilities',
+    },
+    {
+      title: 'VIP Passholders',
+      desc: 'Directory of ₹100 cards with 11-month validities.',
+      to: '/memberships',
+      icon: ShieldCheck,
+      count: stats.total_members,
+      countLabel: 'Passes',
+    },
+    {
+      title: 'Customer Directory',
+      desc: 'Audit account profiles, status locks, and registrations.',
+      to: '/users',
+      icon: Users,
+      count: stats.total_users,
+      countLabel: 'Accounts',
     },
   ];
 
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">Dashboard</h1>
-          <p className="text-slate-400 text-sm mt-0.5">
-            Platform performance metrics, active orders, and store operations.
+          <h1 className="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
+            Dashboard
+          </h1>
+          <p className="text-slate-500 text-xs sm:text-sm mt-0.5">
+            Operational summary of store commerce, members, and partner check-ins.
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <button
+        <div className="flex items-center gap-2">
+          <Button
+            variant="secondary"
+            size="sm"
             onClick={fetchDashboardData}
             disabled={loading}
-            className="px-3 py-2 rounded-lg border border-slate-700 bg-slate-800/60 hover:bg-slate-800 text-slate-200 text-xs font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
+            leftIcon={<RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />}
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-            <span>Refresh</span>
-          </button>
+            Refresh
+          </Button>
           <a
             href="http://localhost:3000/store"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="inline-flex"
           >
-            <span>Preview Store</span>
-            <ExternalLink className="w-3.5 h-3.5" />
+            <Button
+              variant="brand"
+              size="sm"
+              rightIcon={<ExternalLink className="w-3.5 h-3.5" />}
+            >
+              Storefront
+            </Button>
           </a>
         </div>
       </div>
 
-      {/* KPI Stat Cards Grid (4 Core Metrics) */}
+      {/* 4 Standard Metrics Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Total Users */}
-        <Link to="/users" className="block group">
-          <Card className="p-5 border-slate-800 hover:border-slate-700 transition-colors">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-medium text-slate-400">Total Users</span>
-              <div className="w-9 h-9 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center">
-                <Users className="w-4 h-4" />
-              </div>
-            </div>
-            <div className="text-2xl font-bold text-white mb-1">
-              {stats.total_users.toLocaleString()}
-            </div>
-            <p className="text-xs text-slate-400">
-              {stats.total_normal} normal • {stats.total_members} VIP members
-            </p>
-          </Card>
-        </Link>
-
-        {/* VIP Memberships */}
-        <Link to="/memberships" className="block group">
-          <Card className="p-5 border-slate-800 hover:border-slate-700 transition-colors">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-medium text-slate-400">VIP Memberships</span>
-              <div className="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-                <ShieldCheck className="w-4 h-4" />
-              </div>
-            </div>
-            <div className="text-2xl font-bold text-emerald-400 mb-1">
-              {stats.total_members.toLocaleString()}
-            </div>
-            <p className="text-xs text-slate-400">
-              ₹100 Active Passholders
-            </p>
-          </Card>
-        </Link>
-
-        {/* Orders */}
-        <Link to="/orders" className="block group">
-          <Card className="p-5 border-slate-800 hover:border-slate-700 transition-colors">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-medium text-slate-400">Total Orders</span>
-              <div className="w-9 h-9 rounded-lg bg-sky-500/10 text-sky-400 flex items-center justify-center">
-                <ShoppingBag className="w-4 h-4" />
-              </div>
-            </div>
-            <div className="text-2xl font-bold text-sky-400 mb-1">
-              {stats.total_orders.toLocaleString()}
-            </div>
-            <p className="text-xs text-slate-400">
-              Store order volume
-            </p>
-          </Card>
-        </Link>
-
-        {/* Payments */}
-        <Link to="/payments" className="block group">
-          <Card className="p-5 border-slate-800 hover:border-slate-700 transition-colors">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-medium text-slate-400">Total Payments</span>
-              <div className="w-9 h-9 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center">
-                <CreditCard className="w-4 h-4" />
-              </div>
-            </div>
-            <div className="text-2xl font-bold text-purple-400 mb-1">
-              {stats.total_payments.toLocaleString()}
-            </div>
-            <p className="text-xs text-slate-400">
-              Transactions & settlements
-            </p>
-          </Card>
-        </Link>
+        {metricCards.map((m) => {
+          const Icon = m.icon;
+          return (
+            <Link key={m.title} to={m.to} className="block group">
+              <Card className="hover:border-slate-300 transition-colors">
+                <div className="flex items-center justify-between text-slate-500 mb-2">
+                  <span className="text-xs font-medium">{m.title}</span>
+                  <Icon className="w-4 h-4 text-slate-400 group-hover:text-slate-600 transition-colors" />
+                </div>
+                <div className="text-2xl font-semibold text-slate-900 tracking-tight">
+                  {m.value}
+                </div>
+                <p className="text-xs text-slate-500 mt-1">{m.subtext}</p>
+              </Card>
+            </Link>
+          );
+        })}
       </div>
 
-      {/* Main Management Sections */}
+      {/* Core Management Sections */}
       <div>
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-base font-semibold text-white">Management Modules</h2>
-          <span className="text-xs text-slate-400">Direct navigation</span>
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-sm font-semibold text-slate-900">Operations & Management</h2>
+          <span className="text-xs text-slate-500">Direct module navigation</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {coreModules.map((mod) => {
-            const Icon = mod.icon;
+          {quickNav.map((item) => {
+            const Icon = item.icon;
             return (
               <Link
-                key={mod.to}
-                to={mod.to}
-                className="p-5 rounded-xl bg-[#111827] border border-slate-800 hover:border-slate-700 transition-colors group block"
+                key={item.title}
+                to={item.to}
+                className="group block"
               >
-                <div className="flex items-start justify-between mb-3">
-                  <div className={`w-10 h-10 rounded-lg ${mod.bgColor} ${mod.color} flex items-center justify-center`}>
-                    <Icon className="w-5 h-5" />
+                <Card className="h-full hover:border-slate-300 hover:shadow-sm transition-all">
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center group-hover:bg-amber-50 group-hover:text-amber-700 transition-colors">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <Badge variant="default" size="xs">
+                      {item.count} {item.countLabel}
+                    </Badge>
                   </div>
-                  <span className="text-xs font-medium text-slate-400 group-hover:text-amber-400 transition-colors inline-flex items-center gap-1">
-                    Open <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-                <h3 className="text-sm font-semibold text-white group-hover:text-amber-400 transition-colors mb-1">
-                  {mod.title}
-                </h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  {mod.description}
-                </p>
+                  <h3 className="text-sm font-medium text-slate-900 group-hover:text-amber-700 transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </Card>
               </Link>
             );
           })}
         </div>
       </div>
 
-      {/* System Telemetry & Operational Health */}
-      <Card className="p-6 border-slate-800">
-        <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
-          <div className="flex items-center gap-2.5">
-            <Activity className="w-4 h-4 text-emerald-400" />
-            <h3 className="text-sm font-semibold text-white">Platform Services Status</h3>
-          </div>
-          <span className="text-xs font-medium text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
-            All Systems Operational
+      {/* Operational Service Health */}
+      <Card className="p-4 sm:p-5">
+        <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Platform System Health
+          </h3>
+          <span className="text-xs text-slate-500 flex items-center gap-1.5 font-medium">
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            Active & Responsive
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-          <div className="p-3.5 rounded-lg bg-[#0b0f19] border border-slate-800 flex items-center justify-between">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/60 flex items-center justify-between">
             <div>
-              <p className="text-slate-400">Razorpay Gateway</p>
-              <p className="font-medium text-white mt-0.5">Payment API</p>
+              <p className="font-medium text-slate-800">Payment Gateway</p>
+              <p className="text-[11px] text-slate-500">Razorpay sandbox</p>
             </div>
-            <span className="text-emerald-400 font-medium inline-flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5" /> Connected
-            </span>
+            <Badge variant="success" size="xs">Connected</Badge>
           </div>
 
-          <div className="p-3.5 rounded-lg bg-[#0b0f19] border border-slate-800 flex items-center justify-between">
+          <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/60 flex items-center justify-between">
             <div>
-              <p className="text-slate-400">MongoDB Database</p>
-              <p className="font-medium text-white mt-0.5">Primary Store</p>
+              <p className="font-medium text-slate-800">Primary Database</p>
+              <p className="text-[11px] text-slate-500">MongoDB cluster</p>
             </div>
-            <span className="text-emerald-400 font-medium inline-flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5" /> Healthy
-            </span>
+            <Badge variant="success" size="xs">Healthy</Badge>
           </div>
 
-          <div className="p-3.5 rounded-lg bg-[#0b0f19] border border-slate-800 flex items-center justify-between">
+          <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/60 flex items-center justify-between">
             <div>
-              <p className="text-slate-400">Defense Privilege</p>
-              <p className="font-medium text-white mt-0.5">10% Off Engine</p>
+              <p className="font-medium text-slate-800">Defense Privilege</p>
+              <p className="text-[11px] text-slate-500">10% Off verification</p>
             </div>
-            <span className="text-emerald-400 font-medium inline-flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5" /> Active
-            </span>
+            <Badge variant="success" size="xs">Active</Badge>
           </div>
 
-          <div className="p-3.5 rounded-lg bg-[#0b0f19] border border-slate-800 flex items-center justify-between">
+          <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/60 flex items-center justify-between">
             <div>
-              <p className="text-slate-400">Partner QR Check-in</p>
-              <p className="font-medium text-white mt-0.5">Clinics & Dorms</p>
+              <p className="font-medium text-slate-800">Partner Facility Check-in</p>
+              <p className="text-[11px] text-slate-500">HMAC-signed QR</p>
             </div>
-            <span className="text-emerald-400 font-medium inline-flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5" /> Ready
-            </span>
+            <Badge variant="success" size="xs">Ready</Badge>
           </div>
         </div>
       </Card>

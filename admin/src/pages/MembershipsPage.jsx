@@ -87,13 +87,13 @@ export default function MembershipsPage() {
   return (
     <div className="space-y-6 max-w-7xl">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/80">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
-            <ShieldCheck className="w-6 h-6 text-amber-400" />
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2.5">
+            <ShieldCheck className="w-6 h-6 text-amber-500" />
             <span>VIP Athlete Memberships</span>
           </h1>
-          <p className="text-slate-400 text-sm mt-0.5">
+          <p className="text-slate-500 text-xs sm:text-sm mt-0.5">
             Active ₹100 passholders, card validity, and partner facility check-in privileges.
           </p>
         </div>
@@ -111,16 +111,16 @@ export default function MembershipsPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <Card className="p-4 border-slate-800 bg-[#111827]">
+      <Card className="p-4 border border-slate-200/80 bg-white">
         <form onSubmit={handleSearchSubmit} className="flex flex-col md:flex-row gap-3 items-center">
           <div className="relative flex-1 w-full">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-500" />
+            <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
             <input
               type="text"
               placeholder="Search by mobile, email, or card number..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/20"
             />
           </div>
 
@@ -131,7 +131,7 @@ export default function MembershipsPage() {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="px-3 py-1.5 border border-slate-700 rounded-lg text-xs bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
+              className="px-3 py-1.5 border border-slate-300 rounded-lg text-xs bg-white text-slate-900 focus:outline-none focus:border-amber-500"
             >
               <option value="">All Statuses</option>
               <option value="ACTIVE">Active Only</option>

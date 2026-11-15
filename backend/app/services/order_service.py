@@ -451,6 +451,22 @@ async def create_authoritative_order(user: dict, req: OrderCreateRequest) -> dic
 
     final_payable_paise = max(0, subtotal_paise - discount_paise + delivery_charge_paise + tax_paise)
 
+    # 6b. Authoritative Wallet Deduction Calculation
+    wallet_paid_paise = 0
+    remaining_payable_paise = final_payable_paise
+    payment_method = "GATEWAY"
+
+    if req.use_wallet and final_payable_paise > 0:
+        wallet = await db.wallets.find_one({"user_id": user_id})
+        available_wallet_paise = max(0, int(wallet.get("balance_paise", 0))) if wallet else 0
+        if available_wallet_paise > 0:
+            wallet_paid_paise = min(available_wallet_paise, final_payable_paise)
+            remaining_payable_paise = final_payable_paise - wallet_paid_paise
+            if remaining_payable_paise == 0:
+                payment_method = "WALLET"
+            else:
+                payment_method = "MIXED_WALLET_GATEWAY"
+
     # 7. Generate Unique Order Number with retry loop
     order_number = None
     for _ in range(5):
@@ -493,6 +509,9 @@ async def create_authoritative_order(user: dict, req: OrderCreateRequest) -> dic
         "delivery_charge_paise": delivery_charge_paise,
         "tax_paise": tax_paise,
         "final_payable_paise": final_payable_paise,
+        "wallet_paid_paise": wallet_paid_paise,
+        "remaining_payable_paise": remaining_payable_paise,
+        "payment_method": payment_method,
         "business_config_snapshot": {
             "standard_delivery_charge_paise": standard_delivery,
             "free_delivery_threshold_paise": free_threshold,
@@ -520,6 +539,57 @@ async def create_authoritative_order(user: dict, req: OrderCreateRequest) -> dic
             {"_id": reservation_id},
             {"$set": {"status": "COMMITTED", "order_number": order_number}}
         )
+
+    # 9. If 100% covered by wallet, complete transaction and confirm order immediately!
+    if payment_method == "WALLET" and wallet_paid_paise > 0 and remaining_payable_paise == 0:
+        from app.services.wallet_service import execute_wallet_transaction
+        from app.schemas.wallet_schema import TransactionType, TransactionDirection
+        
+        # Atomically debit customer wallet
+        try:
+            wallet_txn = await execute_wallet_transaction(
+                user_id=user_id,
+                direction=TransactionDirection.DEBIT,
+                amount_paise=wallet_paid_paise,
+                transaction_type=TransactionType.ORDER_PAYMENT_DEBIT,
+                reason=f"Payment for Order #{order_number}",
+                description=f"100% wallet payment for order #{order_number}",
+                reference_type="ORDER_PAYMENT",
+                reference_id=order_number,
+                idempotency_key=f"{clean_idempotency_key}:wallet_order" if clean_idempotency_key else f"order:{order_number}:wallet",
+                actor="CUSTOMER_CHECKOUT",
+                actor_id=user_id,
+            )
+
+            # Mark order as CONFIRMED & PAID
+            paid_entry = {
+                "status": OrderStatus.CONFIRMED.value,
+                "previous_status": OrderStatus.PENDING_PAYMENT.value,
+                "changed_by": user.get("email", "customer"),
+                "changed_at": now,
+                "notes": f"Full payment completed using Wallet (TXN: {wallet_txn.get('transaction_id')})",
+            }
+
+            await db.orders.update_one(
+                {"_id": order_doc["_id"]},
+                {
+                    "$set": {
+                        "order_status": OrderStatus.CONFIRMED.value,
+                        "payment_status": PaymentStatus.PAID.value,
+                        "wallet_transaction_id": wallet_txn.get("transaction_id"),
+                        "paid_at": now,
+                        "updated_at": now,
+                    },
+                    "$push": {"status_history": paid_entry},
+                }
+            )
+            order_doc["order_status"] = OrderStatus.CONFIRMED.value
+            order_doc["payment_status"] = PaymentStatus.PAID.value
+            order_doc["wallet_transaction_id"] = wallet_txn.get("transaction_id")
+            order_doc["status_history"].append(paid_entry)
+        except Exception as e:
+            # If wallet deduction fails, order remains PENDING_PAYMENT
+            pass
 
     return serialize_order_doc(order_doc)
 

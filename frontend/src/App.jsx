@@ -43,6 +43,7 @@ const ForgotPasswordPage = lazy(() => import('./pages/auth/ForgotPasswordPage'))
 const OverviewPage = lazy(() => import('./pages/dashboard/OverviewPage'));
 const CardPage = lazy(() => import('./pages/dashboard/CardPage'));
 const WalletPage = lazy(() => import('./pages/dashboard/WalletPage'));
+const ClaimRewardsPage = lazy(() => import('./pages/dashboard/ClaimRewardsPage'));
 const CookeyTrackerPage = lazy(() => import('./pages/dashboard/CookeyTrackerPage'));
 const OrdersPage = lazy(() => import('./pages/dashboard/OrdersPage'));
 const CouponsPage = lazy(() => import('./pages/dashboard/CouponsPage'));
@@ -190,6 +191,46 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <WalletPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/claim-center"
+              element={
+                <ProtectedRoute>
+                  <ClaimRewardsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/account/claim-center"
+              element={
+                <ProtectedRoute>
+                  <ClaimRewardsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/claim-rewards"
+              element={
+                <ProtectedRoute>
+                  <ClaimRewardsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/account/claim"
+              element={
+                <ProtectedRoute>
+                  <ClaimRewardsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/claim"
+              element={
+                <ProtectedRoute>
+                  <ClaimRewardsPage />
                 </ProtectedRoute>
               }
             />

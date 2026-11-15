@@ -135,7 +135,7 @@ export default function MembershipPage() {
           <Sparkles className="w-3.5 h-3.5" />
           <span>BigChamp Athlete Pass &bull; Nationwide Privilege</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-syne font-black text-white tracking-tight mt-3">
+        <h1 className="text-2xl sm:text-3xl font-syne font-bold text-white tracking-tight mt-2.5">
           {settings?.display_name || 'Bigchamp VIP Athlete Pass'}
         </h1>
         <p className="text-sm sm:text-base text-slate-300 mt-2 max-w-2xl leading-relaxed">
@@ -311,7 +311,7 @@ export default function MembershipPage() {
                       type="button"
                       onClick={handlePurchaseOrRenew}
                       disabled={purchasing}
-                      className="w-full py-4 px-6 rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-slate-950 font-syne font-black text-sm uppercase tracking-wider shadow-lg shadow-amber-500/30 hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                      className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-amber-500/25 hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                     >
                       {purchasing ? (
                         <>

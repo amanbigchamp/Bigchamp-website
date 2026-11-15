@@ -138,30 +138,30 @@ export default function PaymentsPage() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="p-4 border-slate-800 bg-[#111827]">
-          <p className="text-xs font-medium text-slate-400">Total Captured Volume</p>
-          <p className="text-2xl font-bold text-white mt-1">₹{totalVolumeRupees}</p>
+        <Card className="p-4 border border-slate-200/80 bg-white shadow-xs">
+          <p className="text-xs font-medium text-slate-500">Total Captured Volume</p>
+          <p className="text-2xl font-bold text-slate-900 mt-1">₹{totalVolumeRupees}</p>
           <p className="text-[11px] text-slate-500 mt-0.5">Successful payment volume</p>
         </Card>
 
-        <Card className="p-4 border-slate-800 bg-[#111827]">
-          <p className="text-xs font-medium text-slate-400">Successful Payments</p>
-          <p className="text-2xl font-bold text-emerald-400 mt-1">{successCount}</p>
+        <Card className="p-4 border border-slate-200/80 bg-white shadow-xs">
+          <p className="text-xs font-medium text-slate-500">Successful Payments</p>
+          <p className="text-2xl font-bold text-emerald-600 mt-1">{successCount}</p>
           <p className="text-[11px] text-slate-500 mt-0.5">Verified via webhook</p>
         </Card>
 
-        <Card className="p-4 border-slate-800 bg-[#111827]">
-          <p className="text-xs font-medium text-slate-400">Failed / Cancelled</p>
-          <p className="text-2xl font-bold text-rose-400 mt-1">{failedCount}</p>
+        <Card className="p-4 border border-slate-200/80 bg-white shadow-xs">
+          <p className="text-xs font-medium text-slate-500">Failed / Cancelled</p>
+          <p className="text-2xl font-bold text-rose-600 mt-1">{failedCount}</p>
           <p className="text-[11px] text-slate-500 mt-0.5">Rejected or expired attempts</p>
         </Card>
 
-        <Card className="p-4 border-slate-800 bg-[#111827]">
-          <p className="text-xs font-medium text-slate-400">Gateway Provider</p>
-          <p className="text-xl font-bold text-white mt-1 flex items-center gap-1.5">
-            <CreditCard className="w-5 h-5 text-amber-400" /> Razorpay Test
+        <Card className="p-4 border border-slate-200/80 bg-white shadow-xs">
+          <p className="text-xs font-medium text-slate-500">Gateway Provider</p>
+          <p className="text-xl font-bold text-slate-900 mt-1 flex items-center gap-1.5">
+            <CreditCard className="w-5 h-5 text-amber-500" /> Razorpay Test
           </p>
-          <p className="text-[11px] text-emerald-400 mt-0.5 font-medium">HMAC-SHA256 Active</p>
+          <p className="text-[11px] text-emerald-600 mt-0.5 font-medium">HMAC-SHA256 Active</p>
         </Card>
       </div>
 

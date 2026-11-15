@@ -130,12 +130,17 @@ async def create_payment_order(
             detail=f"Order is not eligible for payment. Status: {order.get('order_status')}, Payment: {order.get('payment_status')}",
         )
 
-    # Server-authoritative payable amount
-    amount_paise = order.get("final_payable_paise", 0)
+    # Server-authoritative payable amount (respects wallet deduction if mixed payment)
+    remaining_paise = order.get("remaining_payable_paise")
+    if remaining_paise is not None:
+        amount_paise = remaining_paise
+    else:
+        amount_paise = order.get("final_payable_paise", 0)
+
     if amount_paise <= 0:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Payable amount must be strictly greater than 0 paise",
+            detail="Order has zero external payable amount (paid by wallet or free).",
         )
 
     now = datetime.now(timezone.utc)
@@ -746,6 +751,33 @@ async def finalize_successful_payment(
         # -------------------------------------------------------------
         final_pay_status = PaymentStatus.REQUIRES_RECONCILIATION.value if discrepancy else PaymentStatus.SUCCESS.value
         final_op_state = PaymentOperationState.REQUIRES_RECONCILIATION.value if discrepancy else PaymentOperationState.COMPLETED.value
+
+        # Step 4b: If mixed payment (wallet + gateway), debit customer wallet now
+        wallet_paid_paise = int(order.get("wallet_paid_paise") or 0)
+        if wallet_paid_paise > 0 and not order.get("wallet_transaction_id"):
+            from app.services.wallet_service import execute_wallet_transaction
+            from app.schemas.wallet_schema import TransactionType, TransactionDirection
+            try:
+                wallet_txn = await execute_wallet_transaction(
+                    user_id=str(order["user_id"]),
+                    direction=TransactionDirection.DEBIT,
+                    amount_paise=wallet_paid_paise,
+                    transaction_type=TransactionType.ORDER_PAYMENT_DEBIT,
+                    reason=f"Payment for Order #{order['order_number']}",
+                    description=f"Partial wallet payment of ₹{wallet_paid_paise / 100:.2f} for order #{order['order_number']}",
+                    reference_type="ORDER_PAYMENT",
+                    reference_id=order["order_number"],
+                    idempotency_key=f"order:{order['order_number']}:wallet_mixed",
+                    actor="CUSTOMER_CHECKOUT",
+                    actor_id=str(order["user_id"]),
+                )
+                await db.orders.update_one(
+                    {"_id": order["_id"]},
+                    {"$set": {"wallet_transaction_id": wallet_txn.get("transaction_id")}}
+                )
+            except Exception as e:
+                # Log error if wallet debit encounters unexpected issue
+                logger.error(f"Failed to debit mixed wallet amount for order {order['order_number']}: {e}")
 
         await db.payments.update_one(
             {"_id": payment["_id"]},

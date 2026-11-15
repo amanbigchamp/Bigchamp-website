@@ -268,7 +268,7 @@ export default function StorePage() {
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight font-display">
+          <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white tracking-tight font-display">
             {activePromo.title}
           </h2>
 
@@ -283,7 +283,7 @@ export default function StorePage() {
                   setCategoryFilter(activePromo.linkCategory);
                   updateFilters({ category: activePromo.linkCategory, page: 1 });
                 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow-md shadow-cyan-500/20 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-md shadow-cyan-500/20 transition-all cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>{activePromo.cta}</span>
@@ -291,7 +291,7 @@ export default function StorePage() {
             ) : (
               <Link
                 to={activePromo.linkPath}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow-md shadow-cyan-500/20 transition-all"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-md shadow-cyan-500/20 transition-all"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>{activePromo.cta}</span>

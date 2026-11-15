@@ -109,6 +109,7 @@ class OrderCreateRequest(BaseModel):
     items: List[OrderItemRequest] = Field(..., min_length=1, description="List of items to purchase")
     delivery_address: DeliveryAddressSchema
     coupon_code: Optional[str] = Field(default=None, max_length=50, description="Optional discount coupon code")
+    use_wallet: bool = Field(default=False, description="Whether to apply available customer wallet balance towards payment")
     idempotency_key: Optional[str] = Field(default=None, max_length=100, description="Client-generated key to prevent duplicate orders")
     notes: Optional[str] = Field(default=None, max_length=300, description="Optional customer delivery instructions")
 
@@ -154,6 +155,9 @@ class OrderResponse(BaseModel):
     delivery_charge_paise: int = 0
     tax_paise: int = 0
     final_payable_paise: int
+    wallet_paid_paise: int = 0
+    remaining_payable_paise: int = 0
+    payment_method: str = "GATEWAY"
     business_config_snapshot: Optional[Dict[str, Any]] = None
     delivery_address: DeliveryAddressSchema
     order_status: OrderStatus

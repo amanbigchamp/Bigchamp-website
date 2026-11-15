@@ -95,7 +95,7 @@ export default function OffersPage() {
           <Sparkles className="w-4 h-4 text-amber-400" />
           <span>Active Store Offers & Discounts</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight font-display">
+        <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-display">
           Exclusive Offers & Coupons
         </h1>
         <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto">

@@ -193,45 +193,45 @@ export function StoreHeroCarousel({ onSelectCategory }) {
         </div>
 
         {/* Center: Big Bold Athletic Typography & CTAs */}
-        <div className="max-w-2xl sm:max-w-3xl space-y-4 sm:space-y-6">
-          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight font-display leading-[1.05] uppercase drop-shadow-[0_4px_24px_rgba(0,0,0,1)]">
+        <div className="max-w-2xl sm:max-w-3xl space-y-4 sm:space-y-5">
+          <h1 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-white tracking-tight font-display leading-[1.12] uppercase drop-shadow-[0_4px_24px_rgba(0,0,0,1)]">
             <span className="block">{activeBanner.titlePrefix}</span>
             <span className={`block text-transparent bg-clip-text bg-gradient-to-r ${activeBanner.accentColor}`}>
               {activeBanner.titleHighlight}
             </span>
           </h1>
 
-          <p className="text-sm sm:text-base md:text-lg text-slate-200 leading-relaxed font-sans max-w-xl sm:max-w-2xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+          <p className="text-sm sm:text-base text-slate-200 leading-relaxed font-sans max-w-xl sm:max-w-2xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
             {activeBanner.description}
           </p>
 
           {/* Athlete Perks Strip */}
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-1">
             {activeBanner.perks.map((perk, i) => (
               <div
                 key={i}
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-200 bg-slate-900/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 shadow-sm"
+                className="inline-flex items-center gap-2 text-xs font-medium text-slate-200 bg-slate-900/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 shadow-sm"
               >
-                <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                 <span>{perk}</span>
               </div>
             ))}
           </div>
 
           {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2 sm:pt-4">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
               to={activeBanner.linkPath}
               onClick={() => handleCtaClick(activeBanner.category, activeBanner.linkPath)}
-              className="inline-flex items-center gap-2.5 px-7 sm:px-9 py-3.5 sm:py-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-cyan-500/30 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-cyan-500/25 transition-all hover:scale-102 active:scale-98 cursor-pointer"
             >
-              <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
+              <ShoppingBag className="w-4 h-4" />
               <span>{activeBanner.ctaPrimary}</span>
             </Link>
 
             <a
               href="#shop-storefront"
-              className="inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm uppercase tracking-wider backdrop-blur-xl border border-white/20 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm uppercase tracking-wider backdrop-blur-xl border border-white/20 transition-all hover:scale-102 active:scale-98 cursor-pointer"
             >
               <span>{activeBanner.ctaSecondary}</span>
               <ArrowRight className="w-4 h-4" />

@@ -176,7 +176,7 @@ export default function PartnersPage() {
       )}
 
       {/* Filter and Search Bar */}
-      <Card className="p-4 border-slate-800 bg-[#111827]">
+      <Card className="p-4 border border-slate-200/80 bg-white shadow-xs">
         <div className="flex flex-col md:flex-row gap-3 justify-between items-center">
           <div className="flex flex-wrap gap-1.5 w-full md:w-auto">
             {['', 'PENDING', 'ACTIVE', 'REJECTED', 'SUSPENDED'].map((st) => (
@@ -186,7 +186,7 @@ export default function PartnersPage() {
                 className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
                   statusFilter === st
                     ? 'bg-amber-500 text-slate-950 font-semibold'
-                    : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-700/60'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200'
                 }`}
               >
                 {st === '' ? 'All Partners' : st}
@@ -201,9 +201,9 @@ export default function PartnersPage() {
                 placeholder="Search by name, city, email..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/30"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500"
               />
-              <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-2.5" />
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
             </div>
             <Button type="submit" size="sm" variant="secondary">
               Search
@@ -213,10 +213,10 @@ export default function PartnersPage() {
       </Card>
 
       {/* Partners Table */}
-      <Card className="overflow-hidden border-slate-800 bg-[#111827] p-0">
+      <Card className="overflow-hidden border border-slate-200/80 bg-white p-0 shadow-xs">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-slate-300">
-            <thead className="bg-[#0f172a] text-slate-400 font-semibold uppercase tracking-wider border-b border-slate-800">
+          <table className="w-full text-left text-xs text-slate-700">
+            <thead className="bg-slate-50 text-slate-600 font-semibold uppercase tracking-wider border-b border-slate-200">
               <tr>
                 <th className="px-5 py-3">Business Name</th>
                 <th className="px-5 py-3">Type &amp; Location</th>
@@ -227,7 +227,7 @@ export default function PartnersPage() {
                 <th className="px-5 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800">
+            <tbody className="divide-y divide-slate-100">
               {loading ? (
                 <tr>
                   <td colSpan="7" className="px-6 py-12 text-center text-slate-400">
@@ -248,27 +248,27 @@ export default function PartnersPage() {
                 partners.map((p) => {
                   const pendingRupees = (p.pending_payout_paise || 0) / 100;
                   return (
-                    <tr key={p.id} className="hover:bg-slate-800/40 transition-colors">
-                      <td className="px-5 py-3.5 font-medium text-white">
+                    <tr key={p.id} className="hover:bg-slate-50 transition-colors">
+                      <td className="px-5 py-3.5 font-medium text-slate-900">
                         {p.business_name}
                         <div className="text-[10px] text-slate-500 font-mono mt-0.5">{p.id}</div>
                       </td>
                       <td className="px-5 py-3.5">
-                        <span className="font-medium text-slate-200">{p.business_type}</span>
-                        <div className="text-[11px] text-slate-400">
+                        <span className="font-medium text-slate-800">{p.business_type}</span>
+                        <div className="text-[11px] text-slate-500">
                           {p.city}, {p.state}
                         </div>
                       </td>
                       <td className="px-5 py-3.5">
-                        <div className="text-slate-200 font-medium">{p.contact_person}</div>
-                        <div className="text-[11px] text-slate-400">{p.email}</div>
-                        <div className="text-[11px] text-slate-500">{p.phone}</div>
+                        <div className="text-slate-800 font-medium">{p.contact_person}</div>
+                        <div className="text-[11px] text-slate-500">{p.email}</div>
+                        <div className="text-[11px] text-slate-400">{p.phone}</div>
                       </td>
-                      <td className="px-5 py-3.5 font-mono text-slate-300">
+                      <td className="px-5 py-3.5 font-mono text-slate-700">
                         {p.commission_rate_percent !== undefined ? `${p.commission_rate_percent}%` : 'Standard'}
                       </td>
                       <td className="px-5 py-3.5 font-medium">
-                        <span className="text-white font-mono">₹{pendingRupees.toFixed(2)}</span>
+                        <span className="text-slate-900 font-mono font-bold">₹{pendingRupees.toFixed(2)}</span>
                         <div className="text-[10px] text-slate-500">
                           Settled: ₹{((p.total_settled_paise || 0) / 100).toFixed(2)}
                         </div>
@@ -320,22 +320,22 @@ export default function PartnersPage() {
         </div>
       </Card>
 
-      {/* Modals with Clean Dark Theme */}
+      {/* Modals with Clean Light SaaS Theme */}
       {statusModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-[#111827] p-6 rounded-xl max-w-md w-full border border-slate-800 space-y-4">
-            <h3 className="font-semibold text-base text-white">Update Partner Status</h3>
-            <p className="text-xs text-slate-400">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+          <div className="bg-white p-6 rounded-xl max-w-md w-full border border-slate-200 space-y-4 shadow-xl">
+            <h3 className="font-semibold text-base text-slate-900">Update Partner Status</h3>
+            <p className="text-xs text-slate-500">
               Change verification status or override commission percentage for{' '}
-              <strong className="text-white">{selectedPartner?.business_name}</strong>.
+              <strong className="text-slate-900">{selectedPartner?.business_name}</strong>.
             </p>
             <form onSubmit={handleUpdateStatus} className="space-y-3 pt-2">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Status</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Status</label>
                 <select
                   value={targetStatus}
                   onChange={(e) => setTargetStatus(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-amber-500"
                 >
                   <option value="ACTIVE">ACTIVE (Approved & Live)</option>
                   <option value="PENDING">PENDING (Review Needed)</option>
@@ -345,7 +345,7 @@ export default function PartnersPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1">
                   Custom Commission Rate (%)
                 </label>
                 <input
@@ -354,18 +354,18 @@ export default function PartnersPage() {
                   placeholder="Leave empty for category default"
                   value={customCommRate}
                   onChange={(e) => setCustomCommRate(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Review Notes</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Review Notes</label>
                 <textarea
                   rows="2"
                   placeholder="Optional review reason or notes..."
                   value={statusNotes}
                   onChange={(e) => setStatusNotes(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
@@ -383,16 +383,16 @@ export default function PartnersPage() {
       )}
 
       {settleModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-[#111827] p-6 rounded-xl max-w-md w-full border border-slate-800 space-y-4">
-            <h3 className="font-semibold text-base text-white">Execute Partner Settlement</h3>
-            <p className="text-xs text-slate-400">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+          <div className="bg-white p-6 rounded-xl max-w-md w-full border border-slate-200 space-y-4 shadow-xl">
+            <h3 className="font-semibold text-base text-slate-900">Execute Partner Settlement</h3>
+            <p className="text-xs text-slate-500">
               Record bank transfer or UPI payout for{' '}
-              <strong className="text-white">{selectedPartner?.business_name}</strong>.
+              <strong className="text-slate-900">{selectedPartner?.business_name}</strong>.
             </p>
             <form onSubmit={handleExecuteSettlement} className="space-y-3 pt-2">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Settlement Amount (₹) *</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Settlement Amount (₹) *</label>
                 <input
                   type="number"
                   step="0.01"
@@ -400,12 +400,12 @@ export default function PartnersPage() {
                   placeholder="e.g. 1500"
                   value={settleAmount}
                   onChange={(e) => setSettleAmount(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1">
                   Bank Reference / UTR Number
                 </label>
                 <input
@@ -413,18 +413,18 @@ export default function PartnersPage() {
                   placeholder="e.g. UTR12345678"
                   value={settleRef}
                   onChange={(e) => setSettleRef(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Settlement Notes</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Settlement Notes</label>
                 <textarea
                   rows="2"
                   placeholder="Transaction details..."
                   value={settleNotes}
                   onChange={(e) => setSettleNotes(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
@@ -442,16 +442,16 @@ export default function PartnersPage() {
       )}
 
       {commModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-[#111827] p-6 rounded-xl max-w-md w-full border border-slate-800 space-y-4">
-            <h3 className="font-semibold text-base text-white">Manual Commission Credit</h3>
-            <p className="text-xs text-slate-400">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+          <div className="bg-white p-6 rounded-xl max-w-md w-full border border-slate-200 space-y-4 shadow-xl">
+            <h3 className="font-semibold text-base text-slate-900">Manual Commission Credit</h3>
+            <p className="text-xs text-slate-500">
               Credit booking commission for{' '}
-              <strong className="text-white">{selectedPartner?.business_name}</strong>.
+              <strong className="text-slate-900">{selectedPartner?.business_name}</strong>.
             </p>
             <form onSubmit={handleRecordCommission} className="space-y-3 pt-2">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Booking Value (₹) *</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Booking Value (₹) *</label>
                 <input
                   type="number"
                   step="0.01"
@@ -459,12 +459,12 @@ export default function PartnersPage() {
                   placeholder="e.g. 500"
                   value={bookingAmount}
                   onChange={(e) => setBookingAmount(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1">
                   Booking Reference / Source ID *
                 </label>
                 <input
@@ -473,16 +473,16 @@ export default function PartnersPage() {
                   placeholder="e.g. BK-2026-001"
                   value={bookingSourceId}
                   onChange={(e) => setBookingSourceId(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Booking Type</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Booking Type</label>
                 <select
                   value={bookingType}
                   onChange={(e) => setBookingType(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-700 bg-[#0b0f19] text-white focus:outline-none focus:border-amber-500"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-amber-500"
                 >
                   <option value="BOOKING">Dormitory / Bed Booking</option>
                   <option value="PHYSIO">Physiotherapy Session</option>

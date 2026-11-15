@@ -32,6 +32,7 @@ from app.api.v1.lucky_draw import router as lucky_draw_router
 from app.api.v1.media import router as media_router
 from app.api.v1.storefront import router as storefront_router, admin_router as storefront_admin_router
 from app.api.v1.promotions import router as promotions_router
+from app.api.v1.claim import customer_router as claim_customer_router, admin_router as claim_admin_router
 
 api_router = APIRouter()
 
@@ -58,6 +59,8 @@ api_router.include_router(orders_router, prefix="/v1")
 api_router.include_router(wallet_router, prefix="/v1")
 api_router.include_router(payments_router, prefix="/v1")
 api_router.include_router(partners_router, prefix="/v1")
+api_router.include_router(claim_customer_router, prefix="/v1")
+api_router.include_router(claim_admin_router, prefix="/v1")
 api_router.include_router(referrals_router, prefix="/v1")
 api_router.include_router(finance_router, prefix="/v1")
 api_router.include_router(notifications_router, prefix="/v1")

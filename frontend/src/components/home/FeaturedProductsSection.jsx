@@ -90,7 +90,7 @@ export function FeaturedProductsSection() {
             <Sparkles className="w-3.5 h-3.5" />
             <span>Tournament Roster</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight font-display">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-display">
             Featured Match Equipment
           </h2>
           <p className="text-sm text-slate-400 max-w-xl">

@@ -159,7 +159,7 @@ export function ProductCard({ product }) {
           <div className="pt-2 border-t border-slate-800 flex items-end justify-between gap-2">
             <div className="flex flex-col">
               <div className="flex items-baseline gap-2">
-                <span className="text-base sm:text-lg font-black text-white">
+                <span className="text-base sm:text-lg font-bold text-white">
                   ₹{price.toLocaleString('en-IN')}
                 </span>
                 {compareAtPrice && compareAtPrice > price && (

@@ -18,6 +18,7 @@ import FaqsPage from './pages/FaqsPage';
 import OffersCouponsPage from './pages/OffersCouponsPage';
 import PaymentsPage from './pages/PaymentsPage';
 import MembershipsPage from './pages/MembershipsPage';
+import ClaimManagementPage from './pages/ClaimManagementPage';
 import MediaStudioPage from './pages/MediaStudioPage';
 import StorefrontBuilderPage from './pages/StorefrontBuilderPage';
 import PromotionsManagerPage from './pages/PromotionsManagerPage';
@@ -36,6 +37,8 @@ export default function App() {
         <Route path="/storefront/homepage" element={<StorefrontBuilderPage />} />
         <Route path="/marketing-popups" element={<PromotionsManagerPage />} />
         <Route path="/memberships" element={<MembershipsPage />} />
+        <Route path="/claims" element={<ClaimManagementPage />} />
+        <Route path="/wallet/claims" element={<ClaimManagementPage />} />
         <Route path="/users" element={<UsersPage />} />
         <Route path="/kyc" element={<KycQueuePage />} />
         <Route path="/products" element={<ProductsPage />} />

@@ -39,7 +39,7 @@ export function VipPassSection() {
             </div>
 
             <div className="space-y-2">
-              <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight font-display leading-[1.08]">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-display leading-tight">
                 Unlock Flat {discountPercent}% Off on Every Order.
               </h2>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">

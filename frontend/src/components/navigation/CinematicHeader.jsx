@@ -19,10 +19,14 @@ import {
   Boxes,
   ArrowRight,
   Sparkles,
+  Wallet,
+  Gift,
 } from 'lucide-react';
 import api from '../../services/api';
 import { useAuthStore } from '../../store/authStore';
 import { useCartStore } from '../../store/cartStore';
+import { useWalletStore } from '../../store/walletStore';
+import { useClaimStore } from '../../store/claimStore';
 
 const getCategoryMeta = (cat = {}) => {
   const name = String(cat.name || cat.slug || '').toUpperCase();
@@ -87,6 +91,8 @@ export function CinematicHeader() {
   const catMenuRef = useRef(null);
 
   const { user, isAuthenticated, logout } = useAuthStore();
+  const { balanceRupees, fetchWallet, reset: resetWallet } = useWalletStore();
+  const { hasUnclaimedReward, checkEligibilitySilently } = useClaimStore();
   const { items } = useCartStore();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -108,7 +114,13 @@ export function CinematicHeader() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Fetch real dynamic categories from admin product categories API
+  // Fetch user wallet balance & reward eligibility when authenticated
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchWallet();
+      checkEligibilitySilently();
+    }
+  }, [isAuthenticated, fetchWallet, checkEligibilitySilently]);
   useEffect(() => {
     let isMounted = true;
     api
@@ -407,7 +419,30 @@ export function CinematicHeader() {
 
               {/* Account Dropdown / Sign In Button */}
               {isAuthenticated ? (
-                <div className="relative" ref={dropdownRef}>
+                <div className="flex items-center gap-2">
+                  {/* Subtle Unclaimed Reward Indicator Pill */}
+                  {hasUnclaimedReward && (
+                    <Link
+                      to="/claim-center"
+                      className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/40 transition-all font-mono font-bold text-xs animate-pulse"
+                      title="Unclaimed reward available in Claim Center!"
+                    >
+                      <Gift className="w-3.5 h-3.5 text-amber-400" />
+                      <span>Reward Ready</span>
+                    </Link>
+                  )}
+
+                  {/* Customer Wallet Pill */}
+                  <Link
+                    to="/wallet"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 hover:text-emerald-200 border border-emerald-500/30 transition-all font-mono font-bold text-xs"
+                    title="Customer Wallet Balance"
+                  >
+                    <Wallet className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>₹{balanceRupees}</span>
+                  </Link>
+
+                  <div className="relative" ref={dropdownRef}>
                   <button
                     onClick={() => setUserDropdownOpen(!userDropdownOpen)}
                     className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-white/10 transition-colors cursor-pointer"
@@ -427,9 +462,51 @@ export function CinematicHeader() {
                         <div className="text-[11px] text-slate-400 truncate">
                           {user?.email || user?.mobile}
                         </div>
+                        <div className="mt-2 flex items-center gap-2">
+                          <Link
+                            to="/wallet"
+                            onClick={() => setUserDropdownOpen(false)}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[11px] font-bold hover:bg-emerald-500/25 transition-colors"
+                          >
+                            <Wallet className="w-3 h-3 text-emerald-400" />
+                            <span>Wallet: ₹{balanceRupees}</span>
+                          </Link>
+                        </div>
                       </div>
 
                       <div className="py-1">
+                        <Link
+                          to="/claim-center"
+                          onClick={() => setUserDropdownOpen(false)}
+                          className="flex items-center justify-between px-3 py-2 rounded-xl text-amber-300 hover:text-amber-200 hover:bg-amber-400/10 font-medium"
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <Gift className="w-4 h-4 text-amber-400" />
+                            <span>Claim Center</span>
+                          </div>
+                          {hasUnclaimedReward ? (
+                            <span className="text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-1.5 py-0.5 rounded">
+                              Claim Ready
+                            </span>
+                          ) : (
+                            <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 px-1.5 py-0.5 rounded">
+                              Rewards
+                            </span>
+                          )}
+                        </Link>
+                        <Link
+                          to="/wallet"
+                          onClick={() => setUserDropdownOpen(false)}
+                          className="flex items-center justify-between px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 font-medium"
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <Wallet className="w-4 h-4 text-emerald-400" />
+                            <span>Digital Wallet</span>
+                          </div>
+                          <span className="font-mono text-emerald-300 font-bold text-[11px]">
+                            ₹{balanceRupees}
+                          </span>
+                        </Link>
                         <Link
                           to="/orders"
                           onClick={() => setUserDropdownOpen(false)}
@@ -459,6 +536,7 @@ export function CinematicHeader() {
                       <div className="pt-1 border-t border-white/10">
                         <button
                           onClick={() => {
+                            resetWallet();
                             logout();
                             setUserDropdownOpen(false);
                           }}
@@ -470,6 +548,7 @@ export function CinematicHeader() {
                       </div>
                     </div>
                   )}
+                </div>
                 </div>
               ) : (
                 <Link
@@ -596,6 +675,57 @@ export function CinematicHeader() {
             >
               Membership
             </Link>
+
+            {isAuthenticated && (
+              <div className="pt-2 border-t border-white/10 space-y-1">
+                <Link
+                  to="/claim-center"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30 text-sm font-bold"
+                >
+                  <div className="flex items-center gap-2">
+                    <Gift className="w-4 h-4 text-amber-400" />
+                    <span>Claim Center</span>
+                  </div>
+                  {hasUnclaimedReward ? (
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-1.5 py-0.5 rounded animate-pulse">
+                      Claim Ready
+                    </span>
+                  ) : (
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 px-1.5 py-0.5 rounded">
+                      Rewards
+                    </span>
+                  )}
+                </Link>
+                <Link
+                  to="/wallet"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-sm font-bold font-mono"
+                >
+                  <div className="flex items-center gap-2">
+                    <Wallet className="w-4 h-4 text-emerald-400" />
+                    <span>My Wallet</span>
+                  </div>
+                  <span>₹{balanceRupees}</span>
+                </Link>
+                <Link
+                  to="/orders"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-300 hover:text-white"
+                >
+                  <Package className="w-4 h-4 text-cyan-400" />
+                  <span>My Orders</span>
+                </Link>
+                <Link
+                  to="/card"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-300 hover:text-white"
+                >
+                  <CreditCard className="w-4 h-4 text-cyan-400" />
+                  <span>Member Pass</span>
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       )}

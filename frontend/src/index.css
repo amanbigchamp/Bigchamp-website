@@ -13,6 +13,36 @@
   }
 }
 
+@layer utilities {
+  .heading-hero {
+    @apply text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-tight;
+  }
+  .heading-page {
+    @apply text-2xl sm:text-3xl font-bold tracking-tight leading-snug;
+  }
+  .heading-section {
+    @apply text-xl sm:text-2xl font-bold tracking-tight;
+  }
+  .heading-sub {
+    @apply text-lg font-semibold tracking-normal;
+  }
+  .heading-card {
+    @apply text-base font-semibold tracking-normal;
+  }
+  .body-lead {
+    @apply text-base sm:text-lg leading-relaxed text-slate-300;
+  }
+  .body-text {
+    @apply text-sm sm:text-base leading-relaxed text-slate-300;
+  }
+  .caption-text {
+    @apply text-xs sm:text-sm text-slate-400;
+  }
+  .badge-text {
+    @apply text-[10px] sm:text-xs font-bold uppercase tracking-wider;
+  }
+}
+
 /* 3D Perspective & Hardware-Accelerated Utilities */
 .perspective-1000 {
   perspective: 1000px;

@@ -220,6 +220,13 @@ async def register_user(payload: RegisterRequest) -> dict:
     result = await db.users.insert_one(user_doc)
     user_id = str(result.inserted_id)
 
+    # 5b. Auto-create Customer Wallet immediately (authoritative, zero balance, ACTIVE)
+    try:
+        from app.services.wallet_service import get_or_create_wallet
+        await get_or_create_wallet(user_id)
+    except Exception as e:
+        print(f"[WALLET-WARN] Failed to auto-create wallet for user {user_id}: {e}")
+
     # 6. Record pending referral attribution if referrer exists
     if referrer and referred_by_user_id:
         await db.referrals.insert_one({

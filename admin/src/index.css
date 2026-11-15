@@ -4,222 +4,40 @@
 
 @layer base {
   body {
-    background-color: #0b0f19 !important;
-    color: #f1f5f9;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    color: #ffffff;
+    color: #0f172a;
     font-weight: 600;
+    letter-spacing: -0.015em;
   }
 }
 
-/* Clean Custom Scrollbar */
+/* Subtle SaaS scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0f19;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #94a3b8;
 }
 
-/* Clean Accent Utilities */
-.g-gold {
-  color: #f59e0b !important;
-  font-weight: 600;
+/* Custom scrollbar utility */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
 }
-
-/* Clean Action Button */
-.btn-gold {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 13px;
-  background-color: #f59e0b;
-  color: #0b0f19 !important;
-  border: 0;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-.btn-gold:hover {
-  background-color: #fbbf24;
-}
-.btn-gold:active {
-  transform: scale(0.99);
-}
-
-/* Clean Card Utility */
-.glass-card {
-  background-color: #111827 !important;
-  border: 1px solid #1f2937 !important;
-  border-radius: 12px;
-  transition: border-color 0.15s ease;
-}
-.glass-card:hover {
-  border-color: #374151 !important;
-}
-
-/* =========================================================================
-   COMPREHENSIVE DARK THEME UTILITY OVERRIDES
-   Guarantees no light or grayish containers leak through in any page
-   ========================================================================= */
-
-/* Every card, container, panel that uses bg-white or variants */
-[class*="bg-white"],
-.bg-white {
-  background-color: #111827 !important;
-  color: #f1f5f9;
-}
-
-/* Light panels and filter tab containers */
-[class*="bg-slate-50"],
-[class*="bg-slate-100"] {
-  background-color: #161f30 !important;
-}
-
-[class*="bg-slate-200"] {
-  background-color: #1e293b !important;
-}
-
-/* Subtle borders */
-[class*="border-slate-100"],
-[class*="border-slate-200"],
-[class*="border-slate-300"],
-.border-slate-100,
-.border-slate-200,
-.border-slate-300 {
-  border-color: #1f2937 !important;
-}
-
-[class*="divide-slate-"] > :not([hidden]) ~ :not([hidden]) {
-  border-color: #1f2937 !important;
-}
-
-/* Text hierarchy */
-[class*="text-slate-900"],
-[class*="text-slate-800"],
-.text-slate-900,
-.text-slate-800 {
-  color: #ffffff !important;
-}
-
-[class*="text-slate-700"],
-[class*="text-slate-600"],
-.text-slate-700,
-.text-slate-600 {
-  color: #cbd5e1 !important;
-}
-
-[class*="text-slate-500"],
-.text-slate-500 {
-  color: #94a3b8 !important;
-}
-
-/* Table styling for dark theme */
-table {
-  color: #f1f5f9 !important;
-  border-collapse: separate;
-  border-spacing: 0;
-}
-
-thead,
-th,
-[class*="bg-slate-50"] th {
-  background-color: #0f172a !important;
-  color: #94a3b8 !important;
-  border-bottom: 1px solid #1f2937 !important;
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 11px;
-  letter-spacing: 0.05em;
-}
-
-tbody tr {
-  border-bottom: 1px solid #1f2937 !important;
-  transition: background-color 0.12s ease;
-}
-
-tbody tr:hover {
-  background-color: rgba(255, 255, 255, 0.03) !important;
-}
-
-/* Form inputs & select dropdowns */
-input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not(.btn-gold),
-select,
-textarea {
-  background-color: #0b0f19 !important;
-  border: 1px solid #334155 !important;
-  color: #f8fafc !important;
-  border-radius: 8px !important;
-  font-size: 13px !important;
-}
-
-input:not([type="checkbox"]):not([type="radio"]):focus,
-select:focus,
-textarea:focus {
-  border-color: #f59e0b !important;
-  box-shadow: 0 0 0 1px #f59e0b !important;
-  outline: none !important;
-}
-
-select option {
-  background-color: #111827 !important;
-  color: #f8fafc !important;
-}
-
-/* Clean status badges & pill highlights */
-[class*="bg-blue-100"],
-[class*="bg-blue-50"] {
-  background-color: rgba(59, 130, 246, 0.12) !important;
-  color: #60a5fa !important;
-  border: 1px solid rgba(59, 130, 246, 0.25) !important;
-}
-
-[class*="bg-emerald-100"],
-[class*="bg-emerald-50"] {
-  background-color: rgba(16, 185, 129, 0.12) !important;
-  color: #34d399 !important;
-  border: 1px solid rgba(16, 185, 129, 0.25) !important;
-}
-
-[class*="bg-amber-100"],
-[class*="bg-amber-50"] {
-  background-color: rgba(245, 158, 11, 0.12) !important;
-  color: #fbbf24 !important;
-  border: 1px solid rgba(245, 158, 11, 0.25) !important;
-}
-
-[class*="bg-purple-100"],
-[class*="bg-purple-50"] {
-  background-color: rgba(168, 85, 247, 0.12) !important;
-  color: #c084fc !important;
-  border: 1px solid rgba(168, 85, 247, 0.25) !important;
-}
-
-[class*="bg-rose-100"],
-[class*="bg-rose-50"],
-[class*="bg-red-50"] {
-  background-color: rgba(244, 63, 94, 0.12) !important;
-  color: #fb7185 !important;
-  border: 1px solid rgba(244, 63, 94, 0.25) !important;
-}
-
-/* Active tab button highlight */
-button.bg-slate-900,
-button.bg-white {
-  background-color: #f59e0b !important;
-  color: #0b0f19 !important;
-  font-weight: 600 !important;
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
 }

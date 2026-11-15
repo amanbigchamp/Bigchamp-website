@@ -105,6 +105,12 @@ async def list_registered_users(
         membership_info = active_members_map.get(uid)
         has_membership = membership_info is not None
 
+        # Fetch wallet info
+        wallet = await db.wallets.find_one({"$or": [{"user_id": uid}, {"user_id": _to_object_id(uid)}]})
+        balance_paise = wallet.get("balance_paise", 0) if wallet else 0
+        balance_inr = round(balance_paise / 100.0, 2)
+        wallet_status = wallet.get("status", "ACTIVE") if wallet else "ACTIVE"
+
         items.append({
             "id": uid,
             "full_name": doc.get("full_name") or "User",
@@ -117,6 +123,11 @@ async def list_registered_users(
             "has_membership": has_membership,
             "account_type": "VIP Member" if has_membership else "Normal User",
             "membership": membership_info,
+            "wallet": {
+                "balance_paise": balance_paise,
+                "balance_inr": balance_inr,
+                "status": wallet_status,
+            },
             "created_at": doc.get("created_at"),
             "last_login_at": doc.get("last_login_at"),
         })
@@ -195,9 +206,18 @@ async def get_user_detail(
             "status": "ACTIVE" if membership.get("is_active") else "EXPIRED",
         } if membership else None,
         "wallet": {
+            "balance_paise": wallet.get("balance_paise", 0) if wallet else 0,
             "balance_inr": (wallet.get("balance_paise", 0) / 100.0) if wallet else 0.0,
+            "currency": wallet.get("currency", "INR") if wallet else "INR",
+            "status": wallet.get("status", "ACTIVE") if wallet else "ACTIVE",
             "cookey_balance": wallet.get("cookey_balance", 0) if wallet else 0,
-        } if wallet else None,
+        } if wallet else {
+            "balance_paise": 0,
+            "balance_inr": 0.0,
+            "currency": "INR",
+            "status": "ACTIVE",
+            "cookey_balance": 0,
+        },
         "orders_summary": {
             "total_orders": total_orders,
             "recent": recent_orders,

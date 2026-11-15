@@ -56,23 +56,22 @@ export default function LandingPage() {
 
   const canvasRef = useRef(null);
   const videoRef = useRef(null);
-  const grainRef = useRef(null);
   const flareRef = useRef(null);
   const progressBarRef = useRef(null);
   const hudTextRef = useRef(null);
   const lenisRef = useRef(null);
 
   const [activeChapter, setActiveChapter] = useState(0);
-  const [loadedCount, setLoadedCount] = useState(0);
-  const [isPreloaded, setIsPreloaded] = useState(false);
+  const [isCanvasReady, setIsCanvasReady] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [contactInput, setContactInput] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
 
-  // References for animation loop
-  const framesRef = useRef([]);
+  // References for smooth animation loop & frame cache
+  const framesCacheRef = useRef(new Map());
+  const lastDrawnImgRef = useRef(null);
   const currentFrameRef = useRef(0);
   const targetFrameRef = useRef(0);
   const mouseRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
@@ -90,26 +89,69 @@ export default function LandingPage() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // 1. Film Grain Animation
+  // 1. Progressive High-Definition 3D Frame Preloader
   useEffect(() => {
-    const gc = grainRef.current;
-    if (!gc) return;
-    const gx = gc.getContext('2d');
-    if (!gx) return;
+    let cancelled = false;
 
-    const id = gx.createImageData(200, 200);
-    const interval = setInterval(() => {
-      const d = id.data;
-      const len = d.length;
-      for (let i = 0; i < len; i += 4) {
-        const v = (Math.random() * 255) | 0;
-        d[i] = d[i + 1] = d[i + 2] = v;
-        d[i + 3] = 255;
+    // Phase A: Immediately preload Priority 1 (Frames 0-15 and keyframes every 8th frame)
+    const priorityIndices = new Set();
+    for (let i = 0; i < 16; i++) priorityIndices.add(i);
+    for (let i = 16; i < TOTAL_FRAMES; i += 8) priorityIndices.add(i);
+
+    priorityIndices.forEach((idx) => {
+      const img = new Image();
+      const num = ('00' + idx).slice(-3);
+      img.src = `/assets/frames/frame_${num}.webp`;
+      img.onload = () => {
+        if (cancelled) return;
+        framesCacheRef.current.set(idx, img);
+        if (idx === 0) {
+          setIsCanvasReady(true);
+        }
+      };
+    });
+
+    // Phase B: Smooth non-blocking background queue for remaining frames
+    let currentIdx = 0;
+    const batchSize = 12;
+
+    const loadNextBatch = () => {
+      if (cancelled || currentIdx >= TOTAL_FRAMES) return;
+      const promises = [];
+      const end = Math.min(currentIdx + batchSize, TOTAL_FRAMES);
+
+      for (let i = currentIdx; i < end; i++) {
+        if (!framesCacheRef.current.has(i)) {
+          const p = new Promise((resolve) => {
+            const img = new Image();
+            const num = ('00' + i).slice(-3);
+            img.src = `/assets/frames/frame_${num}.webp`;
+            img.onload = () => {
+              if (!cancelled) framesCacheRef.current.set(i, img);
+              resolve();
+            };
+            img.onerror = () => resolve();
+          });
+          promises.push(p);
+        }
       }
-      gx.putImageData(id, 0, 0);
-    }, 80);
 
-    return () => clearInterval(interval);
+      currentIdx = end;
+      Promise.all(promises).then(() => {
+        if (!cancelled && currentIdx < TOTAL_FRAMES) {
+          setTimeout(loadNextBatch, 30);
+        }
+      });
+    };
+
+    // Kick off batch loading after priority frames begin
+    const timer = setTimeout(loadNextBatch, 80);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      framesCacheRef.current.clear();
+    };
   }, []);
 
   // 2. Interactive Parallax & Flashlight
@@ -199,46 +241,22 @@ export default function LandingPage() {
     };
   }, []);
 
-  // 4. Preload 240 High-Definition Frames
-  useEffect(() => {
-    const frames = [];
-    let count = 0;
-
-    for (let f = 0; f < TOTAL_FRAMES; f++) {
-      const img = new Image();
-      const num = ('00' + f).slice(-3);
-      img.src = `/assets/frames/frame_${num}.webp`;
-      img.onload = () => {
-        count++;
-        setLoadedCount(count);
-        if (count >= 12) {
-          setIsPreloaded(true);
-        }
-      };
-      img.onerror = () => {
-        count++;
-        setLoadedCount(count);
-      };
-      frames.push(img);
-    }
-    framesRef.current = frames;
-
-    return () => {
-      framesRef.current = [];
-    };
-  }, []);
-
-  // 5. Canvas Animation & Scrubber Render Loop
+  // 4. Butter-Smooth 60-120 FPS Scroll Scrubbing & Parallax Canvas Engine
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d', { alpha: false });
     if (!ctx) return;
 
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
     const resizeCanvas = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = window.innerWidth * dpr;
       canvas.height = window.innerHeight * dpr;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
     };
 
     window.addEventListener('resize', resizeCanvas, { passive: true });
@@ -247,28 +265,48 @@ export default function LandingPage() {
     let animationFrameId = null;
 
     const renderCanvasFrame = (frameIndex) => {
-      const frames = framesRef.current;
-      if (!frames || frames.length === 0) return;
+      const targetIdx = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(frameIndex)));
 
-      const idx = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(frameIndex)));
-      let img = frames[idx];
+      // Intelligent frame retrieval: Never jump back to frame 0!
+      let img = framesCacheRef.current.get(targetIdx);
       if (!img || !img.complete || img.naturalWidth === 0) {
-        img = frames[0];
+        // Search nearest neighbor in cache (up to 20 frames offset)
+        for (let offset = 1; offset <= 20; offset++) {
+          const prev = framesCacheRef.current.get(targetIdx - offset);
+          if (prev && prev.complete && prev.naturalWidth > 0) {
+            img = prev;
+            break;
+          }
+          const next = framesCacheRef.current.get(targetIdx + offset);
+          if (next && next.complete && next.naturalWidth > 0) {
+            img = next;
+            break;
+          }
+        }
       }
+
+      // If still not found, keep the last drawn image to prevent any flickering
+      if (!img && lastDrawnImgRef.current) {
+        img = lastDrawnImgRef.current;
+      }
+
       if (!img || !img.complete || img.naturalWidth === 0) return;
+
+      lastDrawnImgRef.current = img;
 
       const cw = canvas.width;
       const ch = canvas.height;
       const iw = img.naturalWidth;
       const ih = img.naturalHeight;
 
-      const scale = Math.max(cw / iw, ch / ih);
+      // 1.05 scale to ensure full coverage with mouse parallax without border gaps
+      const scale = Math.max(cw / iw, ch / ih) * 1.05;
       const nw = iw * scale;
       const nh = ih * scale;
 
       const m = mouseRef.current;
-      const nx = (cw - nw) / 2 + m.x * cw * 0.015;
-      const ny = (ch - nh) / 2 + m.y * ch * 0.012;
+      const nx = (cw - nw) / 2 + m.x * cw * 0.012;
+      const ny = (ch - nh) / 2 + m.y * ch * 0.010;
 
       ctx.drawImage(img, nx, ny, nw, nh);
     };
@@ -280,16 +318,16 @@ export default function LandingPage() {
         lenisRef.current.raf(now);
       }
 
-      // Mouse parallax smoothing
+      // Smooth mouse parallax lerp
       const m = mouseRef.current;
-      m.x += (m.targetX - m.x) * 0.08;
-      m.y += (m.targetY - m.y) * 0.08;
+      m.x += (m.targetX - m.x) * 0.06;
+      m.y += (m.targetY - m.y) * 0.06;
 
-      // Map scroll progress to target frame [0, 239]
+      // Map scroll progress smoothly to frame timeline [0, 239]
       targetFrameRef.current = scrollMetricsRef.current.progress * (TOTAL_FRAMES - 1);
 
-      // Silky frame smoothing lerp
-      currentFrameRef.current += (targetFrameRef.current - currentFrameRef.current) * 0.18;
+      // Silky frame lerp (0.14 factor provides instant response with butter-smooth deceleration)
+      currentFrameRef.current += (targetFrameRef.current - currentFrameRef.current) * 0.14;
 
       renderCanvasFrame(currentFrameRef.current);
     };
@@ -436,6 +474,7 @@ export default function LandingPage() {
           z-index: 0;
           overflow: hidden;
           pointer-events: none;
+          background: #020617;
         }
 
         #canvasFrame {
@@ -445,54 +484,51 @@ export default function LandingPage() {
           height: 100%;
           object-fit: cover;
           display: block;
+          z-index: 1;
+          /* Crystal clear, vibrant 3D enhancement: high clarity, zero murkiness */
+          filter: brightness(1.06) contrast(1.12) saturate(1.22);
+          image-rendering: -webkit-optimize-contrast;
+          transform: translateZ(0);
+          will-change: transform;
         }
 
         #bgVideo {
           position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
+          inset: -3% -3%;
+          width: 106%;
+          height: 106%;
           object-fit: cover;
-          z-index: -1;
-          filter: brightness(0.7) contrast(1.1);
+          z-index: 0;
+          filter: brightness(1.06) contrast(1.12) saturate(1.22);
+          transform: translateZ(0);
         }
 
-        /* Atmospheric Scrim & Contrast Overlays: Prevents any background bright spots from washing out text */
+        /* Clean Cinematic Vignette: 100% transparent center, subtle dark framing at edges */
         .fx-vig {
           position: fixed;
           inset: 0;
           z-index: 1;
           pointer-events: none;
-          background: radial-gradient(circle at 50% 50%, rgba(3, 7, 18, 0.35) 20%, rgba(3, 7, 18, 0.75) 65%, rgba(2, 6, 23, 0.95) 100%);
+          background: radial-gradient(circle at 50% 50%, rgba(2, 6, 23, 0) 35%, rgba(2, 6, 23, 0.3) 72%, rgba(2, 6, 23, 0.75) 100%);
         }
 
+        /* Subtle Linear Scrim: Soft tint behind header & footer, crystal clear in middle */
         .fx-shade {
           position: fixed;
           inset: 0;
           z-index: 1;
           pointer-events: none;
-          background: linear-gradient(180deg, rgba(3, 7, 18, 0.88) 0%, rgba(3, 7, 18, 0.25) 20%, rgba(3, 7, 18, 0.45) 80%, rgba(2, 6, 23, 0.92) 100%);
+          background: linear-gradient(180deg, rgba(2, 6, 23, 0.65) 0%, rgba(2, 6, 23, 0.15) 12%, transparent 22%, transparent 78%, rgba(2, 6, 23, 0.35) 88%, rgba(2, 6, 23, 0.85) 100%);
         }
 
+        /* Interactive Clean Lighting Accent (No milky haze) */
         #fl {
           position: fixed;
           inset: 0;
           z-index: 2;
           pointer-events: none;
-          mix-blend-mode: screen;
-          background: radial-gradient(circle at var(--x, 70%) var(--y, 30%), rgba(0, 240, 255, 0.08), transparent 30%);
-          transition: background 0.12s ease-out;
-        }
-
-        #gr {
-          position: fixed;
-          inset: 0;
-          z-index: 2;
-          pointer-events: none;
-          width: 100%;
-          height: 100%;
-          opacity: 0.03;
-          mix-blend-mode: overlay;
+          background: radial-gradient(circle at var(--x, 50%) var(--y, 40%), rgba(6, 182, 212, 0.04), transparent 35%);
+          transition: background 0.1s ease-out;
         }
 
         /* 2.39:1 Hollywood Letterbox Film Bars */
@@ -715,7 +751,7 @@ export default function LandingPage() {
         }
       `}</style>
 
-      {/* 1. Cinematic Background Viewport (Canvas Frame Scrubber) */}
+      {/* 1. Cinematic Background Viewport (Scroll-Driven 3D Canvas Scrubber + Ambient Fallback) */}
       <div id="viewport3D">
         <canvas ref={canvasRef} id="canvasFrame" />
         <video
@@ -726,15 +762,15 @@ export default function LandingPage() {
           playsInline
           autoPlay
           loop
-          style={{ opacity: isPreloaded ? 0.3 : 0.8, transition: 'opacity 0.8s ease' }}
+          preload="auto"
+          style={{ opacity: isCanvasReady ? 0 : 0.85, transition: 'opacity 0.8s ease' }}
         />
       </div>
 
-      {/* Atmospheric Contrast Overlays */}
+      {/* Atmospheric Contrast Overlays: Crystal-clear center, subtle edge framing */}
       <div className="fx-vig" />
       <div className="fx-shade" />
       <div ref={flareRef} id="fl" />
-      <canvas ref={grainRef} id="gr" width="200" height="200" />
 
       {/* Hollywood Letterbox Bars */}
       <div className="bar t" />
@@ -744,23 +780,10 @@ export default function LandingPage() {
       <div id="hud">
         <span className="dot" />
         <span ref={hudTextRef}>PROLOGUE · BORN TO WIN</span>
-        <span className="text-[10px] text-cyan-300 font-mono tracking-normal ml-2 opacity-95">
-          [{Math.round(scrollMetricsRef.current.progress * 100)}%]
-        </span>
       </div>
 
       {/* Top Scroll Progress Line */}
       <div ref={progressBarRef} id="progressBar" />
-
-      {/* Frame Preloader Indicator */}
-      {!isPreloaded && (
-        <div className="fixed bottom-12 right-6 z-40 bg-slate-950/95 border border-cyan-500/40 px-4 py-2 rounded-full backdrop-blur-xl flex items-center gap-3 shadow-2xl">
-          <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping" />
-          <span className="text-[11px] font-mono font-bold tracking-wider text-cyan-300 uppercase">
-            Loading Engine ({Math.min(100, Math.round((loadedCount / 30) * 100))}%)
-          </span>
-        </div>
-      )}
 
       {/* =========================================================================
           SECTION 1: UNIFIED MASTER STORE HEADER

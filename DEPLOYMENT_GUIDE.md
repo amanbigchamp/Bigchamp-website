@@ -9,7 +9,7 @@ Is project mein Nginx reverse proxy aur multi-domain routing completely configur
 | Domain / Host | Destination | Internal Proxy / Path | Description |
 |---|---|---|---|
 | **`bigchamp.in`** & **`www.bigchamp.in`** | Customer Frontend | `/var/www/frontend` | Main E-Commerce & Cinematic Sports Store |
-| **`bcpanel.bigchamp.com`** | Admin Console | `/var/www/admin` | Operations & Customer Management Portal |
+| **`bcpanel.bigchamp.in`** | Admin Console | `/var/www/admin` | Operations & Customer Management Portal |
 | **`partner.bigchamp.in`** | Partner Portal | `/var/www/partner` | Offline Gym / Partner Check-in System |
 | **Direct Port `80` (Catch-all)** | Default Fallback | `/var/www/frontend` | Direct IP / Localhost fallback |
 | **Direct Port `3080`** | Gateway Hub | `/var/www/portal` | Ecosystem Visual Hub |
@@ -29,13 +29,8 @@ Apne Domain DNS Provider (GoDaddy, Namecheap, Cloudflare, Hostinger, etc.) mein 
 |---|---|---|---|
 | **A** | `@` (bigchamp.in) | `Aapka_VPS_Public_IP` | Auto / 300s |
 | **A** | `www` | `Aapka_VPS_Public_IP` | Auto / 300s |
-| **A** | `partner` | `Aapka_VPS_Public_IP` | Auto / 300s |
-
-Aur `bigchamp.com` ke DNS provider par:
-
-| Type | Name / Host | Points to (Value) | TTL |
-|---|---|---|---|
 | **A** | `bcpanel` | `Aapka_VPS_Public_IP` | Auto / 300s |
+| **A** | `partner` | `Aapka_VPS_Public_IP` | Auto / 300s |
 
 ---
 
@@ -61,7 +56,7 @@ JWT_ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=15
 REFRESH_TOKEN_EXPIRE_DAYS=7
 QR_SIGNING_SECRET=super_secret_qr_signing_key_bigchamp_dev_1234567890
-CORS_ORIGINS=["http://bigchamp.in","https://bigchamp.in","http://www.bigchamp.in","https://www.bigchamp.in","http://bcpanel.bigchamp.com","https://bcpanel.bigchamp.com","http://partner.bigchamp.in","https://partner.bigchamp.in","http://api.bigchamp.in","https://api.bigchamp.in","*"]
+CORS_ORIGINS=["http://bigchamp.in","https://bigchamp.in","http://www.bigchamp.in","https://www.bigchamp.in","http://bcpanel.bigchamp.in","https://bcpanel.bigchamp.in","http://partner.bigchamp.in","https://partner.bigchamp.in","http://api.bigchamp.in","https://api.bigchamp.in","*"]
 ```
 
 ---
@@ -96,13 +91,13 @@ Domains live hone ke baad VPS par free Let's Encrypt SSL activate karne ke do si
 ### Method A: VPS Host Par Certbot (Recommended)
 Agar VPS host par Certbot install hai:
 ```bash
-sudo certbot certonly --standalone -d bigchamp.in -d www.bigchamp.in -d bcpanel.bigchamp.com -d partner.bigchamp.in
+sudo certbot certonly --standalone -d bigchamp.in -d www.bigchamp.in -d bcpanel.bigchamp.in -d partner.bigchamp.in
 ```
 
 ### Method B: Container Ke Andar Certbot
 Container ke andar direct execute karein:
 ```bash
-docker exec -it bigchamp-app certbot --nginx -d bigchamp.in -d www.bigchamp.in -d bcpanel.bigchamp.com -d partner.bigchamp.in
+docker exec -it bigchamp-app certbot --nginx -d bigchamp.in -d www.bigchamp.in -d bcpanel.bigchamp.in -d partner.bigchamp.in
 ```
 Certbot automatically SSL certificates link karke Nginx configuration ko HTTPS par secure kar dega!
 

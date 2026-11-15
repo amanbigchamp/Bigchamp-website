@@ -207,7 +207,7 @@ export default function ProductDetailPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 pb-28 sm:pb-16 space-y-12">
       {/* Breadcrumb Navigation */}
       <nav className="flex items-center gap-2 text-xs font-semibold text-slate-500 overflow-x-auto no-scrollbar">
         <Link to="/" className="hover:text-primary-900 shrink-0">
@@ -282,12 +282,12 @@ export default function ProductDetailPage() {
 
           {/* Thumbnails Row */}
           {images.length > 1 && (
-            <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
+            <div className="flex gap-2.5 sm:gap-3 overflow-x-auto pb-2 no-scrollbar">
               {images.map((img, idx) => (
                 <button
                   key={idx}
                   onClick={() => setSelectedImage(idx)}
-                  className={`w-20 h-20 rounded-2xl overflow-hidden border-2 shrink-0 transition-all ${
+                  className={`w-16 h-16 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${
                     selectedImage === idx
                       ? 'border-primary-900 shadow-md ring-2 ring-primary-200'
                       : 'border-slate-200 opacity-70 hover:opacity-100'
@@ -555,13 +555,48 @@ export default function ProductDetailPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
             {relatedProducts.map((relProduct) => (
               <ProductCard key={relProduct._id || relProduct.slug} product={relProduct} />
             ))}
           </div>
         </div>
       )}
+
+      {/* Sticky Mobile Add to Cart Bar */}
+      <div className="fixed bottom-0 left-0 right-0 z-40 p-3 bg-slate-950/95 backdrop-blur-xl border-t border-white/10 md:hidden flex items-center justify-between gap-3 shadow-2xl">
+        <div className="min-w-0">
+          <div className="text-[10px] text-slate-400 uppercase tracking-wider">Total Price</div>
+          <div className="text-base font-black text-white truncate">
+            ₹{(price * quantity).toLocaleString('en-IN')}
+          </div>
+        </div>
+        <button
+          onClick={handleAddToCart}
+          disabled={isOutOfStock || isAdding}
+          className={`py-2.5 px-6 rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg ${
+            isOutOfStock
+              ? 'bg-slate-800 text-slate-500 cursor-not-allowed'
+              : isAdding
+              ? 'bg-emerald-500 text-slate-950'
+              : 'bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-cyan-500/25 active:scale-95'
+          }`}
+        >
+          {isOutOfStock ? (
+            'Out of Stock'
+          ) : isAdding ? (
+            <>
+              <Check className="w-4 h-4 text-slate-950" />
+              <span>Added!</span>
+            </>
+          ) : (
+            <>
+              <ShoppingBag className="w-4 h-4 text-slate-950" />
+              <span>Add to Cart</span>
+            </>
+          )}
+        </button>
+      </div>
     </div>
   );
 }

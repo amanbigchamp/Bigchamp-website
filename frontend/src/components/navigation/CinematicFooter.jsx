@@ -221,11 +221,11 @@ export function CinematicFooter() {
         </div>
 
         {/* Bottom: Copyright & Legal */}
-        <div className="flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-slate-500 gap-4">
+        <div className="flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-slate-500 gap-4 text-center sm:text-left">
           <div>
             &copy; {new Date().getFullYear()} BIGCHAMP Sports & Commerce. All rights reserved. English Willow & Match-Grade Equipment.
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4 flex-wrap justify-center">
             <Link to="/terms" className="hover:text-slate-400">Terms</Link>
             <Link to="/privacy" className="hover:text-slate-400">Privacy</Link>
             <Link to="/shipping-policy" className="hover:text-slate-400">Shipping</Link>

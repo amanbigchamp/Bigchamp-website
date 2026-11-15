@@ -7,7 +7,7 @@ export function LandingFooter() {
   const contact = getSiteContact();
 
   return (
-    <footer className="relative z-20 py-12 px-6 text-slate-400 text-xs border-t border-white/10 bg-[#02050b]/95 backdrop-blur-2xl">
+    <footer className="relative z-20 py-12 px-4 sm:px-6 text-slate-400 text-xs border-t border-white/10 bg-[#02050b]/95 backdrop-blur-2xl">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
         {/* Column 1: Brand & Promise */}
         <div className="text-left">

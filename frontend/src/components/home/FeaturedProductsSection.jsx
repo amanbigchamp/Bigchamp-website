@@ -109,17 +109,17 @@ export function FeaturedProductsSection() {
 
       {/* Product Cards Grid */}
       {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-            <div key={n} className="bg-slate-900/60 rounded-3xl p-4 border border-slate-800 animate-pulse space-y-3">
-              <div className="w-full aspect-square bg-slate-800 rounded-2xl" />
+            <div key={n} className="bg-slate-900/60 rounded-2xl sm:rounded-3xl p-3 sm:p-4 border border-slate-800 animate-pulse space-y-3">
+              <div className="w-full aspect-square bg-slate-800 rounded-xl sm:rounded-2xl" />
               <div className="h-4 bg-slate-800 rounded w-3/4" />
               <div className="h-4 bg-slate-800/60 rounded w-1/2" />
             </div>
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {products.map((product) => {
             const pId = product._id || product.id;
             const price = (product.price_paise || 0) / 100;
@@ -147,11 +147,11 @@ export function FeaturedProductsSection() {
                 maxTilt={6}
                 scale={1.02}
                 glare={true}
-                className="rounded-3xl h-full flex flex-col"
+                className="rounded-2xl sm:rounded-3xl h-full flex flex-col"
               >
-                <div className="group bg-slate-900/80 hover:bg-slate-900 border border-white/10 hover:border-cyan-400/40 rounded-3xl overflow-hidden p-4 flex flex-col justify-between h-full transition-all duration-300 shadow-xl hover:shadow-2xl hover:shadow-cyan-500/10 relative">
+                <div className="group bg-slate-900/80 hover:bg-slate-900 border border-white/10 hover:border-cyan-400/40 rounded-2xl sm:rounded-3xl overflow-hidden p-2.5 sm:p-4 flex flex-col justify-between h-full transition-all duration-300 shadow-xl hover:shadow-2xl hover:shadow-cyan-500/10 relative">
                   {/* Top: Wishlist & Badges */}
-                  <div className="relative w-full aspect-square bg-slate-950 rounded-2xl overflow-hidden mb-4">
+                  <div className="relative w-full aspect-square bg-slate-950 rounded-xl sm:rounded-2xl overflow-hidden mb-2.5 sm:mb-4">
                     <img
                       src={primaryImage}
                       alt={product.name}
@@ -164,13 +164,13 @@ export function FeaturedProductsSection() {
                     />
 
                     {/* Discount & Category Badges */}
-                    <div className="absolute top-2.5 left-2.5 flex flex-col gap-1.5 z-10">
+                    <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 flex flex-col gap-1 sm:gap-1.5 z-10">
                       {discount && (
-                        <span className="px-2 py-0.5 rounded-md bg-cyan-400 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow-md">
+                        <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-cyan-400 text-slate-950 text-[9px] sm:text-[10px] font-black uppercase tracking-wider shadow-md">
                           {discount}% OFF
                         </span>
                       )}
-                      <span className="px-2 py-0.5 rounded-md bg-black/70 backdrop-blur-md border border-white/20 text-white text-[9px] font-mono font-bold uppercase tracking-wider">
+                      <span className="hidden xs:inline-block px-1.5 sm:px-2 py-0.5 rounded-md bg-black/70 backdrop-blur-md border border-white/20 text-white text-[8px] sm:text-[9px] font-mono font-bold uppercase tracking-wider">
                         {product.category || 'GEAR'}
                       </span>
                     </div>
@@ -178,41 +178,41 @@ export function FeaturedProductsSection() {
                     {/* Wishlist Button */}
                     <button
                       onClick={(e) => toggleWishlist(e, pId)}
-                      className={`absolute top-2.5 right-2.5 p-2 rounded-xl backdrop-blur-md transition-all z-10 cursor-pointer ${
+                      className={`absolute top-2 right-2 sm:top-2.5 sm:right-2.5 p-1.5 sm:p-2 rounded-xl backdrop-blur-md transition-all z-10 cursor-pointer ${
                         isWishlisted
                           ? 'bg-rose-500 text-white'
                           : 'bg-black/50 text-slate-300 hover:text-white hover:bg-black/80'
                       }`}
                       aria-label="Save to Wishlist"
                     >
-                      <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-white' : ''}`} />
+                      <Heart className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isWishlisted ? 'fill-white' : ''}`} />
                     </button>
                   </div>
 
                   {/* Center: Info */}
-                  <div className="space-y-2 flex-1">
-                    <div className="flex items-center gap-1 text-[11px] text-cyan-400 font-semibold">
-                      <Star className="w-3.5 h-3.5 fill-cyan-400" />
+                  <div className="space-y-1 sm:space-y-2 flex-1">
+                    <div className="flex items-center gap-1 text-[10px] sm:text-[11px] text-cyan-400 font-semibold">
+                      <Star className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-cyan-400" />
                       <span>4.9</span>
-                      <span className="text-slate-400">&bull; Match Ready</span>
+                      <span className="text-slate-400 hidden xs:inline">&bull; Match Ready</span>
                     </div>
 
                     <Link
                       to={`/store/${product.slug || pId}`}
                       className="block group-hover:text-cyan-400 transition-colors"
                     >
-                      <h3 className="font-bold text-white text-base font-display leading-tight line-clamp-1">
+                      <h3 className="font-bold text-white text-xs sm:text-base font-display leading-tight line-clamp-1 sm:line-clamp-2">
                         {product.name}
                       </h3>
                     </Link>
 
                     {/* Price Presentation */}
-                    <div className="flex items-baseline gap-2 pt-1">
-                      <span className="text-xl font-black text-white font-mono">
+                    <div className="flex items-baseline gap-1.5 sm:gap-2 pt-0.5 sm:pt-1">
+                      <span className="text-sm sm:text-xl font-black text-white font-mono">
                         ₹{price.toLocaleString('en-IN')}
                       </span>
                       {compareAt && compareAt > price && (
-                        <span className="text-xs line-through text-slate-500 font-mono">
+                        <span className="text-[10px] sm:text-xs line-through text-slate-500 font-mono">
                           ₹{compareAt.toLocaleString('en-IN')}
                         </span>
                       )}
@@ -220,28 +220,28 @@ export function FeaturedProductsSection() {
 
                     {/* Member Savings Badge */}
                     {memberPrice && memberPrice < price && (
-                      <div className="text-[11px] text-cyan-400 font-semibold flex items-center gap-1">
-                        <Sparkles className="w-3 h-3 text-cyan-400" />
-                        <span>VIP Member: ₹{memberPrice.toLocaleString('en-IN')}</span>
+                      <div className="text-[10px] sm:text-[11px] text-cyan-400 font-semibold flex items-center gap-1">
+                        <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-cyan-400 shrink-0" />
+                        <span className="truncate">VIP: ₹{memberPrice.toLocaleString('en-IN')}</span>
                       </div>
                     )}
                   </div>
 
                   {/* Bottom: Working Add to Cart */}
-                  <div className="pt-4 mt-2 border-t border-white/10 flex items-center gap-2">
+                  <div className="pt-2 sm:pt-4 mt-1 sm:mt-2 border-t border-white/10 flex items-center gap-2">
                     <button
                       onClick={(e) => handleAddToCart(e, product)}
                       disabled={isAdding}
-                      className="w-full py-2.5 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-cyan-500/20"
+                      className="w-full py-2 sm:py-2.5 px-2 sm:px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-[10px] sm:text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shadow-md shadow-cyan-500/20"
                     >
                       {isAdding ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-slate-950" />
+                          <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-950" />
                           <span>Added</span>
                         </>
                       ) : (
                         <>
-                          <ShoppingBag className="w-3.5 h-3.5 text-slate-950" />
+                          <ShoppingBag className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-950" />
                           <span>Add to Cart</span>
                         </>
                       )}

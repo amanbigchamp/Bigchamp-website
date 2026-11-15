@@ -331,7 +331,7 @@ export default function CheckoutPage() {
       <form onSubmit={handlePlaceOrder} className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         {/* Left 2 Cols: Delivery Information */}
         <div className="lg:col-span-2 space-y-6">
-          <Card className="p-6 space-y-5 border border-slate-200">
+          <Card className="p-4 sm:p-6 space-y-5 border border-slate-200">
             <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
               <Truck className="w-5 h-5 text-primary-700" />
               <h2 className="text-base font-bold text-slate-900">Shipping & Delivery Address</h2>
@@ -474,7 +474,7 @@ export default function CheckoutPage() {
 
         {/* Right 1 Col: Authoritative Order Summary */}
         <div className="space-y-4">
-          <Card className="p-6 space-y-5 border border-slate-200">
+          <Card className="p-4 sm:p-6 space-y-5 border border-slate-200">
             <h3 className="font-bold text-slate-900 text-lg border-b border-slate-100 pb-3">
               Order Items ({items.length})
             </h3>

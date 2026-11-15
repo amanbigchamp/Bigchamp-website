@@ -10,26 +10,26 @@ export default function ShippingPolicyPage() {
   const freeThreshold = Math.round((rules.free_delivery_threshold_paise || 50000) / 100);
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6 sm:space-y-8">
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-        <Link to="/" className="hover:text-primary-900">Home</Link>
-        <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-        <span className="text-slate-900 font-bold">Shipping & Delivery</span>
+      <nav className="flex items-center gap-2 text-xs font-semibold text-slate-400 overflow-x-auto no-scrollbar">
+        <Link to="/" className="hover:text-cyan-400">Home</Link>
+        <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+        <span className="text-white font-bold truncate">Shipping &amp; Delivery</span>
       </nav>
 
       <div className="space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 text-primary-900 text-xs font-bold uppercase tracking-wider">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold uppercase tracking-wider">
           <Truck className="w-3.5 h-3.5" />
           <span>Nationwide Logistics</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight font-display">
-          Shipping & Delivery Policy
+        <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight font-display">
+          Shipping &amp; Delivery Policy
         </h1>
-        <p className="text-xs text-slate-500">Last updated: October 2026 • BIGCHAMP Express Logistics</p>
+        <p className="text-xs text-slate-400">Last updated: October 2026 • BIGCHAMP Express Logistics</p>
       </div>
 
-      <Card className="p-6 sm:p-10 space-y-8 text-slate-700 text-sm leading-relaxed border-slate-200">
+      <Card className="p-4 sm:p-8 space-y-6 sm:space-y-8 text-slate-700 text-xs sm:text-sm leading-relaxed border-slate-200">
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900">1. Delivery Coverage & Timelines</h2>
           <p>

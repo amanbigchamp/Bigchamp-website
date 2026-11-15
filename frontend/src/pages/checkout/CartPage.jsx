@@ -260,9 +260,9 @@ export default function CartPage() {
                   const itemTotal = (unitPrice * (item.qty || 1));
 
                   return (
-                    <div key={item.productId} className="p-4 flex flex-col sm:flex-row items-center gap-4">
+                    <div key={item.productId} className="p-3 sm:p-4 flex items-start sm:items-center gap-3 sm:gap-4">
                       {/* Product Thumbnail */}
-                      <div className="w-20 h-20 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden">
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden">
                         {item.image ? (
                           <img
                             src={item.image}
@@ -274,48 +274,71 @@ export default function CartPage() {
                             }}
                           />
                         ) : (
-                          <Package className="w-8 h-8 text-slate-300" />
+                          <Package className="w-6 h-6 sm:w-8 sm:h-8 text-slate-300" />
                         )}
                       </div>
 
-                      {/* Product Info */}
-                      <div className="flex-1 min-w-0 text-center sm:text-left">
-                        <h4 className="font-bold text-slate-900 text-sm truncate">{item.name}</h4>
-                        {item.category && (
-                          <span className="inline-block mt-0.5 text-[11px] font-semibold text-slate-500 uppercase tracking-wider bg-slate-100 px-2 py-0.5 rounded">
-                            {item.category}
-                          </span>
-                        )}
-                        <p className="text-xs text-slate-600 mt-1">
-                          ₹{unitPrice.toFixed(2)} each
-                        </p>
+                      {/* Product Info & Controls in Mobile Flow */}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <h4 className="font-bold text-slate-900 text-xs sm:text-sm line-clamp-1 sm:line-clamp-2">{item.name}</h4>
+                            {item.category && (
+                              <span className="inline-block mt-0.5 text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wider bg-slate-100 px-1.5 py-0.5 rounded">
+                                {item.category}
+                              </span>
+                            )}
+                            <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5">
+                              ₹{unitPrice.toFixed(2)} each
+                            </p>
+                          </div>
+                          
+                          {/* Total on Mobile */}
+                          <div className="text-right sm:hidden">
+                            <p className="font-extrabold text-slate-900 text-sm">
+                              ₹{itemTotal.toFixed(2)}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Controls Row on Mobile */}
+                        <div className="flex items-center justify-between sm:justify-start gap-4 mt-2.5 sm:mt-2">
+                          {/* Quantity Controls */}
+                          <div className="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => updateQty(item.productId, (item.qty || 1) - 1)}
+                              className="px-2 py-1 sm:px-2.5 sm:py-1.5 text-slate-600 hover:bg-slate-100 font-bold"
+                              title="Decrease"
+                            >
+                              <Minus className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                            </button>
+                            <span className="px-2 sm:px-3 py-1 sm:py-1.5 text-xs font-bold text-slate-800 min-w-7 sm:min-w-8 text-center">
+                              {item.qty || 1}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => updateQty(item.productId, (item.qty || 1) + 1)}
+                              className="px-2 py-1 sm:px-2.5 sm:py-1.5 text-slate-600 hover:bg-slate-100 font-bold"
+                              title="Increase"
+                            >
+                              <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                            </button>
+                          </div>
+
+                          {/* Remove button on mobile */}
+                          <button
+                            type="button"
+                            onClick={() => removeItem(item.productId)}
+                            className="text-xs text-rose-500 hover:text-rose-700 font-semibold inline-flex items-center gap-1 sm:hidden"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" /> Remove
+                          </button>
+                        </div>
                       </div>
 
-                      {/* Quantity Controls */}
-                      <div className="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => updateQty(item.productId, (item.qty || 1) - 1)}
-                          className="px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 font-bold"
-                          title="Decrease"
-                        >
-                          <Minus className="w-3.5 h-3.5" />
-                        </button>
-                        <span className="px-3 py-1.5 text-xs font-bold text-slate-800 min-w-8 text-center">
-                          {item.qty || 1}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => updateQty(item.productId, (item.qty || 1) + 1)}
-                          className="px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 font-bold"
-                          title="Increase"
-                        >
-                          <Plus className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-
-                      {/* Total & Remove */}
-                      <div className="text-right shrink-0 min-w-[80px]">
+                      {/* Desktop Total & Remove */}
+                      <div className="hidden sm:block text-right shrink-0 min-w-[80px]">
                         <p className="font-extrabold text-slate-900 text-sm">
                           ₹{itemTotal.toFixed(2)}
                         </p>

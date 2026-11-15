@@ -140,38 +140,38 @@ export function ProductCard({ product }) {
         </Link>
 
         {/* Product Information */}
-        <div className="p-4 flex-1 flex flex-col justify-between space-y-3 bg-slate-900">
+        <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2 sm:space-y-3 bg-slate-900">
           <div className="space-y-1">
             <Link
               to={`/store/${productSlug}`}
-              className="block text-sm font-bold text-white hover:text-amber-400 line-clamp-2 transition-colors leading-snug"
+              className="block text-xs sm:text-sm font-bold text-white hover:text-amber-400 line-clamp-2 transition-colors leading-snug"
             >
               {product.name}
             </Link>
             {product.sport && (
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+              <span className="text-[10px] sm:text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                 {product.sport}
               </span>
             )}
           </div>
 
           {/* Pricing Block */}
-          <div className="pt-2 border-t border-slate-800 flex items-end justify-between gap-2">
-            <div className="flex flex-col">
-              <div className="flex items-baseline gap-2">
-                <span className="text-base sm:text-lg font-bold text-white">
+          <div className="pt-2 border-t border-slate-800 flex items-end justify-between gap-1.5 sm:gap-2">
+            <div className="flex flex-col min-w-0">
+              <div className="flex items-baseline gap-1.5 sm:gap-2">
+                <span className="text-sm sm:text-lg font-bold text-white truncate">
                   ₹{price.toLocaleString('en-IN')}
                 </span>
                 {compareAtPrice && compareAtPrice > price && (
-                  <span className="text-xs text-slate-500 line-through font-medium">
+                  <span className="text-[10px] sm:text-xs text-slate-500 line-through font-medium">
                     ₹{compareAtPrice.toLocaleString('en-IN')}
                   </span>
                 )}
               </div>
               {memberPrice && memberPrice < price && (
-                <span className="text-[11px] font-semibold text-amber-400 flex items-center gap-0.5">
-                  <Tag className="w-3 h-3 shrink-0" />
-                  Member: ₹{memberPrice.toLocaleString('en-IN')}
+                <span className="text-[10px] sm:text-[11px] font-semibold text-amber-400 flex items-center gap-0.5 truncate">
+                  <Tag className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" />
+                  <span className="truncate">VIP: ₹{memberPrice.toLocaleString('en-IN')}</span>
                 </span>
               )}
             </div>
@@ -180,7 +180,7 @@ export function ProductCard({ product }) {
             <button
               onClick={handleAddToCart}
               disabled={isOutOfStock || isAdding}
-              className={`p-2.5 rounded-xl transition-all flex items-center justify-center shrink-0 cursor-pointer ${
+              className={`p-2 sm:p-2.5 rounded-xl transition-all flex items-center justify-center shrink-0 cursor-pointer ${
                 isOutOfStock
                   ? 'bg-slate-800 text-slate-600 cursor-not-allowed border border-slate-700'
                   : isAdding
@@ -191,9 +191,9 @@ export function ProductCard({ product }) {
               title={isOutOfStock ? 'Currently out of stock' : 'Add to cart'}
             >
               {isAdding ? (
-                <Check className="w-4 h-4 animate-in zoom-in" />
+                <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-in zoom-in" />
               ) : (
-                <ShoppingBag className="w-4 h-4" />
+                <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               )}
             </button>
           </div>

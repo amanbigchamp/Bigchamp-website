@@ -5,26 +5,26 @@ import { Card } from '../../components/ui/Card';
 
 export default function RefundPolicyPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6 sm:space-y-8">
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-        <Link to="/" className="hover:text-primary-900">Home</Link>
-        <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-        <span className="text-slate-900 font-bold">Refund & Cancellation</span>
+      <nav className="flex items-center gap-2 text-xs font-semibold text-slate-400 overflow-x-auto no-scrollbar">
+        <Link to="/" className="hover:text-cyan-400">Home</Link>
+        <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+        <span className="text-white font-bold truncate">Refund &amp; Cancellation</span>
       </nav>
 
       <div className="space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold uppercase tracking-wider">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-wider">
           <RotateCcw className="w-3.5 h-3.5" />
           <span>7-Day Return Guarantee</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight font-display">
-          Refund & Cancellation Policy
+        <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight font-display">
+          Refund &amp; Cancellation Policy
         </h1>
-        <p className="text-xs text-slate-500">Last updated: October 2026 • BIGCHAMP Customer Assurance</p>
+        <p className="text-xs text-slate-400">Last updated: October 2026 • BIGCHAMP Customer Assurance</p>
       </div>
 
-      <Card className="p-6 sm:p-10 space-y-8 text-slate-700 text-sm leading-relaxed border-slate-200">
+      <Card className="p-4 sm:p-8 space-y-6 sm:space-y-8 text-slate-700 text-xs sm:text-sm leading-relaxed border-slate-200">
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900">1. Order Cancellations</h2>
           <p>

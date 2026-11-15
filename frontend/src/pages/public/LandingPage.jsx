@@ -736,9 +736,15 @@ export default function LandingPage() {
 
         /* Section Ambient Backing: Guarantees 100% text readability */
         .section-backplate {
-          background: radial-gradient(circle at 50% 50%, rgba(4, 8, 18, 0.9) 0%, rgba(3, 7, 18, 0.7) 65%, transparent 100%);
-          border-radius: 32px;
-          padding: 2.5rem 1.5rem;
+          background: radial-gradient(circle at 50% 50%, rgba(4, 8, 18, 0.92) 0%, rgba(3, 7, 18, 0.75) 65%, transparent 100%);
+          border-radius: 20px;
+          padding: 1.5rem 1rem;
+        }
+        @media(min-width: 640px) {
+          .section-backplate {
+            border-radius: 32px;
+            padding: 2.5rem 1.5rem;
+          }
         }
 
         /* Smooth Anchor Scroll Margin */
@@ -878,7 +884,7 @@ export default function LandingPage() {
             SECTION 3: NUMBERS STRIP
             ===================================================================== */}
         <section className="px-4 py-6 pointer-events-auto relative">
-          <div className="max-w-6xl mx-auto glass-tile px-6 py-4 flex flex-wrap items-center justify-around gap-6 text-center shadow-xl border-cyan-500/20">
+          <div className="max-w-6xl mx-auto glass-tile p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6 text-left shadow-xl border-cyan-500/20">
             <div className="flex items-center gap-3">
               <ShieldCheck className="w-5 h-5 text-cyan-400 shrink-0" />
               <div className="text-left">
@@ -1184,15 +1190,15 @@ export default function LandingPage() {
             </div>
 
             {/* Product Showcase Cards Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-8">
               {showcaseProducts.map((p) => (
                 <div
                   key={p.id}
-                  className="glass-tile p-4 flex flex-col justify-between group border-white/10 hover:border-cyan-400/40"
+                  className="glass-tile p-3 sm:p-4 flex flex-col justify-between group border-white/10 hover:border-cyan-400/40"
                 >
                   <div>
                     {/* Image Box */}
-                    <div className="w-full h-44 rounded-xl overflow-hidden bg-slate-900/70 mb-3.5 relative flex items-center justify-center p-2 border border-white/5">
+                    <div className="w-full h-28 sm:h-44 rounded-xl overflow-hidden bg-slate-900/70 mb-2.5 sm:mb-3.5 relative flex items-center justify-center p-1.5 sm:p-2 border border-white/5">
                       <img
                         src={p.image}
                         alt={p.title}
@@ -1201,30 +1207,30 @@ export default function LandingPage() {
                           e.currentTarget.src = '/assets/logo_clean.png';
                         }}
                       />
-                      <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-cyan-400 text-slate-950 font-black text-[9px] uppercase tracking-wider">
+                      <span className="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 px-1.5 sm:px-2 py-0.5 rounded-md bg-cyan-400 text-slate-950 font-black text-[8px] sm:text-[9px] uppercase tracking-wider">
                         {p.badge}
                       </span>
                     </div>
 
-                    <h4 className="font-syne font-bold text-sm text-white mb-1 group-hover:text-cyan-400 transition-colors line-clamp-1">
+                    <h4 className="font-syne font-bold text-xs sm:text-sm text-white mb-1 group-hover:text-cyan-400 transition-colors line-clamp-1">
                       {p.title}
                     </h4>
-                    <p className="text-[11px] text-slate-300 line-clamp-1 mb-3">
+                    <p className="text-[10px] sm:text-[11px] text-slate-300 line-clamp-1 mb-2 sm:mb-3">
                       {p.subtitle}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-white/10 flex items-center justify-between">
+                  <div className="pt-2 sm:pt-3 border-t border-white/10 flex items-center justify-between">
                     <div>
-                      <span className="font-syne font-bold text-cyan-300 text-base">{p.price}</span>
-                      <span className="text-[10px] text-slate-400 line-through ml-1.5">{p.mrp}</span>
+                      <span className="font-syne font-bold text-cyan-300 text-sm sm:text-base">{p.price}</span>
+                      <span className="text-[9px] sm:text-[10px] text-slate-400 line-through ml-1 sm:ml-1.5">{p.mrp}</span>
                     </div>
                     <Link
                       to={p.link}
-                      className="p-1.5 rounded-full bg-cyan-500/15 text-cyan-400 hover:bg-cyan-400 hover:text-slate-950 transition-colors"
+                      className="p-1 sm:p-1.5 rounded-full bg-cyan-500/15 text-cyan-400 hover:bg-cyan-400 hover:text-slate-950 transition-colors"
                       title="View Product"
                     >
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </Link>
                   </div>
                 </div>
@@ -1748,7 +1754,7 @@ export default function LandingPage() {
       {/* =========================================================================
           SECTION 12: CINEMATIC MODERN FOOTER
           ========================================================================= */}
-      <footer className="relative z-20 py-12 px-6 text-slate-400 text-xs border-t border-white/10 bg-[#02050b]/95 backdrop-blur-2xl">
+      <footer className="relative z-20 py-12 px-4 sm:px-6 text-slate-400 text-xs border-t border-white/10 bg-[#02050b]/95 backdrop-blur-2xl">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Column 1: Brand & Promise */}
           <div className="text-left">

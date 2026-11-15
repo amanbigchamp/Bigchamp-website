@@ -106,7 +106,7 @@ export function SportsCategoriesSection() {
       </div>
 
       {/* Dynamic Categories Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         {categories.map((cat, idx) => {
           const key = (cat.slug || cat.name || '').toUpperCase();
           const visual = CATEGORY_VISUALS[key] || {
@@ -122,7 +122,7 @@ export function SportsCategoriesSection() {
             <Link
               key={cat._id || cat.id || idx}
               to={`/store?category=${encodeURIComponent(key)}`}
-              className="group relative rounded-3xl overflow-hidden bg-slate-900 border border-white/10 hover:border-cyan-400/50 transition-all duration-500 flex flex-col justify-between min-h-[380px] shadow-2xl hover:shadow-cyan-500/10 hover:-translate-y-1"
+              className="group relative rounded-3xl overflow-hidden bg-slate-900 border border-white/10 hover:border-cyan-400/50 transition-all duration-500 flex flex-col justify-between min-h-[300px] sm:min-h-[380px] shadow-2xl hover:shadow-cyan-500/10 hover:-translate-y-1"
             >
               {/* Category Background Image */}
               <div className="absolute inset-0 z-0 overflow-hidden">
@@ -139,7 +139,7 @@ export function SportsCategoriesSection() {
               </div>
 
               {/* Card Top: Badges & Product Count */}
-              <div className="relative z-10 p-6 flex items-center justify-between gap-2">
+              <div className="relative z-10 p-4 sm:p-6 flex items-center justify-between gap-2">
                 <span className="px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-white text-[10px] font-mono font-bold uppercase tracking-wider">
                   {visual.badge}
                 </span>
@@ -152,7 +152,7 @@ export function SportsCategoriesSection() {
               </div>
 
               {/* Card Bottom: Content & CTA with Frosted Backplate */}
-              <div className="relative z-10 p-6 space-y-2 bg-gradient-to-t from-slate-950/95 via-slate-950/80 to-transparent backdrop-blur-xs rounded-b-3xl">
+              <div className="relative z-10 p-4 sm:p-6 space-y-2 bg-gradient-to-t from-slate-950/95 via-slate-950/80 to-transparent backdrop-blur-xs rounded-b-3xl">
                 <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-cyan-400 block font-bold">
                   {visual.subtitle}
                 </span>

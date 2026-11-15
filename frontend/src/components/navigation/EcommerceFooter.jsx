@@ -229,11 +229,11 @@ export function EcommerceFooter() {
       </div>
 
       {/* 3. PAYMENT BADGES & COPYRIGHT */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-slate-800 text-xs text-slate-500 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-slate-800 text-xs text-slate-500 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
         <div>
           &copy; {new Date().getFullYear()} BIGCHAMP Sports Store. All rights reserved. 100% Genuine Athletic Products.
         </div>
-        <div className="flex items-center gap-3 text-slate-400">
+        <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-end text-slate-400">
           <span className="text-[11px] font-semibold text-slate-500">Secure Payments:</span>
           <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-bold text-slate-300">UPI</span>
           <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-bold text-slate-300">RuPay</span>

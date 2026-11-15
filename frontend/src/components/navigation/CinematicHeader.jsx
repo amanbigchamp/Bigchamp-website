@@ -368,8 +368,8 @@ export function CinematicHeader() {
               </Link>
             </nav>
 
-            {/* Right: Essential Shopping Actions (Search, Cart, Profile) */}
-            <div className="flex items-center space-x-1 sm:space-x-2 shrink-0">
+            {/* Right: Essential Shopping Actions (Search, Cart, Auth) */}
+            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
               {/* Expandable Search Input */}
               {searchOpen ? (
                 <form
@@ -378,17 +378,17 @@ export function CinematicHeader() {
                 >
                   <input
                     type="text"
-                    placeholder="Search gear, bats, apparel..."
+                    placeholder="Search gear..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     autoFocus
-                    className="w-40 sm:w-60 pl-8 pr-7 py-1.5 text-xs bg-slate-900 border border-cyan-400/50 rounded-full text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
+                    className="w-28 xs:w-36 sm:w-56 md:w-64 pl-7 pr-7 py-1.5 text-xs bg-slate-900 border border-cyan-400/60 rounded-full text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-400 shadow-lg"
                   />
-                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5" />
+                  <Search className="w-3.5 h-3.5 text-cyan-400 absolute left-2 pointer-events-none" />
                   <button
                     type="button"
                     onClick={() => setSearchOpen(false)}
-                    className="absolute right-2 text-slate-400 hover:text-white"
+                    className="absolute right-2 text-slate-400 hover:text-white p-0.5 cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -396,8 +396,9 @@ export function CinematicHeader() {
               ) : (
                 <button
                   onClick={() => setSearchOpen(true)}
-                  className="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                  aria-label="Search"
+                  className="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer flex items-center justify-center"
+                  aria-label="Search Catalog"
+                  title="Search gear"
                 >
                   <Search className="w-5 h-5" />
                 </button>
@@ -406,20 +407,21 @@ export function CinematicHeader() {
               {/* Shopping Cart Button */}
               <Link
                 to="/cart"
-                className="relative p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors flex items-center"
-                aria-label="Shopping Cart"
+                className="relative p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors flex items-center justify-center cursor-pointer group"
+                aria-label={`Shopping Cart, ${totalCartItems} items`}
+                title="View Shopping Cart"
               >
-                <ShoppingBag className="w-5 h-5 text-cyan-400" />
+                <ShoppingBag className="w-5 h-5 text-cyan-400 group-hover:scale-105 transition-transform" />
                 {totalCartItems > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-cyan-400 text-slate-950 text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow-md">
+                  <span className="absolute -top-1 -right-1 bg-cyan-400 text-slate-950 text-[10px] font-black min-w-[19px] h-[19px] px-1 rounded-full flex items-center justify-center shadow-lg ring-2 ring-slate-950 leading-none">
                     {totalCartItems > 99 ? '99+' : totalCartItems}
                   </span>
                 )}
               </Link>
 
-              {/* Account Dropdown / Sign In Button */}
+              {/* Account Dropdown / Sign In & Sign Up Buttons */}
               {isAuthenticated ? (
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2">
                   {/* Subtle Unclaimed Reward Indicator Pill */}
                   {hasUnclaimedReward && (
                     <Link
@@ -435,7 +437,7 @@ export function CinematicHeader() {
                   {/* Customer Wallet Pill */}
                   <Link
                     to="/wallet"
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 hover:text-emerald-200 border border-emerald-500/30 transition-all font-mono font-bold text-xs"
+                    className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 hover:text-emerald-200 border border-emerald-500/30 transition-all font-mono font-bold text-xs"
                     title="Customer Wallet Balance"
                   >
                     <Wallet className="w-3.5 h-3.5 text-emerald-400" />
@@ -445,12 +447,13 @@ export function CinematicHeader() {
                   <div className="relative" ref={dropdownRef}>
                   <button
                     onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                    className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-white/10 transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 p-1.5 rounded-xl hover:bg-white/10 transition-colors cursor-pointer"
+                    aria-label="User Account Menu"
                   >
-                    <div className="w-7 h-7 rounded-lg bg-cyan-400 text-slate-950 font-black text-xs flex items-center justify-center">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-cyan-400 text-slate-950 font-black text-xs flex items-center justify-center shadow-md shadow-cyan-500/20">
                       {user?.full_name ? user.full_name[0].toUpperCase() : 'U'}
                     </div>
-                    <ChevronDown className="w-3.5 h-3.5 text-slate-400 hidden sm:inline" />
+                    <ChevronDown className={`w-3.5 h-3.5 text-slate-400 hidden sm:inline transition-transform duration-200 ${userDropdownOpen ? 'rotate-180 text-cyan-400' : ''}`} />
                   </button>
 
                   {userDropdownOpen && (
@@ -551,12 +554,21 @@ export function CinematicHeader() {
                 </div>
                 </div>
               ) : (
-                <Link
-                  to="/login"
-                  className="px-3.5 py-1.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs uppercase tracking-wider transition-all shadow-md shadow-cyan-500/20"
-                >
-                  Sign In
-                </Link>
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <Link
+                    to="/login"
+                    className="px-2.5 sm:px-3 py-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 border border-white/10 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  >
+                    Sign In
+                  </Link>
+                  <Link
+                    to="/register"
+                    className="px-3 sm:px-3.5 py-1.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs uppercase tracking-wider transition-all shadow-md shadow-cyan-500/20 hover:scale-102 active:scale-95 flex items-center gap-1 cursor-pointer"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 text-slate-950 hidden xs:inline" />
+                    <span>Sign Up</span>
+                  </Link>
+                </div>
               )}
             </div>
           </div>
@@ -565,7 +577,7 @@ export function CinematicHeader() {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-slate-950/98 backdrop-blur-2xl border-b border-white/10 p-5 space-y-2 animate-in slide-in-from-top-4 duration-200">
+        <div className="lg:hidden bg-slate-950/98 backdrop-blur-2xl border-b border-white/10 p-5 space-y-2 animate-in slide-in-from-top-4 duration-200 max-h-[calc(100vh-4rem)] overflow-y-auto">
           <div className="space-y-1">
             <Link
               to="/store"
@@ -676,7 +688,24 @@ export function CinematicHeader() {
               Membership
             </Link>
 
-            {isAuthenticated && (
+            {/* Mobile Cart Quick Link */}
+            <Link
+              to="/cart"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white text-sm font-bold transition-colors"
+            >
+              <div className="flex items-center gap-2">
+                <ShoppingBag className="w-4 h-4 text-cyan-400" />
+                <span>Shopping Cart</span>
+              </div>
+              {totalCartItems > 0 && (
+                <span className="min-w-[20px] h-[20px] px-1.5 flex items-center justify-center bg-cyan-400 text-slate-950 font-black text-xs rounded-full">
+                  {totalCartItems}
+                </span>
+              )}
+            </Link>
+
+            {isAuthenticated ? (
               <div className="pt-2 border-t border-white/10 space-y-1">
                 <Link
                   to="/claim-center"
@@ -724,6 +753,45 @@ export function CinematicHeader() {
                   <CreditCard className="w-4 h-4 text-cyan-400" />
                   <span>Member Pass</span>
                 </Link>
+                <Link
+                  to="/profile"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-300 hover:text-white"
+                >
+                  <User className="w-4 h-4 text-cyan-400" />
+                  <span>My Profile</span>
+                </Link>
+                <button
+                  onClick={() => {
+                    resetWallet();
+                    logout();
+                    setMobileMenuOpen(false);
+                  }}
+                  className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl text-rose-400 hover:bg-rose-500/10 text-sm font-semibold transition-colors mt-2"
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            ) : (
+              <div className="pt-3 border-t border-white/10 space-y-2">
+                <div className="grid grid-cols-2 gap-2">
+                  <Link
+                    to="/login"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-white bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold uppercase tracking-wider text-center transition-colors"
+                  >
+                    <span>Sign In</span>
+                  </Link>
+                  <Link
+                    to="/register"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 text-xs font-black uppercase tracking-wider shadow-lg shadow-cyan-500/20 text-center transition-all"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Sign Up</span>
+                  </Link>
+                </div>
               </div>
             )}
           </div>

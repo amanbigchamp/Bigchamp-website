@@ -176,7 +176,7 @@ export function StoreHeroCarousel({ onSelectCategory }) {
       </div>
 
       {/* ── Active Slide Content Overlay (Full-Width with Max Container for Content Align) ── */}
-      <div className="relative z-20 h-full w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 flex flex-col justify-between pt-24 sm:pt-28 md:pt-36 pb-12 sm:pb-16">
+      <div className="relative z-20 h-full w-full max-w-7xl mx-auto px-4 sm:px-10 lg:px-12 flex flex-col justify-between pt-20 sm:pt-28 md:pt-36 pb-10 sm:pb-16">
         {/* Top Meta Strip: Category Badge */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -219,11 +219,11 @@ export function StoreHeroCarousel({ onSelectCategory }) {
           </div>
 
           {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-2">
             <Link
               to={activeBanner.linkPath}
               onClick={() => handleCtaClick(activeBanner.category, activeBanner.linkPath)}
-              className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-cyan-500/25 transition-all hover:scale-102 active:scale-98 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-cyan-500/25 transition-all hover:scale-102 active:scale-98 cursor-pointer w-full sm:w-auto"
             >
               <ShoppingBag className="w-4 h-4" />
               <span>{activeBanner.ctaPrimary}</span>
@@ -231,7 +231,7 @@ export function StoreHeroCarousel({ onSelectCategory }) {
 
             <a
               href="#shop-storefront"
-              className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm uppercase tracking-wider backdrop-blur-xl border border-white/20 transition-all hover:scale-102 active:scale-98 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm uppercase tracking-wider backdrop-blur-xl border border-white/20 transition-all hover:scale-102 active:scale-98 cursor-pointer w-full sm:w-auto"
             >
               <span>{activeBanner.ctaSecondary}</span>
               <ArrowRight className="w-4 h-4" />

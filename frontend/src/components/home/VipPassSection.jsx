@@ -26,7 +26,7 @@ export function VipPassSection() {
 
   return (
     <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-      <div className="relative rounded-3xl bg-gradient-to-br from-slate-900 via-slate-950 to-cyan-950/30 border border-cyan-500/30 p-8 sm:p-14 overflow-hidden shadow-2xl">
+      <div className="relative rounded-3xl bg-gradient-to-br from-slate-900 via-slate-950 to-cyan-950/30 border border-cyan-500/30 p-5 sm:p-10 lg:p-14 overflow-hidden shadow-2xl">
         {/* Cyan Ambient Glow */}
         <div className="absolute top-1/2 -right-24 w-96 h-96 bg-cyan-500/15 rounded-full blur-[120px] pointer-events-none" />
 

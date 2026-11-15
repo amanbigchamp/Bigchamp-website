@@ -529,11 +529,11 @@ export default function StorePage() {
 
       {/* 5. PRODUCT CARDS GRID */}
       {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
           {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
             <div
               key={n}
-              className="bg-slate-900/60 rounded-2xl p-4 border border-slate-800 animate-pulse space-y-3"
+              className="bg-slate-900/60 rounded-2xl p-3 sm:p-4 border border-slate-800 animate-pulse space-y-3"
             >
               <div className="w-full aspect-square bg-slate-800 rounded-xl" />
               <div className="h-4 bg-slate-800 rounded w-3/4" />
@@ -571,7 +571,7 @@ export default function StorePage() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
           {displayedProducts.map((product) => (
             <ProductCard key={product._id || product.id} product={product} />
           ))}

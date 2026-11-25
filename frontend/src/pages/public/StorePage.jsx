@@ -44,7 +44,7 @@ const PROMO_SLIDES = [
     badgeColor: 'bg-cyan-400 text-slate-950',
     linkCategory: 'GEARS',
     cta: 'Shop Cricket Gear',
-    bgGradient: 'from-cyan-950/60 via-slate-900 to-slate-950',
+    bgGradient: 'from-[#18384e] via-[#204965] to-slate-900',
     borderColor: 'border-cyan-500/30',
   },
   {
@@ -55,7 +55,7 @@ const PROMO_SLIDES = [
     badgeColor: 'bg-emerald-400 text-slate-950',
     linkCategory: 'APPAREL',
     cta: 'Shop Footwear & Wear',
-    bgGradient: 'from-emerald-950/60 via-slate-900 to-slate-950',
+    bgGradient: 'from-emerald-950 via-slate-900 to-[#18384e]',
     borderColor: 'border-emerald-500/30',
   },
   {
@@ -66,7 +66,7 @@ const PROMO_SLIDES = [
     badgeColor: 'bg-purple-400 text-slate-950',
     linkPath: '/membership',
     cta: 'Unlock VIP Member Pass',
-    bgGradient: 'from-purple-950/60 via-slate-900 to-slate-950',
+    bgGradient: 'from-purple-950 via-slate-900 to-[#18384e]',
     borderColor: 'border-purple-500/30',
   },
 ];
@@ -231,25 +231,25 @@ export default function StorePage() {
   const activePromo = PROMO_SLIDES[currentPromoIdx];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8 text-[#18384e]">
       {/* Cinematic Story Access Banner */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-cyan-500/15 via-slate-900 to-slate-950 border border-cyan-500/30 shadow-lg">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-400 to-blue-500 text-slate-950 flex items-center justify-center font-black text-sm shadow-md shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-800 flex items-center justify-center font-black text-sm shrink-0">
             🎬
           </div>
           <div>
-            <span className="text-xs sm:text-sm font-bold text-white block font-display">
+            <span className="text-xs sm:text-sm font-bold text-[#18384e] block font-display">
               The Cinematic Experience: Birth of a Legend
             </span>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-[11px] text-slate-500">
               Interactive 8-scene scroll story of the English Willow cricket bat from raw cleft to tournament climax.
             </span>
           </div>
         </div>
         <Link
           to="/store"
-          className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs uppercase tracking-wider transition-all shadow-md shadow-cyan-500/20"
+          className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#18384e] hover:bg-[#204965] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm"
         >
           <span>Watch Film &bull; Shop Bat</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -257,13 +257,13 @@ export default function StorePage() {
       </div>
 
       {/* 1. SHOPPING HERO DEALS BANNER CAROUSEL */}
-      <div className={`relative rounded-3xl bg-gradient-to-r ${activePromo.bgGradient} border ${activePromo.borderColor} p-6 sm:p-10 overflow-hidden shadow-2xl transition-all duration-700`}>
+      <div className={`relative rounded-3xl bg-gradient-to-r ${activePromo.bgGradient} border ${activePromo.borderColor} p-6 sm:p-10 overflow-hidden shadow-xl transition-all duration-700 text-white`}>
         <div className="relative z-10 max-w-2xl space-y-3 sm:space-y-4">
           <div className="flex items-center gap-2">
             <span className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full ${activePromo.badgeColor}`}>
               {activePromo.badge}
             </span>
-            <span className="text-xs font-bold text-cyan-400 tracking-wider">
+            <span className="text-xs font-bold text-cyan-300 tracking-wider">
               {activePromo.subtitle}
             </span>
           </div>
@@ -272,7 +272,7 @@ export default function StorePage() {
             {activePromo.title}
           </h2>
 
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
+          <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-xl">
             {activePromo.description}
           </p>
 
@@ -306,7 +306,7 @@ export default function StorePage() {
                   onClick={() => setCurrentPromoIdx(idx)}
                   className={`w-2.5 h-2.5 rounded-full transition-all cursor-pointer ${currentPromoIdx === idx
                       ? 'w-6 bg-cyan-400'
-                      : 'bg-white/20 hover:bg-white/40'
+                      : 'bg-white/30 hover:bg-white/50'
                     }`}
                   aria-label={`Go to slide ${idx + 1}`}
                 />
@@ -319,10 +319,10 @@ export default function StorePage() {
       {/* 2. CATEGORY QUICK-BROWSER PILLS WITH ICONS */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+          <h3 className="text-sm font-bold text-[#18384e] uppercase tracking-wider flex items-center gap-2">
             <span>Browse By Category</span>
           </h3>
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-slate-500">
             {categories.length - 1} Sporting Categories
           </span>
         </div>
@@ -339,18 +339,18 @@ export default function StorePage() {
                   updateFilters({ category: cat, page: 1 });
                 }}
                 className={`flex items-center gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer text-left ${isSelected
-                    ? 'bg-cyan-500/15 border-cyan-500/50 shadow-md shadow-cyan-500/10 text-white ring-1 ring-cyan-400/40'
-                    : 'bg-slate-900/70 border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white'
+                    ? 'bg-cyan-50 border-cyan-500/50 shadow-sm text-cyan-900 ring-1 ring-cyan-500/30'
+                    : 'bg-white border-slate-200/90 hover:border-slate-300 text-slate-700 hover:text-[#18384e] shadow-2xs'
                   }`}
               >
-                <span className="text-2xl p-1.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                <span className="text-2xl p-1.5 rounded-xl bg-slate-50 border border-slate-200">
                   {icon}
                 </span>
                 <div className="min-w-0">
                   <div className="font-bold text-xs uppercase tracking-wider truncate">
                     {cat === 'ALL' ? 'All Gear' : cat}
                   </div>
-                  <div className="text-[10px] text-slate-400">
+                  <div className="text-[10px] text-slate-500">
                     {isSelected ? 'Selected' : 'Shop category'}
                   </div>
                 </div>
@@ -361,7 +361,7 @@ export default function StorePage() {
       </div>
 
       {/* 3. SEARCH & ADVANCED FILTER COMMAND CENTER */}
-      <div className="bg-slate-900/80 rounded-2xl p-4 sm:p-5 border border-slate-800 space-y-4 shadow-xl">
+      <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 space-y-4 shadow-sm">
         <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
           {/* Keyword Search Input */}
           <form onSubmit={handleSearchSubmit} className="relative flex-1 max-w-xl">
@@ -370,7 +370,7 @@ export default function StorePage() {
               placeholder="Search gear by name, sport (cricket, football, shoes), or SKU..."
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              className="w-full pl-10 pr-10 py-2.5 text-xs sm:text-sm bg-slate-950 border border-slate-700/80 rounded-xl focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-white placeholder-slate-400 shadow-inner"
+              className="w-full pl-10 pr-10 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-cyan-600 focus:ring-1 focus:ring-cyan-600 text-[#18384e] placeholder-slate-400"
             />
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             {searchInput && (
@@ -380,7 +380,7 @@ export default function StorePage() {
                   setSearchInput('');
                   updateFilters({ search: '', page: 1 });
                 }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-0.5 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#18384e] p-0.5 cursor-pointer"
                 aria-label="Clear search"
               >
                 <X className="w-4 h-4" />
@@ -394,7 +394,7 @@ export default function StorePage() {
             <select
               value={priceRange}
               onChange={(e) => setPriceRange(e.target.value)}
-              className="bg-slate-950 text-slate-200 text-xs font-semibold px-3 py-2.5 rounded-xl border border-slate-700/80 outline-none hover:border-slate-600 transition-colors cursor-pointer"
+              className="bg-slate-50 text-slate-700 text-xs font-semibold px-3 py-2.5 rounded-xl border border-slate-200 outline-none hover:border-slate-300 transition-colors cursor-pointer"
             >
               <option value="ALL">All Prices</option>
               <option value="UNDER_1000">Under ₹1,000</option>
@@ -407,8 +407,8 @@ export default function StorePage() {
             <button
               onClick={() => setInStockOnly(!inStockOnly)}
               className={`px-3 py-2.5 rounded-xl text-xs font-bold border transition-colors flex items-center gap-1.5 cursor-pointer ${inStockOnly
-                  ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-400'
-                  : 'bg-slate-950 border-slate-700/80 text-slate-400 hover:text-white'
+                  ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                  : 'bg-slate-50 border-slate-200 text-slate-600 hover:text-[#18384e]'
                 }`}
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -423,7 +423,7 @@ export default function StorePage() {
                   setSortOrder(e.target.value);
                   updateFilters({ sort: e.target.value, page: 1 });
                 }}
-                className="appearance-none pl-3 pr-8 py-2.5 text-xs bg-slate-950 border border-slate-700/80 rounded-xl text-slate-200 font-semibold focus:outline-none focus:border-cyan-400 cursor-pointer"
+                className="appearance-none pl-3 pr-8 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-700 font-semibold focus:outline-none focus:border-cyan-600 cursor-pointer"
               >
                 <option value="">Featured / Popular</option>
                 <option value="price_asc">Price: Low to High</option>
@@ -437,18 +437,18 @@ export default function StorePage() {
 
         {/* Active Filters Summary Ribbon */}
         {hasActiveFilters && (
-          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-800 text-xs">
-            <span className="text-slate-400 font-medium">Applied filters:</span>
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-200 text-xs">
+            <span className="text-slate-500 font-medium">Applied filters:</span>
 
             {categoryFilter !== 'ALL' && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 font-bold">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200 font-bold">
                 Category: {categoryFilter}
                 <button
                   onClick={() => {
                     setCategoryFilter('ALL');
                     updateFilters({ category: 'ALL', page: 1 });
                   }}
-                  className="hover:text-white"
+                  className="hover:text-cyan-950"
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -456,14 +456,14 @@ export default function StorePage() {
             )}
 
             {searchInput && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 font-bold">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200 font-bold">
                 Search: "{searchInput}"
                 <button
                   onClick={() => {
                     setSearchInput('');
                     updateFilters({ search: '', page: 1 });
                   }}
-                  className="hover:text-white"
+                  className="hover:text-cyan-950"
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -471,32 +471,32 @@ export default function StorePage() {
             )}
 
             {priceRange !== 'ALL' && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-700 font-medium">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 font-medium">
                 Price: {priceRange.replace('_', ' ')}
-                <button onClick={() => setPriceRange('ALL')} className="hover:text-white">
+                <button onClick={() => setPriceRange('ALL')} className="hover:text-[#18384e]">
                   <X className="w-3 h-3" />
                 </button>
               </span>
             )}
 
             {inStockOnly && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-medium">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium">
                 In Stock
-                <button onClick={() => setInStockOnly(false)} className="hover:text-white">
+                <button onClick={() => setInStockOnly(false)} className="hover:text-emerald-950">
                   <X className="w-3 h-3" />
                 </button>
               </span>
             )}
 
             {sortOrder && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-700 font-medium">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 font-medium">
                 Sort: {sortOrder.replace('_', ' ')}
                 <button
                   onClick={() => {
                     setSortOrder('');
                     updateFilters({ sort: '', page: 1 });
                   }}
-                  className="hover:text-white"
+                  className="hover:text-[#18384e]"
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -505,7 +505,7 @@ export default function StorePage() {
 
             <button
               onClick={handleClearFilters}
-              className="text-xs font-bold text-rose-400 hover:text-rose-300 ml-2 cursor-pointer underline"
+              className="text-xs font-bold text-rose-600 hover:text-rose-700 ml-2 cursor-pointer underline"
             >
               Reset All Filters
             </button>
@@ -514,15 +514,15 @@ export default function StorePage() {
       </div>
 
       {/* 4. PRODUCT GRID STATUS HEADER */}
-      <div className="flex items-center justify-between text-xs text-slate-400 px-1">
+      <div className="flex items-center justify-between text-xs text-slate-500 px-1">
         <div>
           Showing{' '}
-          <span className="text-white font-bold">{displayedProducts.length}</span>{' '}
+          <span className="text-[#18384e] font-bold">{displayedProducts.length}</span>{' '}
           items{' '}
-          {categoryFilter !== 'ALL' && <span>in <strong className="text-cyan-400">{categoryFilter}</strong></span>}
+          {categoryFilter !== 'ALL' && <span>in <strong className="text-cyan-700">{categoryFilter}</strong></span>}
         </div>
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           <span>Live Store Inventory</span>
         </div>
       </div>
@@ -533,39 +533,39 @@ export default function StorePage() {
           {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
             <div
               key={n}
-              className="bg-slate-900/60 rounded-2xl p-3 sm:p-4 border border-slate-800 animate-pulse space-y-3"
+              className="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200 animate-pulse space-y-3 shadow-2xs"
             >
-              <div className="w-full aspect-square bg-slate-800 rounded-xl" />
-              <div className="h-4 bg-slate-800 rounded w-3/4" />
-              <div className="h-4 bg-slate-800/60 rounded w-1/2" />
+              <div className="w-full aspect-square bg-slate-100 rounded-xl" />
+              <div className="h-4 bg-slate-100 rounded w-3/4" />
+              <div className="h-4 bg-slate-50 rounded w-1/2" />
             </div>
           ))}
         </div>
       ) : error ? (
-        <div className="bg-rose-500/10 border border-rose-500/30 rounded-2xl p-8 text-center space-y-4">
-          <p className="text-rose-400 text-sm font-semibold">{error}</p>
+        <div className="bg-rose-50 border border-rose-200 rounded-2xl p-8 text-center space-y-4">
+          <p className="text-rose-700 text-sm font-semibold">{error}</p>
           <Button
             variant="outline"
             onClick={() => window.location.reload()}
-            className="border-rose-500/30 text-rose-300 hover:bg-rose-500/20"
+            className="border-rose-200 text-rose-700 hover:bg-rose-100"
           >
             Retry Connection
           </Button>
         </div>
       ) : displayedProducts.length === 0 ? (
-        <div className="bg-slate-900/50 rounded-3xl p-12 text-center border border-slate-800 space-y-4">
-          <div className="w-16 h-16 rounded-2xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mx-auto">
+        <div className="bg-white rounded-3xl p-12 text-center border border-slate-200/90 space-y-4 shadow-sm">
+          <div className="w-16 h-16 rounded-2xl bg-cyan-50 text-cyan-700 flex items-center justify-center mx-auto border border-cyan-200">
             <ShoppingBag className="w-8 h-8" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-lg font-bold text-white">No products found</h3>
-            <p className="text-xs text-slate-400 max-w-md mx-auto">
+            <h3 className="text-lg font-bold text-[#18384e]">No products found</h3>
+            <p className="text-xs text-slate-500 max-w-md mx-auto">
               We couldn't find any gear matching your active filters. Try resetting your search or exploring other sport categories.
             </p>
           </div>
           <button
             onClick={handleClearFilters}
-            className="px-6 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+            className="px-6 py-2.5 rounded-xl bg-[#18384e] hover:bg-[#204965] text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer shadow-sm"
           >
             Show All Products
           </button>
@@ -590,11 +590,11 @@ export default function StorePage() {
               updateFilters({ page: prev });
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="bg-slate-900 border-slate-700 text-slate-200"
+            className="bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
           >
             <ChevronLeft className="w-4 h-4 mr-1" /> Previous
           </Button>
-          <span className="text-xs font-bold text-slate-400 px-3">
+          <span className="text-xs font-bold text-slate-500 px-3">
             Page {currentPage}
           </span>
           <Button
@@ -605,7 +605,7 @@ export default function StorePage() {
               updateFilters({ page: next });
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="bg-slate-900 border-slate-700 text-slate-200"
+            className="bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
           >
             Next <ChevronRight className="w-4 h-4 ml-1" />
           </Button>
@@ -613,35 +613,35 @@ export default function StorePage() {
       )}
 
       {/* 7. E-COMMERCE ASSURANCE RIBBON */}
-      <div className="pt-8 border-t border-slate-800">
+      <div className="pt-8 border-t border-slate-200">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
+          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 flex items-center gap-3.5 shadow-2xs">
+            <div className="w-10 h-10 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-700 flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-white">100% Genuine Certified</div>
-              <div className="text-[11px] text-slate-400">Match willow, balls & equipment</div>
+              <div className="text-xs font-bold text-[#18384e]">100% Genuine Certified</div>
+              <div className="text-[11px] text-slate-500">Match willow, balls &amp; equipment</div>
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
+          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 flex items-center gap-3.5 shadow-2xs">
+            <div className="w-10 h-10 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-700 flex items-center justify-center shrink-0">
               <Truck className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-white">Free Insured Delivery</div>
-              <div className="text-[11px] text-slate-400">On all sports orders above ₹500</div>
+              <div className="text-xs font-bold text-[#18384e]">Free Insured Delivery</div>
+              <div className="text-[11px] text-slate-500">On all sports orders above ₹500</div>
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
+          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 flex items-center gap-3.5 shadow-2xs">
+            <div className="w-10 h-10 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-700 flex items-center justify-center shrink-0">
               <RotateCcw className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-white">7-Day Easy Exchange</div>
-              <div className="text-[11px] text-slate-400">Size & spec replacement across India</div>
+              <div className="text-xs font-bold text-[#18384e]">7-Day Easy Exchange</div>
+              <div className="text-[11px] text-slate-500">Size &amp; spec replacement across India</div>
             </div>
           </div>
         </div>

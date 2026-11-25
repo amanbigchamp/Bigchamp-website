@@ -45,13 +45,13 @@ export function CustomerAccountLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-[#02050b] text-slate-100 flex flex-col font-sans overflow-x-hidden relative">
-      {/* Clean Dark Athletic Ambient Vignette */}
+    <div className="min-h-screen bg-[#fbfcfb] text-[#18384e] flex flex-col font-sans overflow-x-hidden relative">
+      {/* Clean Light Ambient Vignette */}
       <div
         className="fixed inset-0 pointer-events-none z-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 25%, rgba(245, 158, 11, 0.06) 0%, transparent 55%), radial-gradient(circle at 50% 50%, transparent 40%, rgba(2, 5, 11, 0.6) 80%, rgba(1, 3, 8, 0.98) 100%)',
+            'radial-gradient(circle at 15% 15%, rgba(47, 125, 148, 0.05) 0%, transparent 45%), radial-gradient(circle at 85% 30%, rgba(217, 120, 98, 0.04) 0%, transparent 45%), linear-gradient(180deg, #fbfcfb 0%, #f4f7f5 100%)',
         }}
       />
 
@@ -64,29 +64,29 @@ export function CustomerAccountLayout() {
           {/* Account Sidebar */}
           <aside className="lg:col-span-1 space-y-6">
             {/* User Profile Card */}
-            <div className="bg-slate-900/80 rounded-2xl p-5 border border-white/10 shadow-lg backdrop-blur-xl">
+            <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm backdrop-blur-xl">
               <div className="flex items-center space-x-3.5">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-500 to-orange-600 text-slate-950 font-black text-lg flex items-center justify-center shadow-md">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#d97862] to-[#b55842] text-white font-black text-lg flex items-center justify-center shadow-md">
                   {user?.full_name ? user.full_name[0].toUpperCase() : 'U'}
                 </div>
                 <div className="overflow-hidden">
-                  <h3 className="text-sm font-bold text-white truncate">
+                  <h3 className="text-sm font-bold text-[#18384e] truncate">
                     {user?.full_name || 'Customer Account'}
                   </h3>
-                  <p className="text-xs text-slate-400 truncate">{user?.email || user?.mobile}</p>
+                  <p className="text-xs text-slate-500 truncate">{user?.email || user?.mobile}</p>
                 </div>
               </div>
 
-              <div className="mt-4 pt-4 border-t border-white/10 space-y-2">
+              <div className="mt-4 pt-4 border-t border-slate-100 space-y-2">
                 <Link
                   to="/wallet"
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-colors"
+                  className="flex items-center justify-between p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100/70 border border-emerald-200/80 transition-colors"
                 >
-                  <div className="flex items-center space-x-2 text-xs font-bold text-emerald-300">
-                    <Wallet className="w-4 h-4 text-emerald-400" />
+                  <div className="flex items-center space-x-2 text-xs font-bold text-emerald-800">
+                    <Wallet className="w-4 h-4 text-emerald-600" />
                     <span>Wallet Balance</span>
                   </div>
-                  <span className="font-mono text-xs font-black text-emerald-300">
+                  <span className="font-mono text-xs font-black text-emerald-800">
                     ₹{balanceRupees}
                   </span>
                 </Link>
@@ -95,17 +95,17 @@ export function CustomerAccountLayout() {
                   <div className="flex items-center space-x-1.5">
                     <ShieldCheck
                       className={`w-4 h-4 ${
-                        user?.has_membership ? 'text-emerald-400' : 'text-slate-500'
+                        user?.has_membership ? 'text-emerald-600' : 'text-slate-400'
                       }`}
                     />
-                    <span className="text-xs font-medium text-slate-400">
+                    <span className="text-xs font-medium text-slate-600">
                       {user?.has_membership ? 'Active Member' : 'Free Account'}
                     </span>
                   </div>
                   {!user?.has_membership && (
                     <Link
                       to="/membership"
-                      className="text-xs font-bold text-amber-400 hover:text-amber-300"
+                      className="text-xs font-bold text-[#d97862] hover:text-[#c96853]"
                     >
                       Upgrade →
                     </Link>
@@ -115,7 +115,7 @@ export function CustomerAccountLayout() {
             </div>
 
             {/* Navigation Menu */}
-            <nav className="bg-slate-900/80 rounded-2xl p-2 border border-white/10 shadow-lg backdrop-blur-xl space-y-1">
+            <nav className="bg-white rounded-2xl p-2 border border-slate-200/90 shadow-sm space-y-1">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -126,8 +126,8 @@ export function CustomerAccountLayout() {
                     className={({ isActive }) =>
                       `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                         isActive
-                          ? 'bg-amber-400/20 text-amber-300 border border-amber-400/30 font-semibold'
-                          : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                          ? 'bg-[#d97862]/10 text-[#d97862] border border-[#d97862]/30 font-semibold shadow-2xs'
+                          : 'text-slate-600 hover:bg-slate-50 hover:text-[#18384e]'
                       }`
                     }
                   >
@@ -136,11 +136,11 @@ export function CustomerAccountLayout() {
                       <span>{item.label}</span>
                     </div>
                     {item.to === '/wallet' ? (
-                      <span className="font-mono text-xs font-bold text-emerald-400 bg-white/10 px-2 py-0.5 rounded">
+                      <span className="font-mono text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
                         ₹{balanceRupees}
                       </span>
                     ) : (
-                      <ChevronRight className="w-3.5 h-3.5 opacity-60" />
+                      <ChevronRight className="w-3.5 h-3.5 opacity-40" />
                     )}
                   </NavLink>
                 );

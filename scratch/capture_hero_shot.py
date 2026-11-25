@@ -54,7 +54,7 @@ async def capture():
                 "width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False
             })
             await call_cdp(2, "Page.enable")
-            await call_cdp(3, "Page.navigate", {"url": "http://localhost:3000"})
+            await call_cdp(3, "Page.navigate", {"url": "http://localhost:4000"})
             await asyncio.sleep(4.0)
 
             # Close popup if visible

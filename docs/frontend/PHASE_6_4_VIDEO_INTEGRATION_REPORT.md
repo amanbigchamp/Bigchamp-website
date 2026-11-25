@@ -59,7 +59,7 @@ Headless Microsoft Edge was connected via Chrome DevTools Protocol (`test_phase6
 ```json
 {
   "hasVideo": true,
-  "videoSrc": "http://localhost:3000/uploads/media/videos/hero_campaign_track.mp4",
+  "videoSrc": "http://localhost:4000/uploads/media/videos/hero_campaign_track.mp4",
   "videoWidth": 1290,
   "videoHeight": 720,
   "isPaused": false,

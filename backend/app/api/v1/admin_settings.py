@@ -24,6 +24,15 @@ async def get_all_settings(current_admin: dict = Depends(get_current_admin)):
     settings_dict = {}
     async for doc in cursor:
         settings_dict[doc["key"]] = doc.get("value")
+
+    # Sync periodic_claims_enabled in feature_flags from membership_claim_config
+    claim_cfg = settings_dict.get("membership_claim_config") or {}
+    claim_enabled = claim_cfg.get("enabled", True) if isinstance(claim_cfg, dict) else True
+    if "feature_flags" in settings_dict and isinstance(settings_dict["feature_flags"], dict):
+        settings_dict["feature_flags"]["periodic_claims_enabled"] = claim_enabled
+    else:
+        settings_dict["feature_flags"] = {"periodic_claims_enabled": claim_enabled}
+
     return settings_dict
 
 
@@ -91,6 +100,13 @@ async def update_setting_by_key(
         upsert=True,
         return_document=True,
     )
+
+    if key == "feature_flags" and isinstance(value, dict) and "periodic_claims_enabled" in value:
+        claim_enabled = bool(value["periodic_claims_enabled"])
+        await db.settings.update_one(
+            {"key": "membership_claim_config"},
+            {"$set": {"value.enabled": claim_enabled, "updated_at": now, "updated_by": admin_email}},
+        )
 
     try:
         from app.services.audit_service import log_admin_action

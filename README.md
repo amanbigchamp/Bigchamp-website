@@ -174,10 +174,10 @@ Supported positions: `homepage_top`, `homepage_middle`, `cookey_page`, `army_pag
 | Application | Technology | Default Port | Local URL |
 | :--- | :--- | :--- | :--- |
 | **Ecosystem Portal** | Unified Hub & Proxy | `80` | [http://localhost](http://localhost) |
-| **Backend API** | FastAPI / Uvicorn | `3050` | [http://localhost:3050](http://localhost:3050) (Swagger: `/docs`) |
-| **Customer Frontend** | Vite + React | `3000` | [http://localhost:3000](http://localhost:3000) |
-| **Admin Panel** | Vite + React | `3001` | [http://localhost:3001](http://localhost:3001) |
-| **Partner Portal** | Vite + React | `3002` | [http://localhost:3002](http://localhost:3002) |
+| **Backend API** | FastAPI / Uvicorn | `4050` | [http://localhost:4050](http://localhost:4050) (Swagger: `/docs`) |
+| **Customer Frontend** | Vite + React | `4000` | [http://localhost:4000](http://localhost:4000) |
+| **Admin Panel** | Vite + React | `4001` | [http://localhost:4001](http://localhost:4001) |
+| **Partner Portal** | Vite + React | `4002` | [http://localhost:4002](http://localhost:4002) |
 
 ---
 

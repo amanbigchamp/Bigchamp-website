@@ -222,8 +222,8 @@ export default function StorefrontBuilderPage() {
   // View Customer Storefront
   const handleViewStorefront = () => {
     const storeUrl =
-      window.location.port === '3001'
-        ? `${window.location.protocol}//${window.location.hostname}:3000`
+      window.location.port === '4001'
+        ? `${window.location.protocol}//${window.location.hostname}:4000`
         : '/';
     window.open(storeUrl, '_blank');
   };

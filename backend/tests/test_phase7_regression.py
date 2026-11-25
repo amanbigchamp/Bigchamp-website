@@ -2,7 +2,7 @@ import pytest
 import requests
 import json
 
-BASE_URL = "http://localhost:3000/api/v1"
+BASE_URL = "http://localhost:4000/api/v1"
 STORE_URL = "http://localhost"
 
 

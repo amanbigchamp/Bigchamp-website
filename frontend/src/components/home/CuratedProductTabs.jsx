@@ -93,11 +93,10 @@ export function CuratedProductTabs({ sectionConfig, products = [], loading = fal
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? 'bg-amber-500 text-slate-950 font-extrabold shadow-[0_0_20px_rgba(245,158,11,0.5)] scale-105 border border-amber-400'
-                    : 'bg-slate-900/90 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800 hover:border-slate-700'
-                }`}
+                className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${isActive
+                  ? 'bg-amber-500 text-slate-950 font-extrabold shadow-[0_0_20px_rgba(245,158,11,0.5)] scale-105 border border-amber-400'
+                  : 'bg-slate-900/90 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800 hover:border-slate-700'
+                  }`}
               >
                 {tab.label}
               </button>

@@ -13,7 +13,7 @@ chrome_options.add_argument('--window-size=1280,900')
 driver = webdriver.Chrome(options=chrome_options)
 try:
     print('1. Navigating to login page...')
-    driver.get('http://localhost:3000/login')
+    driver.get('http://localhost:4000/login')
     time.sleep(2)
 
     # Fill login form
@@ -34,8 +34,8 @@ try:
     print('Current URL after login:', driver.current_url)
 
     # 2. Add product to cart via Store UI
-    print('2. Navigating to http://localhost:3000/store...')
-    driver.get('http://localhost:3000/store')
+    print('2. Navigating to http://localhost:4000/store...')
+    driver.get('http://localhost:4000/store')
     time.sleep(3)
 
     # Click Add to Cart on the first available in-stock product
@@ -49,8 +49,8 @@ try:
     time.sleep(2)
 
     # 3. Navigate to Cart
-    print('3. Navigating to http://localhost:3000/cart...')
-    driver.get('http://localhost:3000/cart')
+    print('3. Navigating to http://localhost:4000/cart...')
+    driver.get('http://localhost:4000/cart')
     time.sleep(3)
 
     # 4. Click Proceed to Checkout on Cart page

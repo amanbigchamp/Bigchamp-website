@@ -810,9 +810,7 @@ export function CinematicEngine3D({ onSkip, product }) {
         <div className="relative z-20 flex items-center justify-between px-6 sm:px-12 pt-6 sm:pt-8 pointer-events-auto">
           {/* Brand Emblem */}
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-400 flex items-center justify-center text-slate-950 font-black text-sm shadow-lg shadow-amber-500/25">
-              BC
-            </div>
+            <img src="/assets/bigchamp-emblem.svg" alt="" className="h-10 w-auto object-contain" />
             <div>
               <span className="font-black text-lg tracking-wider text-white font-display block leading-none">
                 BIG<span className="text-amber-400">CHAMP</span>

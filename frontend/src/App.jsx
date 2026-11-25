@@ -24,6 +24,7 @@ const NotFoundPage = lazy(() => import('./pages/public/NotFoundPage'));
 // Lazy-loaded E-Commerce Shopping pages
 const CinematicCommercePage = lazy(() => import('./pages/public/CinematicCommercePage'));
 const StorePage = lazy(() => import('./pages/public/StorePage'));
+const ProductsPage = lazy(() => import('./pages/public/ProductsPage'));
 const ProductDetailPage = lazy(() => import('./pages/public/ProductDetailPage'));
 const OffersPage = lazy(() => import('./pages/public/OffersPage'));
 const CartPage = lazy(() => import('./pages/checkout/CartPage'));
@@ -104,6 +105,7 @@ export default function App() {
           <Route element={<LandingLayout />}>
             {/* Corporate & Vertical Services */}
             <Route path="/cookey" element={<CookeyPage />} />
+            <Route path="/cookies" element={<CookeyPage />} />
             <Route path="/membership" element={<MembershipPage />} />
             <Route path="/dormitory" element={<DormitoryPage />} />
             <Route path="/physio" element={<PhysioPage />} />
@@ -142,7 +144,9 @@ export default function App() {
               ========================================================================= */}
           <Route element={<EcommerceLayout />}>
             {/* Catalog Filter Hub */}
-            <Route path="/catalogue" element={<StorePage />} />
+            <Route path="/products" element={<ProductsPage />} />
+            <Route path="/products/:slug" element={<ProductDetailPage />} />
+            <Route path="/catalogue" element={<ProductsPage />} />
             <Route path="/shop" element={<Navigate to="/store" replace />} />
             <Route path="/offers" element={<OffersPage />} />
             <Route path="/store/:slug" element={<ProductDetailPage />} />

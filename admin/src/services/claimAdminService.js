@@ -11,6 +11,14 @@ export const claimAdminService = {
     return res.data || res;
   },
 
+  toggleProgram: async (enabled, reason) => {
+    const payload = {};
+    if (typeof enabled === 'boolean') payload.enabled = enabled;
+    if (reason) payload.reason = reason;
+    const res = await api.post('/admin/wallet/claim/toggle', payload);
+    return res.data || res;
+  },
+
   getAnalytics: async () => {
     const res = await api.get('/admin/wallet/claim/analytics');
     return res.data || res;

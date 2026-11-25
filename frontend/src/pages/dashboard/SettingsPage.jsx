@@ -11,11 +11,11 @@ export default function SettingsPage() {
         description="Notification preferences, security settings, and app options."
         backLink="/store"
       />
-      <Card className="p-6 space-y-4 bg-slate-900/80 border-white/10">
+      <Card className="p-6 space-y-4 bg-white border-slate-200">
         <h3 className="font-semibold text-white text-base">Security Preferences</h3>
         <p className="text-sm text-slate-400">Change password, manage 2-factor authentication, or deactivate account.</p>
         <div className="pt-2">
-          <Button variant="outline" className="border-white/20 text-white hover:bg-white/10">
+          <Button variant="outline" className="border-slate-200 text-white hover:bg-white/10">
             Change Password
           </Button>
         </div>

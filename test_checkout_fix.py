@@ -2,7 +2,7 @@ import requests
 import hmac
 import hashlib
 
-BASE_API = 'http://localhost:3050/api/v1'
+BASE_API = 'http://localhost:4050/api/v1'
 KEY_SECRET = 'gv4f7MHd9cG8tjKnb5gH8aeO'
 
 # 1. Login
@@ -79,7 +79,7 @@ assert my_order['payment_status'] == 'PAID'
 print('[PASS] Order retrieved from MongoDB reflects PAID and CONFIRMED')
 
 # 8. Test product image serving
-img_res = requests.get('http://localhost:3000/uploads/products/prod_4ba0bc9216bc.jpg')
+img_res = requests.get('http://localhost:4000/uploads/products/prod_4ba0bc9216bc.jpg')
 assert img_res.status_code == 200 and len(img_res.content) > 1000
 print('[PASS] Product image served with HTTP 200 from frontend port 3000')
 

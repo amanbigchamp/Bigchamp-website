@@ -2,7 +2,7 @@
 
 ## 1. Overview & Verification Strategy
 
-Visual regression testing was conducted using Microsoft Edge Headless via Chrome DevTools Protocol (CDP) on the live Docker-deployed application (`http://localhost:3000` for storefront, `http://localhost:3001` for admin panel).
+Visual regression testing was conducted using Microsoft Edge Headless via Chrome DevTools Protocol (CDP) on the live Docker-deployed application (`http://localhost:4000` for storefront, `http://localhost:4001` for admin panel).
 
 Testing verified:
 1. Intrinsic media dimensions and playback rendering.
@@ -33,7 +33,7 @@ All screenshots have been generated and saved to `docs/frontend/screenshots/`:
 
 Edge CDP evaluated `<video>` element properties directly in the browser's JavaScript runtime:
 - **`hasVideo`:** `true`
-- **`videoSrc`:** `http://localhost:3000/uploads/media/videos/hero_campaign_track.mp4`
+- **`videoSrc`:** `http://localhost:4000/uploads/media/videos/hero_campaign_track.mp4`
 - **`videoWidth` x `videoHeight`:** `1290 x 720` (720p HD)
 - **`isPaused`:** `false` (Actively playing)
 - **`currentTime`:** Progressed from 0.00s to >2.97s

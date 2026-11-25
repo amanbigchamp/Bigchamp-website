@@ -37,7 +37,7 @@ from scripts.storage_adapter import (
 from scripts.dr_drill import run_disaster_recovery_drill, ISOLATED_TEST_DB
 from scripts.backup_scheduler import run_backup_cycle
 
-API_URL = os.getenv("API_URL", "http://localhost:3050/api/v1")
+API_URL = os.getenv("API_URL", "http://localhost:4050/api/v1")
 ADMIN_EMAIL = "admin@bigchamp.in"
 ADMIN_PASS = "Admin@123"
 

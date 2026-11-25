@@ -21,6 +21,7 @@ import {
   ExternalLink,
   Search,
   Gift,
+  Cookie,
 } from 'lucide-react';
 import { useAdminAuthStore } from '../../store/adminAuthStore';
 
@@ -69,6 +70,7 @@ export function AdminLayout() {
         { label: 'Users', to: '/users', icon: Users },
         { label: 'Memberships', to: '/memberships', icon: ShieldCheck },
         { label: 'Periodic Claims', to: '/claims', icon: Gift },
+        { label: 'Cookies Draw', to: '/cookey', icon: Cookie },
         { label: 'Partners', to: '/partners', icon: Building2 },
       ],
     },
@@ -99,7 +101,8 @@ export function AdminLayout() {
       faqs: 'Frequently Asked Questions',
       settings: 'Settings & Business Rules',
       kyc: 'KYC Verification',
-      cookey: 'Cookey Rewards',
+      cookey: 'Cookies Lucky Draw',
+      cookies: 'Cookies Lucky Draw',
       'lucky-draw': 'Lucky Draw',
       finance: 'Finance & Wallet',
     };
@@ -127,9 +130,7 @@ export function AdminLayout() {
           <div className="h-14 px-4 flex items-center justify-between border-b border-slate-200/80 shrink-0">
             {!collapsed ? (
               <Link to="/dashboard" className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-md bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-xs shadow-2xs">
-                  BC
-                </div>
+                <img src="/assets/bigchamp-brand.svg" alt="BIGCHAMP" className="h-10 w-36 object-contain" />
                 <div className="flex items-center gap-1.5">
                   <span className="font-semibold text-sm tracking-tight text-slate-900">
                     Bigchamp
@@ -141,9 +142,7 @@ export function AdminLayout() {
               </Link>
             ) : (
               <Link to="/dashboard" className="mx-auto">
-                <div className="w-7 h-7 rounded-md bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-xs">
-                  BC
-                </div>
+                <img src="/assets/bigchamp-emblem.svg" alt="BIGCHAMP" className="h-8 w-auto object-contain" />
               </Link>
             )}
 
@@ -248,7 +247,7 @@ export function AdminLayout() {
           <div className="flex items-center gap-3">
             {/* Live Store link */}
             <a
-              href="http://localhost:3000/store"
+              href="http://localhost:4000/store"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"

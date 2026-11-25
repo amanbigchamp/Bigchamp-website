@@ -202,10 +202,10 @@ export default function ClaimRewardsPage() {
   return (
     <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white font-display">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#18384e] font-display">
               Claim Center
             </h1>
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
@@ -213,7 +213,7 @@ export default function ClaimRewardsPage() {
               <span>Wallet Rewards</span>
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">
             View your available rewards and claim eligible amounts directly into your BIGCHAMP wallet.
           </p>
         </div>
@@ -241,42 +241,42 @@ export default function ClaimRewardsPage() {
 
       {/* Confirmation Modal */}
       {confirmModalCampaign && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-slate-900 border border-white/20 rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl text-slate-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-50 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl text-[#18384e]">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center border border-amber-500/30 shrink-0">
                 <Gift className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-white font-display">
+                <h3 className="text-base font-bold text-[#18384e] font-display">
                   Confirm Reward Claim
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-500">
                   {confirmModalCampaign.campaign_name || 'Membership Reward Program'}
                 </p>
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-950/60 border border-white/10 space-y-2">
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
               <div className="flex justify-between items-center text-xs">
-                <span className="text-slate-400">Claim Amount:</span>
+                <span className="text-slate-500">Claim Amount:</span>
                 <span className="font-mono font-bold text-emerald-400 text-sm">
                   ₹{confirmModalCampaign.claim_amount_rupees?.toFixed(2)}
                 </span>
               </div>
               <div className="flex justify-between items-center text-xs">
-                <span className="text-slate-400">Current Wallet Balance:</span>
-                <span className="font-mono text-slate-300">₹{balanceRupees}</span>
+                <span className="text-slate-500">Current Wallet Balance:</span>
+                <span className="font-mono text-slate-600">₹{balanceRupees}</span>
               </div>
-              <div className="flex justify-between items-center text-xs pt-1 border-t border-white/10">
-                <span className="text-slate-300 font-medium">New Wallet Balance:</span>
+              <div className="flex justify-between items-center text-xs pt-1 border-t border-slate-200">
+                <span className="text-slate-600 font-medium">New Wallet Balance:</span>
                 <span className="font-mono font-bold text-emerald-300">
                   ₹{(parseFloat(balanceRupees || '0') + (confirmModalCampaign.claim_amount_rupees || 0)).toFixed(2)}
                 </span>
               </div>
             </div>
 
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-slate-500 leading-relaxed">
               Claimed funds will be credited instantly to your authoritative Bigchamp digital wallet. Wallet balance can be used for purchasing match equipment, apparel, and footwear from the store.
             </p>
 
@@ -306,24 +306,37 @@ export default function ClaimRewardsPage() {
 
       {/* Main Campaign Area */}
       {loading ? (
-        <div className="min-h-[35vh] flex items-center justify-center p-8 bg-slate-900/40 rounded-2xl border border-white/5">
+        <div className="min-h-[35vh] flex items-center justify-center p-8 bg-slate-50 rounded-2xl border border-slate-200">
           <div className="text-center space-y-3">
             <Loader2 className="w-8 h-8 animate-spin text-amber-400 mx-auto" />
-            <p className="text-xs text-slate-400">Loading published claim campaigns &amp; server eligibility...</p>
+            <p className="text-xs text-slate-500">Loading published claim campaigns &amp; server eligibility...</p>
           </div>
         </div>
       ) : campaigns.length === 0 ? (
-        <Card padding="lg" className="text-center space-y-3 bg-slate-900/60">
-          <div className="w-12 h-12 rounded-xl bg-white/5 text-slate-400 flex items-center justify-center mx-auto">
-            <Gift className="w-6 h-6 text-slate-400" />
+        <Card padding="lg" className="text-center space-y-3 bg-white">
+          <div className="w-12 h-12 rounded-xl bg-white/5 text-slate-500 flex items-center justify-center mx-auto">
+            <Gift className="w-6 h-6 text-slate-500" />
           </div>
-          <h3 className="text-base font-bold text-white">No Claim Programs Currently Available</h3>
-          <p className="text-xs text-slate-400 max-w-md mx-auto">
+          <h3 className="text-base font-bold text-[#18384e]">No Claim Programs Currently Available</h3>
+          <p className="text-xs text-slate-500 max-w-md mx-auto">
             There are currently no active promotional or membership claim programs published by the administrator. Check back soon for new season rewards!
           </p>
         </Card>
       ) : (
         <div className="space-y-6">
+          {/* Inactive / Paused Global Banner */}
+          {campaigns.some((c) => c.campaign_enabled === false || c.reason_code === 'INELIGIBLE_DISABLED') && (
+            <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3 text-amber-200">
+              <AlertCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <h4 className="font-bold text-sm text-[#18384e]">Periodic Reward Program Currently Paused</h4>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  The periodic rewards claim program is currently turned off or under scheduled review by administrators. No new claims can be processed at this time. Your membership status and existing wallet balance remain 100% active and safe.
+                </p>
+              </div>
+            </div>
+          )}
+
           {/* Section: Published Claim Campaigns */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {campaigns.map((camp) => {
@@ -333,33 +346,40 @@ export default function ClaimRewardsPage() {
               const isCooldown = camp.reason_code === 'INELIGIBLE_COOLDOWN';
               const isFreeUser = camp.reason_code === 'INELIGIBLE_FREE_ACCOUNT';
               const isExpired = camp.reason_code === 'INELIGIBLE_MEMBERSHIP_EXPIRED';
-              const isDisabled = ['INELIGIBLE_DISABLED', 'INELIGIBLE_CAMPAIGN_BUDGET', 'INELIGIBLE_USER_LIMIT'].includes(camp.reason_code);
+              const isProgramPaused = camp.campaign_enabled === false || camp.reason_code === 'INELIGIBLE_DISABLED';
+              const isDisabled = ['INELIGIBLE_CAMPAIGN_BUDGET', 'INELIGIBLE_USER_LIMIT'].includes(camp.reason_code) || isProgramPaused;
 
               return (
                 <div
                   key={campId}
-                  className={`rounded-2xl border p-5 sm:p-6 transition-all relative flex flex-col justify-between space-y-5 ${
-                    isEligible
-                      ? 'bg-gradient-to-br from-emerald-950/40 via-slate-900 to-slate-950 border-emerald-500/40 shadow-lg shadow-emerald-950/20'
+                  className={`rounded-2xl border p-5 sm:p-6 transition-all relative flex flex-col justify-between space-y-5 ${isEligible
+                    ? 'bg-gradient-to-br from-emerald-950/40 via-slate-900 to-slate-950 border-emerald-500/40 shadow-lg shadow-emerald-950/20'
+                    : isProgramPaused
+                      ? 'bg-white border-rose-500/20 opacity-90'
                       : isCooldown
-                      ? 'bg-slate-900/80 border-cyan-500/20'
-                      : isFreeUser
-                      ? 'bg-slate-900/80 border-amber-500/20'
-                      : isExpired
-                      ? 'bg-slate-900/80 border-rose-500/20'
-                      : 'bg-slate-900/60 border-white/10'
-                  }`}
+                        ? 'bg-white border-cyan-500/20'
+                        : isFreeUser
+                          ? 'bg-white border-amber-500/20'
+                          : isExpired
+                            ? 'bg-white border-rose-500/20'
+                            : 'bg-white border-slate-200'
+                    }`}
                 >
                   {/* Top Status & Name */}
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold">
                         Frequency: Every {camp.interval_value} {camp.interval_unit?.toLowerCase()}
                       </span>
                       {isEligible ? (
                         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
                           <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                           <span>Eligible to Claim</span>
+                        </span>
+                      ) : isProgramPaused ? (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 text-[10px] font-bold uppercase tracking-wider">
+                          <AlertCircle className="w-3 h-3 text-rose-400" />
+                          <span>Program Paused</span>
                         </span>
                       ) : isCooldown ? (
                         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-[10px] font-mono font-bold uppercase tracking-wider">
@@ -377,42 +397,42 @@ export default function ClaimRewardsPage() {
                           <span>Pass Expired</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-700/30 text-slate-400 text-[10px] font-bold uppercase tracking-wider">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-700/30 text-slate-500 text-[10px] font-bold uppercase tracking-wider">
                           <span>Unavailable</span>
                         </span>
                       )}
                     </div>
 
                     <div>
-                      <h3 className="text-base sm:text-lg font-bold text-white font-display">
+                      <h3 className="text-base sm:text-lg font-bold text-[#18384e] font-display">
                         {camp.campaign_name || 'Membership Reward Program'}
                       </h3>
-                      <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
                         {camp.campaign_description || 'Active member periodic cash rewards deposited into Bigchamp Wallet.'}
                       </p>
                     </div>
 
                     {/* Big Amount Card Display */}
-                    <div className="p-4 rounded-xl bg-slate-950/60 border border-white/10 flex items-center justify-between">
+                    <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
                           Claim Amount
                         </span>
-                        <div className="text-2xl sm:text-3xl font-black text-white font-mono mt-0.5">
+                        <div className="text-2xl sm:text-3xl font-black text-[#18384e] font-mono mt-0.5">
                           ₹{camp.claim_amount_rupees?.toFixed(2)}
                         </div>
                       </div>
-                      <div className="text-right text-[11px] text-slate-400 space-y-0.5">
+                      <div className="text-right text-[11px] text-slate-500 space-y-0.5">
                         <div>
                           Interval:{' '}
-                          <span className="text-slate-200 font-medium">
+                          <span className="text-slate-700 font-medium">
                             {camp.interval_value} {camp.interval_unit}
                           </span>
                         </div>
                         {camp.last_successful_claim_at && (
                           <div>
                             Last Claimed:{' '}
-                            <span className="text-slate-300 font-medium">
+                            <span className="text-slate-600 font-medium">
                               {formatDate(camp.last_successful_claim_at)}
                             </span>
                           </div>
@@ -448,7 +468,7 @@ export default function ClaimRewardsPage() {
                         >
                           Claim Locked ({formatCountdown(cd)})
                         </Button>
-                        <p className="text-[11px] text-slate-400 text-center">
+                        <p className="text-[11px] text-slate-500 text-center">
                           Next unlock available on <strong>{formatDate(camp.next_eligible_at)}</strong>
                         </p>
                       </div>
@@ -462,7 +482,7 @@ export default function ClaimRewardsPage() {
                           <span>Get VIP Pass to Unlock Claims</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
-                        <p className="text-[11px] text-slate-400 text-center">
+                        <p className="text-[11px] text-slate-500 text-center">
                           Periodic rewards are exclusive to verified VIP passholders.
                         </p>
                       </div>
@@ -470,7 +490,7 @@ export default function ClaimRewardsPage() {
                       <div className="space-y-2">
                         <Link
                           to="/membership"
-                          className="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
+                          className="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-[#18384e] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
                         >
                           <RefreshCw className="w-4 h-4" />
                           <span>Renew Membership Pass</span>
@@ -479,8 +499,27 @@ export default function ClaimRewardsPage() {
                           Your membership expired. Renew to resume periodic claims.
                         </p>
                       </div>
+                    ) : isProgramPaused ? (
+                      <div className="space-y-2">
+                        <div className="p-3 rounded-xl bg-rose-950/30 border border-rose-500/20 text-center space-y-1">
+                          <p className="text-xs font-semibold text-rose-300">
+                            Periodic Rewards Currently Paused
+                          </p>
+                          <p className="text-[11px] text-slate-500">
+                            The administration has temporarily turned off periodic wallet claims. Please check back later.
+                          </p>
+                        </div>
+                        <Button
+                          variant="secondary"
+                          size="md"
+                          disabled
+                          className="w-full opacity-50 cursor-not-allowed bg-white/5 text-slate-500"
+                        >
+                          Program Inactive (Paused)
+                        </Button>
+                      </div>
                     ) : (
-                      <div className="p-3 rounded-xl bg-slate-950/40 border border-white/5 text-xs text-slate-400 text-center">
+                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-500 text-center">
                         {camp.reason_message || 'This claim campaign is currently not accessible.'}
                       </div>
                     )}
@@ -491,12 +530,12 @@ export default function ClaimRewardsPage() {
           </div>
 
           {/* Terms & Rules Strip */}
-          <div className="p-4 rounded-2xl bg-slate-900/60 border border-white/10 text-xs text-slate-400 space-y-2">
+          <div className="p-4 rounded-2xl bg-white border border-slate-200 text-xs text-slate-500 space-y-2">
             <div className="flex items-center gap-2 text-white font-semibold text-xs">
               <ShieldAlert className="w-4 h-4 text-amber-400" />
               <span>Program Rules &amp; Wallet Spending Conditions</span>
             </div>
-            <p className="leading-relaxed text-[11px] text-slate-400 whitespace-pre-line">
+            <p className="leading-relaxed text-[11px] text-slate-500 whitespace-pre-line">
               1. Must hold an active Bigchamp Membership Card during claim execution.
               {'\n'}2. Claimed reward amounts are credited directly and authoritatively to your Bigchamp Wallet.
               {'\n'}3. Wallet funds can be used across all match equipment, apparel, shoes, and sports items in the store.
@@ -507,15 +546,15 @@ export default function ClaimRewardsPage() {
       )}
 
       {/* Claim History Audit Table */}
-      <Card padding="none" className="overflow-hidden bg-slate-900/70 border border-white/10">
-        <div className="p-4 sm:p-5 border-b border-white/10 bg-slate-950/40 flex items-center justify-between">
+      <Card padding="none" className="overflow-hidden bg-white border border-slate-200">
+        <div className="p-4 sm:p-5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <History className="w-4 h-4 text-cyan-400" />
-            <h2 className="text-sm font-bold text-white font-display">
+            <h2 className="text-sm font-bold text-[#18384e] font-display">
               My Claim History ({historyTotal})
             </h2>
           </div>
-          <span className="text-[11px] text-slate-400 font-mono">
+          <span className="text-[11px] text-slate-500 font-mono">
             Immutable Audit Trail
           </span>
         </div>
@@ -523,7 +562,7 @@ export default function ClaimRewardsPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-white/10 bg-slate-950/60 text-slate-400 font-medium uppercase tracking-wider text-[11px]">
+              <tr className="border-b border-slate-200 bg-slate-50 text-slate-500 font-medium uppercase tracking-wider text-[11px]">
                 <th className="py-3 px-4">Claim Ref</th>
                 <th className="py-3 px-4">Program / Campaign</th>
                 <th className="py-3 px-4">Amount</th>
@@ -532,29 +571,29 @@ export default function ClaimRewardsPage() {
                 <th className="py-3 px-4">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5 text-slate-300">
+            <tbody className="divide-y divide-slate-200 text-slate-600">
               {historyLoading ? (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-slate-400">
+                  <td colSpan={6} className="py-8 text-center text-slate-500">
                     <RefreshCw className="w-5 h-5 animate-spin mx-auto mb-2 text-slate-500" />
                     Loading claim records...
                   </td>
                 </tr>
               ) : history.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-slate-400">
+                  <td colSpan={6} className="py-8 text-center text-slate-500">
                     No reward claims executed yet. Once you claim, transactions will appear here.
                   </td>
                 </tr>
               ) : (
                 history.map((item) => (
-                  <tr key={item.id || item.claim_reference} className="hover:bg-white/[0.02] transition-colors">
-                    <td className="py-3 px-4 font-mono font-medium text-white">
+                  <tr key={item.id || item.claim_reference} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="py-3 px-4 font-mono font-medium text-[#18384e]">
                       <div className="flex items-center gap-1.5">
                         <span>{item.claim_reference}</span>
                         <button
                           onClick={() => handleCopy(item.claim_reference)}
-                          className="text-slate-400 hover:text-white transition-colors"
+                          className="text-slate-500 hover:text-[#18384e] transition-colors"
                           title="Copy Reference"
                         >
                           {copiedRef === item.claim_reference ? (
@@ -565,25 +604,24 @@ export default function ClaimRewardsPage() {
                         </button>
                       </div>
                     </td>
-                    <td className="py-3 px-4 font-medium text-slate-200">
+                    <td className="py-3 px-4 font-medium text-slate-700">
                       {item.campaign_name || 'Membership Reward'}
                     </td>
                     <td className="py-3 px-4 font-mono font-bold text-emerald-400">
                       ₹{item.claim_amount_rupees?.toFixed(2) || (item.claim_amount_paise / 100).toFixed(2)}
                     </td>
-                    <td className="py-3 px-4 text-slate-400">
+                    <td className="py-3 px-4 text-slate-500">
                       {formatDate(item.claimed_at || item.created_at)}
                     </td>
-                    <td className="py-3 px-4 font-mono text-[11px] text-slate-400">
+                    <td className="py-3 px-4 font-mono text-[11px] text-slate-500">
                       {item.wallet_transaction_id || '—'}
                     </td>
                     <td className="py-3 px-4">
                       <span
-                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                          item.claim_status === 'SUCCESS'
-                            ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                            : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
-                        }`}
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${item.claim_status === 'SUCCESS'
+                          ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                          : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
+                          }`}
                       >
                         {item.claim_status === 'SUCCESS' ? (
                           <CheckCircle2 className="w-3 h-3 text-emerald-400" />
@@ -602,7 +640,7 @@ export default function ClaimRewardsPage() {
 
         {/* History Pagination */}
         {historyTotal > historyLimit && (
-          <div className="p-3 border-t border-white/10 bg-slate-950/40 flex items-center justify-between text-xs text-slate-400">
+          <div className="p-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-xs text-slate-500">
             <span>
               Showing {history.length} of {historyTotal} claims
             </span>
@@ -615,7 +653,7 @@ export default function ClaimRewardsPage() {
               >
                 Previous
               </Button>
-              <span className="px-2 text-slate-300 font-medium">Page {historyPage}</span>
+              <span className="px-2 text-slate-600 font-medium">Page {historyPage}</span>
               <Button
                 variant="secondary"
                 size="xs"

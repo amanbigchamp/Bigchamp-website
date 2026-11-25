@@ -84,7 +84,7 @@ Test script executed: `test_phase6_4_media_audit_video.py`
 [TEST 4] Starting Edge headless with CDP for video playback and UI verification...
 [TEST 4] DOM Video & Clutter Evaluation: {
   "hasVideo": true,
-  "videoSrc": "http://localhost:3000/uploads/media/videos/hero_campaign_track.mp4",
+  "videoSrc": "http://localhost:4000/uploads/media/videos/hero_campaign_track.mp4",
   "videoWidth": 1290,
   "videoHeight": 720,
   "isPaused": false,

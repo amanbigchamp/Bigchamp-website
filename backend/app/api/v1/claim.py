@@ -7,6 +7,7 @@ from app.core.dependencies import get_current_user, get_current_admin
 from app.schemas.claim_schema import (
     ClaimConfigurationSchema,
     UpdateClaimConfigurationRequest,
+    ToggleClaimProgramRequest,
     CustomerClaimEligibilityResponse,
     ExecuteClaimRequest,
     CustomerClaimRecordResponse,
@@ -97,6 +98,24 @@ async def admin_update_claim_config(
     """Update claim configuration with monotonic version increment and audit logging."""
     admin_email = current_admin.get("email", "admin")
     return await update_claim_configuration(payload, admin_email=admin_email)
+
+
+@admin_router.post("/toggle", response_model=ClaimConfigurationSchema, summary="Quick toggle periodic claim program on/off (Admin)")
+async def admin_toggle_claim_config(
+    payload: Optional[ToggleClaimProgramRequest] = None,
+    current_admin: dict = Depends(get_current_admin),
+):
+    """Instant authoritative on/off toggle for periodic claims with immediate persistence and audit log."""
+    admin_email = current_admin.get("email", "admin")
+    current = await get_claim_configuration()
+    target_state = payload.enabled if (payload and payload.enabled is not None) else (not current.enabled)
+    reason = payload.reason if (payload and payload.reason) else f"Admin {'activated' if target_state else 'paused'} periodic claims program"
+    
+    req = UpdateClaimConfigurationRequest(
+        enabled=target_state,
+        change_reason=reason,
+    )
+    return await update_claim_configuration(req, admin_email=admin_email)
 
 
 @admin_router.get("/analytics", response_model=ClaimAnalyticsResponse, summary="Get claim performance & budget analytics (Admin)")

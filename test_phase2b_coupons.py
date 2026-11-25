@@ -28,7 +28,7 @@ if sys.stdout.encoding.lower() != "utf-8":
     except Exception:
         pass
 
-BASE_API = "http://localhost:3050/api/v1"
+BASE_API = "http://localhost:4050/api/v1"
 
 
 def http_request(method, url, data=None, token=None, headers_extra=None):

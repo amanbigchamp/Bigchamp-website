@@ -45,10 +45,10 @@
    ```bash
    python -c "
    import requests
-   res = requests.post('http://localhost:3050/api/v1/admin/auth/login', json={'email': 'admin@bigchamp.in', 'password': 'Admin@123'}).json()
+   res = requests.post('http://localhost:4050/api/v1/admin/auth/login', json={'email': 'admin@bigchamp.in', 'password': 'Admin@123'}).json()
    token = res.get('access_token')
    headers = {'Authorization': f'Bearer {token}'}
-   reconcile = requests.get('http://localhost:3050/api/v1/wallet/admin/reconcile?user_id=TARGET_USER_ID', headers=headers).json()
+   reconcile = requests.get('http://localhost:4050/api/v1/wallet/admin/reconcile?user_id=TARGET_USER_ID', headers=headers).json()
    print(reconcile)
    "
    ```

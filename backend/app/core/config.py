@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     )
 
     ENV: str = "development"
-    PORT: int = 3050
+    PORT: int = 4050
     MONGO_URI: str = Field(..., description="MongoDB connection string")
     MONGO_DB_NAME: str = "bigchamp"
     JWT_SECRET: str = Field(..., description="Secret key for signing JWT tokens")
@@ -31,18 +31,18 @@ class Settings(BaseSettings):
     CLOUDINARY_API_KEY: str = Field(default="211541897473636", description="Cloudinary API Key")
     CLOUDINARY_API_SECRET: str = Field(default="qEkjCpQ0HM94jNByRxIJiyKSz_s", description="Cloudinary API Secret")
     CORS_ORIGINS: List[str] = [
-        "http://localhost:3000",
-        "http://localhost:3001",
-        "http://localhost:3002",
-        "http://localhost:3050",
-        "http://localhost:3080",
+        "http://localhost:4000",
+        "http://localhost:4001",
+        "http://localhost:4002",
+        "http://localhost:4050",
+        "http://localhost:4080",
         "http://localhost:80",
         "http://localhost",
-        "http://127.0.0.1:3000",
-        "http://127.0.0.1:3001",
-        "http://127.0.0.1:3002",
-        "http://127.0.0.1:3050",
-        "http://127.0.0.1:3080",
+        "http://127.0.0.1:4000",
+        "http://127.0.0.1:4001",
+        "http://127.0.0.1:4002",
+        "http://127.0.0.1:4050",
+        "http://127.0.0.1:4080",
         "http://127.0.0.1:80",
         "http://bigchamp.in",
         "https://bigchamp.in",

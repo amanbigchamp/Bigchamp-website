@@ -56,10 +56,10 @@ docker compose up -d
 # Verify container health
 docker ps
 ```
-- **Customer Storefront:** `http://localhost:3000` (or `http://localhost`)
-- **Admin Console:** `http://localhost:3001`
-- **Partner Portal:** `http://localhost:3002`
-- **FastAPI Backend & Interactive API Docs:** `http://localhost:3050/docs`
+- **Customer Storefront:** `http://localhost:4000` (or `http://localhost`)
+- **Admin Console:** `http://localhost:4001`
+- **Partner Portal:** `http://localhost:4002`
+- **FastAPI Backend & Interactive API Docs:** `http://localhost:4050/docs`
 
 ### 2. Standalone Frontend Development
 ```bash

@@ -7,6 +7,7 @@ import { toast } from 'react-hot-toast';
 import { Eye, EyeOff, Lock, CheckCircle2, ArrowRight } from 'lucide-react';
 import { authService } from '../../services/authService';
 import { useAuthStore } from '../../store/authStore';
+import { BrandLockup } from '../../components/brand/BrandLockup';
 
 const passwordSchema = z
   .object({
@@ -115,34 +116,17 @@ export default function PasswordPage() {
 
   return (
     <div className="min-h-[85vh] flex items-center justify-center p-4 sm:p-6 py-10 relative z-10">
-      <div className="w-full max-w-[480px] p-7 sm:p-9 rounded-3xl bg-[#060b16]/85 backdrop-blur-2xl border border-white/15 shadow-[0_25px_60px_rgba(0,0,0,0.85),0_0_35px_rgba(245,158,11,0.1)] text-white relative overflow-hidden">
+      <div className="w-full max-w-[480px] p-7 sm:p-9 rounded-3xl bg-white border border-slate-200/90 shadow-sm text-[#18384e] relative overflow-hidden">
         <div className="absolute top-0 right-0 w-36 h-36 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Header */}
         <div className="text-center mb-6">
-          <Link to="/" className="inline-flex items-center gap-2.5 group mb-3">
-            <img
-              src="/assets/logo.png"
-              alt="Bigchamp Brand Crest"
-              className="h-9 w-auto filter drop-shadow-[0_2px_10px_rgba(245,158,11,0.5)] group-hover:scale-105 transition-transform"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
-            />
-            <div className="flex flex-col text-left">
-              <span className="font-syne font-black text-xl tracking-[1.5px] text-white flex items-center gap-1 leading-none">
-                BIG<span className="text-amber-400">CHAMP</span>
-              </span>
-              <span className="text-[9px] font-mono tracking-[1.5px] uppercase text-slate-400 mt-0.5">
-                Born to Win
-              </span>
-            </div>
-          </Link>
+          <BrandLockup tagline="Born to Win" />
 
-          <h1 className="font-syne font-black text-2xl text-white tracking-tight">
+          <h1 className="font-syne font-black text-2xl text-[#18384e] tracking-tight">
             Complete Your Profile
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Set up your name and secure password to activate your BigChamp identity.
           </p>
         </div>
@@ -150,14 +134,14 @@ export default function PasswordPage() {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           {/* Full Name */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-300">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
               Full Name
             </label>
             <input
               type="text"
               placeholder="e.g. Rahul Sharma"
-              className={`w-full px-4 py-3 text-sm rounded-xl border bg-[#02050b]/80 text-white placeholder-slate-500 transition-all focus:outline-none focus:ring-2 focus:ring-amber-400/25 ${
-                errors.full_name ? 'border-red-500' : 'border-white/15 focus:border-amber-400'
+              className={`w-full px-4 py-3 text-sm rounded-xl border bg-slate-50 text-[#18384e] placeholder-slate-400 transition-all focus:outline-none focus:ring-2 focus:ring-amber-400/25 ${
+                errors.full_name ? 'border-red-500' : 'border-slate-200 focus:border-cyan-600'
               }`}
               {...register('full_name')}
             />
@@ -168,16 +152,16 @@ export default function PasswordPage() {
 
           {/* Email */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-300">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
               Email Address
             </label>
             <input
               type="email"
               placeholder="rahul@example.com"
               disabled={isEmailChannel}
-              className={`w-full px-4 py-3 text-sm rounded-xl border bg-[#02050b]/80 text-white placeholder-slate-500 transition-all focus:outline-none focus:ring-2 focus:ring-amber-400/25 ${
-                isEmailChannel ? 'opacity-70 bg-slate-900/50' : ''
-              } ${errors.email ? 'border-red-500' : 'border-white/15 focus:border-amber-400'}`}
+              className={`w-full px-4 py-3 text-sm rounded-xl border bg-slate-50 text-[#18384e] placeholder-slate-400 transition-all focus:outline-none focus:ring-2 focus:ring-cyan-500/25 ${
+                isEmailChannel ? 'opacity-70 bg-slate-100' : ''
+              } ${errors.email ? 'border-red-500' : 'border-slate-200 focus:border-cyan-600'}`}
               {...register('email')}
             />
             {errors.email && (
@@ -187,7 +171,7 @@ export default function PasswordPage() {
 
           {/* Mobile */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-300">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
               Mobile Number (10 Digits)
             </label>
             <input
@@ -195,9 +179,9 @@ export default function PasswordPage() {
               maxLength={10}
               placeholder="9876543210"
               disabled={!isEmailChannel}
-              className={`w-full px-4 py-3 text-sm rounded-xl border bg-[#02050b]/80 text-white placeholder-slate-500 transition-all focus:outline-none focus:ring-2 focus:ring-amber-400/25 ${
-                !isEmailChannel ? 'opacity-70 bg-slate-900/50' : ''
-              } ${errors.mobile ? 'border-red-500' : 'border-white/15 focus:border-amber-400'}`}
+              className={`w-full px-4 py-3 text-sm rounded-xl border bg-slate-50 text-[#18384e] placeholder-slate-400 transition-all focus:outline-none focus:ring-2 focus:ring-cyan-500/25 ${
+                !isEmailChannel ? 'opacity-70 bg-slate-100' : ''
+              } ${errors.mobile ? 'border-red-500' : 'border-slate-200 focus:border-cyan-600'}`}
               {...register('mobile')}
             />
             {errors.mobile && (
@@ -207,22 +191,22 @@ export default function PasswordPage() {
 
           {/* Password */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-300">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
               Password
             </label>
             <div className="relative">
               <input
                 type={showPassword ? 'text' : 'password'}
                 placeholder="Min 8 characters"
-                className={`w-full px-4 py-3 pr-11 text-sm rounded-xl border bg-[#02050b]/80 text-white placeholder-slate-500 transition-all focus:outline-none focus:ring-2 focus:ring-amber-400/25 ${
-                  errors.password ? 'border-red-500' : 'border-white/15 focus:border-amber-400'
+                className={`w-full px-4 py-3 pr-11 text-sm rounded-xl border bg-slate-50 text-[#18384e] placeholder-slate-400 transition-all focus:outline-none focus:ring-2 focus:ring-amber-400/25 ${
+                  errors.password ? 'border-red-500' : 'border-slate-200 focus:border-cyan-600'
                 }`}
                 {...register('password')}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-amber-400 transition-colors"
+                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-cyan-700 transition-colors"
                 tabIndex={-1}
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -235,22 +219,22 @@ export default function PasswordPage() {
 
           {/* Confirm Password */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-300">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
               Confirm Password
             </label>
             <div className="relative">
               <input
                 type={showConfirmPassword ? 'text' : 'password'}
                 placeholder="Re-enter password"
-                className={`w-full px-4 py-3 pr-11 text-sm rounded-xl border bg-[#02050b]/80 text-white placeholder-slate-500 transition-all focus:outline-none focus:ring-2 focus:ring-amber-400/25 ${
-                  errors.confirmPassword ? 'border-red-500' : 'border-white/15 focus:border-amber-400'
+                className={`w-full px-4 py-3 pr-11 text-sm rounded-xl border bg-slate-50 text-[#18384e] placeholder-slate-400 transition-all focus:outline-none focus:ring-2 focus:ring-amber-400/25 ${
+                  errors.confirmPassword ? 'border-red-500' : 'border-slate-200 focus:border-cyan-600'
                 }`}
                 {...register('confirmPassword')}
               />
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-amber-400 transition-colors"
+                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-cyan-700 transition-colors"
                 tabIndex={-1}
               >
                 {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -262,7 +246,7 @@ export default function PasswordPage() {
           </div>
 
           {/* Password Strength Checklist */}
-          <div className="p-3 rounded-xl bg-slate-900/60 border border-white/10 space-y-1.5">
+          <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
             <div className="text-[10px] uppercase tracking-wider font-bold text-slate-400 mb-1">
               Security Checklist:
             </div>
@@ -273,7 +257,7 @@ export default function PasswordPage() {
                     rule.valid ? 'text-emerald-400' : 'text-slate-600'
                   }`}
                 />
-                <span className={rule.valid ? 'text-slate-200' : 'text-slate-500'}>
+                <span className={rule.valid ? 'text-slate-700' : 'text-slate-500'}>
                   {rule.label}
                 </span>
               </div>
@@ -283,7 +267,7 @@ export default function PasswordPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full mt-2 py-3.5 px-6 rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-slate-950 font-syne font-black text-xs uppercase tracking-wider shadow-lg shadow-amber-500/30 hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+            className="w-full mt-2 py-3.5 px-6 rounded-full bg-[#18384e] hover:bg-[#204965] text-white font-syne font-black text-xs uppercase tracking-wider shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
           >
             {loading ? (
               <span className="inline-block w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />

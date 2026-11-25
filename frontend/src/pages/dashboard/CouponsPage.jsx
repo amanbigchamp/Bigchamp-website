@@ -63,7 +63,7 @@ export default function CouponsPage() {
           </div>
         </div>
       ) : error ? (
-        <Card className="p-8 text-center space-y-3 bg-slate-900/80 border-white/10">
+        <Card className="p-8 text-center space-y-3 bg-white border-slate-200">
           <AlertCircle className="w-10 h-10 text-rose-500 mx-auto" />
           <h3 className="font-bold text-white">Unable to load offers</h3>
           <p className="text-xs text-slate-400">{error}</p>
@@ -95,7 +95,7 @@ export default function CouponsPage() {
             return (
               <Card
                 key={c._id || c.code}
-                className="overflow-hidden border border-white/10 bg-slate-900/80 hover:border-amber-500/40 backdrop-blur-xl transition-all flex flex-col justify-between"
+                className="overflow-hidden border border-slate-200 bg-white hover:border-amber-500/40 backdrop-blur-xl transition-all flex flex-col justify-between"
               >
                 <div className="p-5 space-y-4">
                   {/* Header Badge & Code */}
@@ -123,7 +123,7 @@ export default function CouponsPage() {
                   </p>
 
                   {/* Terms & Rules */}
-                  <div className="space-y-1.5 pt-3 border-t border-white/10 text-[11px] text-slate-400">
+                  <div className="space-y-1.5 pt-3 border-t border-slate-200 text-[11px] text-slate-400">
                     <div className="flex items-center justify-between">
                       <span>Min Order:</span>
                       <span className="font-semibold text-slate-200">₹{minOrder}</span>
@@ -152,13 +152,13 @@ export default function CouponsPage() {
                 </div>
 
                 {/* Card Footer Actions */}
-                <div className="p-4 bg-slate-950/60 border-t border-white/10 flex items-center gap-2">
+                <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center gap-2">
                   <Button
                     size="sm"
                     variant={isCopied ? 'primary' : 'secondary'}
                     onClick={() => handleCopy(c.code)}
                     className={`flex-1 font-bold ${
-                      isCopied ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white/5 border-white/10 text-white hover:bg-white/10'
+                      isCopied ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white/5 border-slate-200 text-white hover:bg-white/10'
                     }`}
                     leftIcon={isCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   >

@@ -23,16 +23,16 @@ export function Card({
 
   const shadows = {
     none: 'shadow-none',
-    sm: 'shadow-md',
-    md: 'shadow-xl',
-    lg: 'shadow-2xl',
+    sm: 'shadow-sm',
+    md: 'shadow-md',
+    lg: 'shadow-xl',
   };
 
   return (
     <div
       className={cn(
-        'bg-slate-900/80 backdrop-blur-xl rounded-2xl text-slate-100',
-        border && 'border border-white/10',
+        'bg-white/95 rounded-2xl text-[#18384e] backdrop-blur-md',
+        border && 'border border-slate-200/90',
         paddings[padding],
         shadows[shadow],
         className

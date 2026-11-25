@@ -21,7 +21,7 @@
     @apply text-2xl sm:text-3xl font-bold tracking-tight leading-snug;
   }
   .heading-section {
-    @apply text-xl sm:text-2xl font-bold tracking-tight;
+    @apply font-syne font-black text-2xl sm:text-3xl lg:text-4xl uppercase tracking-tight text-[#18384e] leading-tight;
   }
   .heading-sub {
     @apply text-lg font-semibold tracking-normal;

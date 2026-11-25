@@ -5,15 +5,15 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   server: {
-    port: 3002,
+    port: 4002,
     host: true,
     proxy: {
       '/api': {
-        target: 'http://localhost:3050',
+        target: 'http://localhost:4050',
         changeOrigin: true,
       },
       '/uploads': {
-        target: 'http://localhost:3050',
+        target: 'http://localhost:4050',
         changeOrigin: true,
       },
     },

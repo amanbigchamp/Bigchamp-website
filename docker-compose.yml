@@ -18,14 +18,14 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:8085:80" # Internal port for Host Nginx Reverse Proxy (SSL)
-      - "3080:3080"         # Ecosystem Hub & Unified Gateway
-      - "3050:3050"         # FastAPI Backend & Swagger Docs (/docs)
-      - "3000:3000"         # Customer Frontend Website & App
-      - "3001:3001"         # Admin Console Portal
-      - "3002:3002"         # Offline Partner Check-in Portal
+      - "4080:4080"         # Ecosystem Hub & Unified Gateway
+      - "4050:4050"         # FastAPI Backend & Swagger Docs (/docs)
+      - "4000:4000"         # Customer Frontend Website & App
+      - "4001:4001"         # Admin Console Portal
+      - "4002:4002"         # Offline Partner Check-in Portal
     environment:
       - ENV=${ENV:-development}
-      - PORT=${PORT:-3050}
+      - PORT=${PORT:-4050}
       - MONGO_URI=${MONGO_URI:-mongodb+srv://anuraglawaniya0001_db_user:TUyWPN8p5Bj0Cm6x@cluster0.hhqvt0i.mongodb.net/?retryWrites=true&w=majority}
       - MONGO_DB_NAME=${MONGO_DB_NAME:-bigchamp}
       - JWT_SECRET=${JWT_SECRET:-super_secret_jwt_key_bigchamp_dev_1234567890}

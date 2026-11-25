@@ -138,7 +138,7 @@ export default function ProfilePage() {
             helperText="Mobile number was verified during registration. Contact support to update."
           />
 
-          <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+          <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs text-slate-400">
               <ShieldCheck className="w-4 h-4 text-amber-400" />
               <span>KYC: <strong className="uppercase text-white">{user?.kyc_status || 'NOT_SUBMITTED'}</strong></span>

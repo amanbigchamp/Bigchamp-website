@@ -98,7 +98,7 @@ class Phase64TestSuite:
         assert "pix_fmt=yuv" in out, "Pixel format MUST be YUV (web-standard)"
 
         # 2. HTTP Byte Range Request test
-        video_url = "http://localhost:3000/uploads/media/videos/bigchamp_hero_campaign.mp4"
+        video_url = "http://localhost:4000/uploads/media/videos/bigchamp_hero_campaign.mp4"
         r = requests.get(video_url, headers={"Range": "bytes=0-1024"}, timeout=5)
         self.log("TEST 2", f"HTTP Range Request -> Status: {r.status_code}, Content-Range: {r.headers.get('Content-Range')}")
         assert r.status_code == 206, f"Expected HTTP 206 Partial Content, got {r.status_code}"
@@ -115,7 +115,7 @@ class Phase64TestSuite:
         self.log("TEST 3", "Verifying storefront sections and dedicated offer routes...")
 
         # 1. Check sections API
-        r = requests.get("http://localhost:3000/api/v1/storefront/sections", timeout=5)
+        r = requests.get("http://localhost:4000/api/v1/storefront/sections", timeout=5)
         assert r.status_code == 200
         sections = r.json()
         section_types = [s.get("section_type") for s in sections]
@@ -134,7 +134,7 @@ class Phase64TestSuite:
         # 2. Verify dedicated routes still return 200
         dedicated_routes = ["/offers", "/membership", "/cookey", "/army-offer", "/store"]
         for route in dedicated_routes:
-            res = requests.get(f"http://localhost:3000{route}", timeout=5)
+            res = requests.get(f"http://localhost:4000{route}", timeout=5)
             assert res.status_code == 200, f"Dedicated route {route} returned status {res.status_code}"
         self.log("TEST 3", "Verified all dedicated routes (/offers, /membership, /cookey, /army-offer, /store) return 200.")
 
@@ -194,8 +194,8 @@ class Phase64TestSuite:
                 })
 
                 # Navigate to Homepage
-                self.log("TEST 4", "Navigating to http://localhost:3000/...")
-                await call_cdp(5, "Page.navigate", {"url": "http://localhost:3000/"})
+                self.log("TEST 4", "Navigating to http://localhost:4000/...")
+                await call_cdp(5, "Page.navigate", {"url": "http://localhost:4000/"})
 
                 # Polling loop: Wait for video element and metadata to load
                 eval_script = """
@@ -264,7 +264,7 @@ class Phase64TestSuite:
 
                 # Capture Dedicated Offers Page
                 self.log("TEST 4", "Navigating to dedicated /offers page...")
-                await call_cdp(11, "Page.navigate", {"url": "http://localhost:3000/offers"})
+                await call_cdp(11, "Page.navigate", {"url": "http://localhost:4000/offers"})
                 await asyncio.sleep(3.0)
                 shot_offers = os.path.join(OUT_DIR, "04_dedicated_offers_page.png")
                 resp12 = await call_cdp(12, "Page.captureScreenshot", {"format": "png"})
@@ -277,13 +277,13 @@ class Phase64TestSuite:
                 self.log("TEST 4", "Authenticating admin and navigating to /admin/media-library...")
                 # Login API
                 req_data = json.dumps({"email": "admin@bigchamp.in", "password": "Admin@123"}).encode("utf-8")
-                req = urllib.request.Request("http://localhost:3000/api/v1/admin/auth/login", data=req_data, headers={"Content-Type": "application/json"}, method="POST")
+                req = urllib.request.Request("http://localhost:4000/api/v1/admin/auth/login", data=req_data, headers={"Content-Type": "application/json"}, method="POST")
                 with urllib.request.urlopen(req) as resp:
                     tok_data = json.loads(resp.read().decode())
                     token = tok_data.get("access_token")
                     user = tok_data.get("user")
                 
-                await call_cdp(13, "Page.navigate", {"url": "http://localhost:3001/"})
+                await call_cdp(13, "Page.navigate", {"url": "http://localhost:4001/"})
                 await asyncio.sleep(1.0)
                 
                 auth_script = f"""
@@ -292,7 +292,7 @@ class Phase64TestSuite:
                 """
                 await call_cdp(14, "Runtime.evaluate", {"expression": auth_script})
 
-                await call_cdp(15, "Page.navigate", {"url": "http://localhost:3001/media-library"})
+                await call_cdp(15, "Page.navigate", {"url": "http://localhost:4001/media-library"})
                 await asyncio.sleep(3.0)
 
                 shot_admin = os.path.join(OUT_DIR, "03_admin_media_studio_all_migrated_assets.png")

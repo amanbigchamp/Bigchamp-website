@@ -223,7 +223,7 @@ export default function AdminDashboardPage() {
             Refresh
           </Button>
           <a
-            href="http://localhost:3000/store"
+            href="http://localhost:4000/store"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex"

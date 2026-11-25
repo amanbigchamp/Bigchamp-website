@@ -402,7 +402,7 @@ The following hardcoded values were identified in frontend source files:
 ## Section H — Screenshot & Visual Inventory
 
 ### Tooling Status & Environment Limitation
-- **Browser Execution Attempt:** The subagent attempted automated headless browser execution via Playwright against `http://localhost:3000/`.
+- **Browser Execution Attempt:** The subagent attempted automated headless browser execution via Playwright against `http://localhost:4000/`.
 - **System Block:** Playwright driver binary installation failed with HTTP 404 from the external driver CDN host (`playwright.azureedge.net/builds/driver/playwright-1.57.0-win32_x64.zip`).
 - **Verified Scratchpad Documentation:** Recorded at `C:\Users\anura\.gemini\antigravity-ide\brain\3285d877-99a7-41b3-8dac-af7a07cc42fb\browser\scratchpad_3yp6p94o.md`.
 - **Pre-existing Visual Asset in Repository:**

@@ -11,7 +11,7 @@ if sys.stdout.encoding.lower() != "utf-8":
     except Exception:
         pass
 
-BASE_URL = "http://localhost:3050/api/v1"
+BASE_URL = "http://localhost:4050/api/v1"
 
 def make_request(method, endpoint, data=None, token=None):
     url = f"{BASE_URL}{endpoint}"

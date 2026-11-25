@@ -14,7 +14,7 @@ from datetime import datetime, timezone, timedelta
 import pytest
 import requests
 
-BASE_URL = os.getenv("TEST_BASE_URL", "http://127.0.0.1:3050")
+BASE_URL = os.getenv("TEST_BASE_URL", "http://127.0.0.1:4050")
 API_V1 = f"{BASE_URL}/api/v1"
 
 

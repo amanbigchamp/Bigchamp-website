@@ -12,11 +12,11 @@ Is project mein Nginx reverse proxy aur multi-domain routing completely configur
 | **`bcpanel.bigchamp.in`** | Admin Console | `/var/www/admin` | Operations & Customer Management Portal |
 | **`partner.bigchamp.in`** | Partner Portal | `/var/www/partner` | Offline Gym / Partner Check-in System |
 | **Direct Port `80` (Catch-all)** | Default Fallback | `/var/www/frontend` | Direct IP / Localhost fallback |
-| **Direct Port `3080`** | Gateway Hub | `/var/www/portal` | Ecosystem Visual Hub |
-| **Direct Port `3050`** | FastAPI Direct | Python Uvicorn | Direct backend port for testing & health checks |
+| **Direct Port `4080`** | Gateway Hub | `/var/www/portal` | Ecosystem Visual Hub |
+| **Direct Port `4050`** | FastAPI Direct | Python Uvicorn | Direct backend port for testing & health checks |
 
 > **Crucial Feature — Zero CORS / Same-Origin API:**
-> Har domain ke under `/api/` route automatically internal backend (`http://127.0.0.1:3050/api/`) ko forward hota hai.
+> Har domain ke under `/api/` route automatically internal backend (`http://127.0.0.1:4050/api/`) ko forward hota hai.
 > Is wajah se frontend, admin aur partner portal bina kisi cross-origin / SSL mismatch ke smooth kaam karte hain.
 
 ---
@@ -48,7 +48,7 @@ cd bigchamp
 Root `.env` file check karein (production values ke sath):
 ```ini
 ENV=production
-PORT=3050
+PORT=4050
 MONGO_URI=mongodb+srv://anuraglawaniya0001_db_user:TUyWPN8p5Bj0Cm6x@cluster0.hhqvt0i.mongodb.net/?retryWrites=true&w=majority
 MONGO_DB_NAME=bigchamp
 JWT_SECRET=super_secret_jwt_key_bigchamp_dev_1234567890
@@ -68,7 +68,7 @@ docker compose up --build -d
 Ye command:
 1. Sabhi frontends (Customer, Admin, Partner) ko build karega.
 2. Nginx multi-domain configuration load karega.
-3. Ports `80`, `443`, `3000`, `3001`, `3002`, `3050`, `3080` ko publish karega.
+3. Ports `80`, `443`, `4000`, `4001`, `4002`, `4050`, `4080` ko publish karega.
 4. FastAPI engine ko MongoDB ke sath start karega.
 
 ---

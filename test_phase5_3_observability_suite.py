@@ -20,7 +20,7 @@ import requests
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "backend"))
 from app.core.logging import StructuredJsonFormatter, redact_sensitive_value
 
-BASE_URL = "http://localhost:3050"
+BASE_URL = "http://localhost:4050"
 API_URL = f"{BASE_URL}/api/v1"
 ADMIN_EMAIL = "admin@bigchamp.in"
 ADMIN_PASS = "Admin@123"

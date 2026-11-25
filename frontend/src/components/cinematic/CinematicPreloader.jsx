@@ -29,9 +29,7 @@ export function CinematicPreloader({ progress = 0, onComplete, onSkip }) {
       <div className="relative z-10 flex flex-col items-center text-center px-4 max-w-md space-y-6">
         {/* Animated Emblem */}
         <div className="relative flex items-center justify-center">
-          <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-amber-500 via-amber-400 to-amber-300 flex items-center justify-center text-slate-950 font-black text-3xl shadow-2xl shadow-amber-500/30 animate-pulse">
-            BC
-          </div>
+          <img src="/assets/bigchamp-emblem.svg" alt="BIGCHAMP" className="w-20 h-20 object-contain animate-pulse" />
           <div className="absolute -inset-3 rounded-3xl border border-amber-500/20 animate-spin duration-[15000ms]" />
         </div>
 

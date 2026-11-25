@@ -25,7 +25,7 @@ export function CinematicCommercePage() {
   }, [searchParams, navigate]);
 
   return (
-    <div className="relative min-h-screen w-full bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-400 selection:text-slate-950 overflow-x-hidden">
+    <div className="relative min-h-screen w-full bg-[#f7f5ef] text-[#172d3f] font-sans antialiased overflow-x-hidden">
       {/* ── 1. SINGLE UNIFIED MASTER COMMERCE HEADER ──
           Clean, elegant, fixed navigation (Store, Categories, Stays, Medical, Offers, Membership) */}
       <CinematicHeader />
@@ -35,7 +35,7 @@ export function CinematicCommercePage() {
       <StoreHeroCarousel />
 
       {/* ── 3. STOREFRONT MERCHANDISING SECTIONS (ORIGINAL LAYOUT & STYLING) ── */}
-      <div id="shop-storefront" className="relative z-30 w-full bg-slate-950">
+      <div id="shop-storefront" className="relative z-30 w-full bg-[#f7f5ef]">
         {/* Section A: Horizontal Sports Marquee */}
         <SportsMarquee />
 

@@ -2,7 +2,7 @@
 
 ## 1. Executive Summary
 
-Phase 6.3 visual verification was executed using automated Chrome DevTools Protocol (CDP) capturing headless Edge viewports on the live Docker-backed system at `http://localhost:3000`.
+Phase 6.3 visual verification was executed using automated Chrome DevTools Protocol (CDP) capturing headless Edge viewports on the live Docker-backed system at `http://localhost:4000`.
 
 ### Key Outcomes
 - **Clutter-Free Homepage**: Repetitive Cookey and Armed Forces promotional cards removed from the primary shopping journey.

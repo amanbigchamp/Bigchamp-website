@@ -24,7 +24,7 @@ async def login_admin(ws):
             {"email": "admin@bigchamp.in", "password": "Admin@123"}
         ).encode("utf-8")
         req = urllib.request.Request(
-            "http://localhost:3000/api/v1/admin/auth/login",
+            "http://localhost:4000/api/v1/admin/auth/login",
             data=req_data,
             headers={"Content-Type": "application/json"},
             method="POST",
@@ -101,7 +101,7 @@ async def capture_page(
                         {
                             "id": 99,
                             "method": "Page.navigate",
-                            "params": {"url": "http://localhost:3001/"},
+                            "params": {"url": "http://localhost:4001/"},
                         }
                     )
                 )
@@ -239,7 +239,7 @@ async def main():
                 False,
             ),
             (
-                "http://localhost:3001/media-library",
+                "http://localhost:4001/media-library",
                 os.path.join(OUT_DIR, "06_admin_media_studio_and_builder.png"),
                 1440,
                 1000,

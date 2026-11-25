@@ -12,7 +12,7 @@ import time
 import uuid
 import requests
 
-BASE_URL = "http://localhost:3050/api/v1"
+BASE_URL = "http://localhost:4050/api/v1"
 ADMIN_EMAIL = "admin@bigchamp.in"
 ADMIN_PASSWORD = "Admin@123"
 

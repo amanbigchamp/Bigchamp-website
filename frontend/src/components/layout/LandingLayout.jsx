@@ -8,14 +8,7 @@ export function LandingLayout() {
   useLenisScroll();
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#02050b] text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-slate-950 overflow-x-hidden">
-      {/* Atmospheric Contrast & Ambient Vignette */}
-      <div
-        className="fixed inset-0 pointer-events-none z-0"
-        style={{
-          background: 'radial-gradient(circle at 50% 25%, rgba(245, 158, 11, 0.08) 0%, transparent 55%), radial-gradient(circle at 50% 50%, transparent 40%, rgba(2, 5, 11, 0.6) 80%, rgba(1, 3, 8, 0.96) 100%)',
-        }}
-      />
+    <div className="relative min-h-screen flex flex-col bg-[#f7f5ef] text-[#172d3f] font-sans antialiased selection:bg-[#f1e5dc] selection:text-[#172d3f] overflow-x-hidden">
 
       {/* Corporate Landing Header */}
       <LandingHeader />

@@ -11,18 +11,18 @@
 
 ## 1. Screenshot Evidence Archive
 
-All screenshots were captured from the running production stack at `http://localhost:3000/` and saved to `docs/frontend/screenshots/`:
+All screenshots were captured from the running production stack at `http://localhost:4000/` and saved to `docs/frontend/screenshots/`:
 
 | Screenshot File | Viewport | Target URL | Size | Visual Merchandising Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **`01_homepage_desktop_1440.png`** | 1440 × 2800 | `http://localhost:3000/` | 4.15 MB | **PASSED:** High-fashion hero, circular category discovery, product tabs, 3-column editorial storytelling, seasonal sale banner, athlete reviews, Instagram grid, and footer. |
-| **`02_homepage_mobile_390.png`** | 390 × 2800 | `http://localhost:3000/` | 2.55 MB | **PASSED:** Responsive header with hamburger menu, stacked hero CTAs, 2-column circular collection grid, swipeable category pills, and vertical review cards. |
-| **`03_store_catalogue_1440.png`** | 1440 × 2200 | `http://localhost:3000/store` | 1.58 MB | **PASSED:** 4-column product grid with 12 authentic products, active category filter pills, sort dropdown, search bar, and clean pagination. |
-| **`04_store_apparel_filtered.png`** | 1440 × 2000 | `http://localhost:3000/store?category=APPAREL` | 555 KB | **PASSED:** Category-filtered view displaying running shoes, soccer cleats, tracksuits, compression t-shirts, and dry-fit jerseys. |
-| **`05_membership_page.png`** | 1440 × 1800 | `http://localhost:3000/membership` | 292 KB | **PASSED:** Dynamic ₹100 Annual Pass activation, 334-day validity, 10% instant cashback claim, and Razorpay modal integration. |
-| **`06_cookey_page.png`** | 1440 × 1800 | `http://localhost:3000/cookey` | 194 KB | **PASSED:** Weekly ₹100 Cookey voucher rules, prize draw countdown, and purchase limit enforcement. |
-| **`07_army_offer_page.png`** | 1440 × 1800 | `http://localhost:3000/army-offer` | 199 KB | **PASSED:** Armed Forces & Defense personnel 10% discount verification workflow. |
-| **`08_admin_panel.png`** | 1440 × 1600 | `http://localhost:3001/` | 24 KB | **PASSED:** Admin console for managing products, banners, orders, and public settings. |
+| **`01_homepage_desktop_1440.png`** | 1440 × 2800 | `http://localhost:4000/` | 4.15 MB | **PASSED:** High-fashion hero, circular category discovery, product tabs, 3-column editorial storytelling, seasonal sale banner, athlete reviews, Instagram grid, and footer. |
+| **`02_homepage_mobile_390.png`** | 390 × 2800 | `http://localhost:4000/` | 2.55 MB | **PASSED:** Responsive header with hamburger menu, stacked hero CTAs, 2-column circular collection grid, swipeable category pills, and vertical review cards. |
+| **`03_store_catalogue_1440.png`** | 1440 × 2200 | `http://localhost:4000/store` | 1.58 MB | **PASSED:** 4-column product grid with 12 authentic products, active category filter pills, sort dropdown, search bar, and clean pagination. |
+| **`04_store_apparel_filtered.png`** | 1440 × 2000 | `http://localhost:4000/store?category=APPAREL` | 555 KB | **PASSED:** Category-filtered view displaying running shoes, soccer cleats, tracksuits, compression t-shirts, and dry-fit jerseys. |
+| **`05_membership_page.png`** | 1440 × 1800 | `http://localhost:4000/membership` | 292 KB | **PASSED:** Dynamic ₹100 Annual Pass activation, 334-day validity, 10% instant cashback claim, and Razorpay modal integration. |
+| **`06_cookey_page.png`** | 1440 × 1800 | `http://localhost:4000/cookey` | 194 KB | **PASSED:** Weekly ₹100 Cookey voucher rules, prize draw countdown, and purchase limit enforcement. |
+| **`07_army_offer_page.png`** | 1440 × 1800 | `http://localhost:4000/army-offer` | 199 KB | **PASSED:** Armed Forces & Defense personnel 10% discount verification workflow. |
+| **`08_admin_panel.png`** | 1440 × 1600 | `http://localhost:4001/` | 24 KB | **PASSED:** Admin console for managing products, banners, orders, and public settings. |
 
 ---
 

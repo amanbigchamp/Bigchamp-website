@@ -35,9 +35,7 @@ export function PartnerLayout() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-6">
             <NavLink to="/dashboard" className="flex items-center gap-2">
-              <span className="font-black text-xl tracking-wider text-white">
-                BIG<span className="text-accent-500">CHAMP</span>
-              </span>
+              <img src="/assets/bigchamp-brand.svg" alt="BIGCHAMP" className="h-11 w-36 object-contain" />
               <span className="text-xs bg-slate-800 text-slate-300 font-semibold px-2 py-0.5 rounded uppercase">
                 Partner Portal
               </span>

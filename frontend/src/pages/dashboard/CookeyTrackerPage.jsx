@@ -13,7 +13,7 @@ export default function CookeyTrackerPage() {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card className="p-6 bg-slate-900/80 border-white/10">
+        <Card className="p-6 bg-white border-slate-200">
           <div className="flex items-center gap-3 mb-4">
             <div className="p-2.5 bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded-xl">
               <Cookie className="w-6 h-6" />
@@ -28,7 +28,7 @@ export default function CookeyTrackerPage() {
           </p>
         </Card>
 
-        <Card className="p-6 bg-slate-900/80 border-white/10">
+        <Card className="p-6 bg-white border-slate-200">
           <div className="flex items-center gap-3 mb-4">
             <div className="p-2.5 bg-purple-500/20 text-purple-400 border border-purple-500/30 rounded-xl">
               <Sparkles className="w-6 h-6" />

@@ -23,6 +23,10 @@ import {
   History,
   Lock,
   Unlock,
+  Power,
+  PauseCircle,
+  PlayCircle,
+  AlertTriangle,
 } from 'lucide-react';
 import claimAdminService from '../services/claimAdminService';
 
@@ -30,6 +34,7 @@ export default function ClaimManagementPage() {
   const [activeTab, setActiveTab] = useState('config'); // 'config' | 'transactions' | 'members'
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [toggling, setToggling] = useState(false);
   const [statusMessage, setStatusMessage] = useState(null); // { type: 'success' | 'error', text: '' }
 
   // Analytics
@@ -186,6 +191,45 @@ export default function ClaimManagementPage() {
     }
   };
 
+  const handleToggleProgram = async (e, explicitTargetState) => {
+    if (e && e.preventDefault) e.preventDefault();
+    try {
+      setToggling(true);
+      setStatusMessage(null);
+      const targetState = typeof explicitTargetState === 'boolean' ? explicitTargetState : !config.enabled;
+
+      const updated = await claimAdminService.toggleProgram(targetState);
+      setConfig((prev) => ({
+        ...prev,
+        ...updated,
+        enabled: updated.enabled,
+      }));
+
+      setStatusMessage({
+        type: 'success',
+        text: targetState
+          ? 'Periodic Reward Claims feature is now ACTIVATED and running live! Eligible members can claim funds.'
+          : 'Periodic Reward Claims feature has been TURNED OFF / PAUSED. All customer claims are immediately blocked.',
+      });
+
+      // Refresh analytics
+      try {
+        const updatedAnalytics = await claimAdminService.getAnalytics();
+        setAnalytics(updatedAnalytics);
+      } catch (aErr) {
+        // non-blocking
+      }
+    } catch (err) {
+      console.error('Failed to toggle claim program:', err);
+      setStatusMessage({
+        type: 'error',
+        text: 'Failed to update feature status: ' + (err.response?.data?.detail || err.message),
+      });
+    } finally {
+      setToggling(false);
+    }
+  };
+
   const formatDate = (isoStr) => {
     if (!isoStr) return '—';
     try {
@@ -207,8 +251,8 @@ export default function ClaimManagementPage() {
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
               Membership Periodic Claims
             </h1>
-            <Badge variant={config.enabled ? 'success' : 'default'} size="sm">
-              {config.enabled ? 'CAMPAIGN ACTIVE' : 'PAUSED'}
+            <Badge variant={config.enabled ? 'success' : 'danger'} size="sm">
+              {config.enabled ? '● CAMPAIGN ACTIVE' : '■ CAMPAIGN PAUSED'}
             </Badge>
           </div>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -216,7 +260,19 @@ export default function ClaimManagementPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Quick 1-Click Master ON/OFF Button */}
+          <Button
+            variant={config.enabled ? 'danger' : 'brand'}
+            size="sm"
+            onClick={(e) => handleToggleProgram(e, !config.enabled)}
+            isLoading={toggling}
+            leftIcon={config.enabled ? <PauseCircle className="w-4 h-4" /> : <PlayCircle className="w-4 h-4" />}
+            title={config.enabled ? 'Click to immediately pause periodic claims' : 'Click to immediately activate periodic claims'}
+          >
+            {config.enabled ? 'Turn OFF Feature' : 'Turn ON Feature'}
+          </Button>
+
           <Button
             variant="secondary"
             size="sm"
@@ -381,25 +437,71 @@ export default function ClaimManagementPage() {
               </p>
             </div>
 
-            {/* Master Toggle */}
-            <div className="flex items-center justify-between p-4 rounded-lg bg-slate-50 border border-slate-200/80">
-              <div className="space-y-0.5">
-                <label className="text-sm font-semibold text-slate-900">
-                  Enable Periodic Reward Claims
-                </label>
-                <p className="text-xs text-slate-500">
-                  When enabled, eligible active members can claim periodic funds to their wallet.
+            {/* Master Toggle Banner with Instant Action */}
+            <div
+              className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4.5 rounded-xl border transition-all ${
+                config.enabled
+                  ? 'bg-emerald-50/70 border-emerald-200'
+                  : 'bg-rose-50/70 border-rose-200'
+              }`}
+            >
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <label
+                    className="text-sm font-bold text-slate-900 cursor-pointer"
+                    onClick={(e) => handleToggleProgram(e, !config.enabled)}
+                  >
+                    Enable Periodic Reward Claims
+                  </label>
+                  <span
+                    className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                      config.enabled
+                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                        : 'bg-rose-100 text-rose-800 border border-rose-300'
+                    }`}
+                  >
+                    {config.enabled ? '● ACTIVE & RUNNING' : '■ PAUSED / DISABLED'}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600">
+                  {config.enabled
+                    ? 'When enabled, eligible active VIP passholders can claim periodic wallet cash on port 4000.'
+                    : 'When turned off, member claims are instantly paused and customers are shown a clear maintenance notice.'}
                 </p>
               </div>
-              <label className="relative inline-flex items-center cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={config.enabled}
-                  onChange={(e) => setConfig({ ...config, enabled: e.target.checked })}
-                  className="sr-only peer"
-                />
-                <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
-              </label>
+
+              <div className="flex items-center gap-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={(e) => handleToggleProgram(e, !config.enabled)}
+                  disabled={toggling}
+                  className={`relative inline-flex h-7 w-12 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 ${
+                    config.enabled ? 'bg-emerald-500' : 'bg-slate-300'
+                  }`}
+                  role="switch"
+                  aria-checked={config.enabled}
+                  title="Click to instantly toggle periodic claims on/off"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
+                      config.enabled ? 'translate-x-5' : 'translate-x-0'
+                    }`}
+                  />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => handleToggleProgram(e, !config.enabled)}
+                  disabled={toggling}
+                  className={`text-xs font-bold px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
+                    config.enabled
+                      ? 'bg-emerald-100/80 text-emerald-800 border-emerald-300 hover:bg-emerald-200'
+                      : 'bg-rose-100/80 text-rose-800 border-rose-300 hover:bg-rose-200'
+                  }`}
+                >
+                  {toggling ? 'Updating...' : config.enabled ? 'Turn OFF' : 'Turn ON'}
+                </button>
+              </div>
             </div>
 
             {/* Grid of Inputs */}
@@ -469,14 +571,14 @@ export default function ClaimManagementPage() {
                   First Claim Timing <span className="text-rose-500">*</span>
                 </label>
                 <select
-                  value={config.first_claim_policy}
+                  value={config.first_claim_policy === 'WAIT_INTERVAL' ? 'AFTER_INTERVAL' : (config.first_claim_policy || 'IMMEDIATE')}
                   onChange={(e) =>
                     setConfig({ ...config, first_claim_policy: e.target.value })
                   }
                   className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 bg-white font-medium cursor-pointer"
                 >
                   <option value="IMMEDIATE">Immediate (Upon Membership Activation)</option>
-                  <option value="WAIT_INTERVAL">Wait One Full Interval First</option>
+                  <option value="AFTER_INTERVAL">Wait One Full Interval First</option>
                 </select>
                 <p className="text-[11px] text-slate-400">
                   Whether member can claim instantly upon joining or must wait 1 cooldown cycle.

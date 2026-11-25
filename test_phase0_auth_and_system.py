@@ -21,7 +21,7 @@ if sys.stdout.encoding.lower() != "utf-8":
     except Exception:
         pass
 
-BASE_API = "http://localhost:3050/api/v1"
+BASE_API = "http://localhost:4050/api/v1"
 
 def http_request(method, url, data=None, token=None):
     headers = {"Content-Type": "application/json"}
@@ -54,11 +54,11 @@ def run_all_tests():
     # ---------------------------------------------------------
     print("\n[SECTION 1] Probing Ports & Endpoints...")
     endpoints = {
-        "FastAPI Backend Health": "http://localhost:3050/api/v1/health",
+        "FastAPI Backend Health": "http://localhost:4050/api/v1/health",
         "Ecosystem Gateway (Port 80)": "http://localhost:80/",
-        "Customer Frontend (Port 3000)": "http://localhost:3000/",
-        "Admin Portal (Port 3001)": "http://localhost:3001/",
-        "Partner Portal (Port 3002)": "http://localhost:3002/",
+        "Customer Frontend (Port 3000)": "http://localhost:4000/",
+        "Admin Portal (Port 3001)": "http://localhost:4001/",
+        "Partner Portal (Port 3002)": "http://localhost:4002/",
     }
     for name, url in endpoints.items():
         try:

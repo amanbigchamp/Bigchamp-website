@@ -23,7 +23,7 @@ import pymongo
 
 from scripts.db_index_audit import audit_database_indexes
 
-API_URL = os.getenv("API_URL", "http://localhost:3050/api/v1")
+API_URL = os.getenv("API_URL", "http://localhost:4050/api/v1")
 ADMIN_EMAIL = "admin@bigchamp.in"
 ADMIN_PASS = "Admin@123"
 

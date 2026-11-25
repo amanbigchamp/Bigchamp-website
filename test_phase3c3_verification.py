@@ -27,7 +27,7 @@ import urllib.error
 import urllib.request
 import uuid
 
-BASE_API = "http://localhost:3050/api/v1"
+BASE_API = "http://localhost:4050/api/v1"
 ADMIN_EMAIL = "admin@bigchamp.in"
 ADMIN_PASS = "Admin@123"
 CUST_EMAIL = "freeuser@bigchamp.in"
@@ -285,9 +285,9 @@ def run_suite():
          admin_change.get("payment_status") != "PAID")
 
     # 13. Product Image Persistence HTTP Serving
-    with urllib.request.urlopen("http://localhost:3000/uploads/products/prod_bb5773fb3301.jpg") as r1:
+    with urllib.request.urlopen("http://localhost:4000/uploads/products/prod_bb5773fb3301.jpg") as r1:
         test("Image Persistence: Representative product image served via port 3000 (HTTP 200)", r1.status == 200)
-    with urllib.request.urlopen("http://localhost:3050/uploads/products/prod_bb5773fb3301.jpg") as r2:
+    with urllib.request.urlopen("http://localhost:4050/uploads/products/prod_bb5773fb3301.jpg") as r2:
         test("Image Persistence: Representative product image served via port 3050 (HTTP 200)", r2.status == 200)
 
     # Summary

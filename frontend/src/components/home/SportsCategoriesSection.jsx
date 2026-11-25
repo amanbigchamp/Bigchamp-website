@@ -82,23 +82,23 @@ export function SportsCategoriesSection() {
   return (
     <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-12">
       {/* Editorial Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#dedfd6] pb-6">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-400 text-xs font-mono font-bold uppercase tracking-widest">
-            <Layers className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 border border-cyan-200/80 text-[#2f7d94] text-[10px] sm:text-xs font-mono font-bold uppercase tracking-widest">
+            <Layers className="w-3.5 h-3.5 text-[#2f7d94]" />
             <span>Curated Disciplines</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-display">
-            Shop by Sport Category
+          <h2 className="font-syne font-black text-2xl sm:text-3xl lg:text-4xl text-[#18384e] tracking-tight uppercase leading-tight">
+            SHOP BY <span className="text-[#2f7d94]">SPORT CATEGORY.</span>
           </h2>
-          <p className="text-sm text-slate-300 max-w-xl">
+          <p className="text-sm sm:text-base text-[#667883] max-w-xl leading-relaxed">
             Explore authentic tournament equipment, performance footwear, and athletic wear engineered for champions.
           </p>
         </div>
 
         <Link
-          to="/store"
-          className="inline-flex items-center gap-2 text-xs font-mono font-bold text-cyan-400 hover:text-cyan-300 uppercase tracking-widest group"
+          to="/catalogue"
+          className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#2f7d94] hover:text-[#18384e] uppercase tracking-widest group transition-colors"
         >
           <span>View All Catalog Products</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -122,50 +122,49 @@ export function SportsCategoriesSection() {
             <Link
               key={cat._id || cat.id || idx}
               to={`/store?category=${encodeURIComponent(key)}`}
-              className="group relative rounded-3xl overflow-hidden bg-slate-900 border border-white/10 hover:border-cyan-400/50 transition-all duration-500 flex flex-col justify-between min-h-[300px] sm:min-h-[380px] shadow-2xl hover:shadow-cyan-500/10 hover:-translate-y-1"
+              className="group relative rounded-xl overflow-hidden bg-[#fffdf8] border border-[#dedfd6] hover:border-[#cda590] transition-all duration-500 flex flex-col justify-between min-h-[300px] sm:min-h-[380px] shadow-[0_12px_32px_rgba(38,54,67,.07)] hover:-translate-y-1"
             >
               {/* Category Background Image */}
               <div className="absolute inset-0 z-0 overflow-hidden">
                 <img
                   src={visual.image}
                   alt={visual.title}
-                  className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700 ease-out opacity-60 group-hover:opacity-75"
+                  className="w-full h-[230px] sm:h-[280px] object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   onError={(e) => {
                     e.target.onerror = null;
                     e.target.src = visual.fallbackImage || '/images/collections/gears.jpg';
                   }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent" />
               </div>
 
               {/* Card Top: Badges & Product Count */}
               <div className="relative z-10 p-4 sm:p-6 flex items-center justify-between gap-2">
-                <span className="px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-white text-[10px] font-mono font-bold uppercase tracking-wider">
+                <span className="px-3 py-1 rounded-md bg-[#fffdf8] border border-[#dedfd6] text-[#172d3f] text-[10px] font-mono font-bold uppercase tracking-wider">
                   {visual.badge}
                 </span>
 
                 {cat.product_count !== undefined && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 text-[11px] font-mono font-bold">
+                  <span className="px-2.5 py-0.5 rounded-md bg-[#f1e5dc] text-[#94583e] border border-[#e8d6ca] text-[11px] font-mono font-bold">
                     {cat.product_count} items
                   </span>
                 )}
               </div>
 
               {/* Card Bottom: Content & CTA with Frosted Backplate */}
-              <div className="relative z-10 p-4 sm:p-6 space-y-2 bg-gradient-to-t from-slate-950/95 via-slate-950/80 to-transparent backdrop-blur-xs rounded-b-3xl">
-                <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-cyan-400 block font-bold">
+              <div className="relative z-10 p-4 sm:p-6 space-y-2 bg-[#fffdf8]">
+                <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#94583e] block font-bold">
                   {visual.subtitle}
                 </span>
-                <h3 className="text-xl sm:text-2xl font-black text-white font-display leading-tight group-hover:text-cyan-400 transition-colors drop-shadow-md">
+                <h3 className="text-xl sm:text-2xl font-black text-[#172d3f] font-display leading-tight group-hover:text-[#94583e] transition-colors">
                   {visual.title}
                 </h3>
-                <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed drop-shadow-sm">
+                <p className="text-xs text-[#697887] line-clamp-2 leading-relaxed">
                   {visual.description}
                 </p>
 
-                <div className="pt-3 flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-cyan-400 transition-colors">
+                <div className="pt-3 flex items-center gap-1.5 text-xs font-bold text-[#172d3f] group-hover:text-[#94583e] transition-colors">
                   <span>Explore Collection</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-cyan-400" />
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-[#94583e]" />
                 </div>
               </div>
             </Link>

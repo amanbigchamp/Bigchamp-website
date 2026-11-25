@@ -33,7 +33,7 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     ENV=development \
-    PORT=3050
+    PORT=4050
 
 # Install Nginx, Supervisor, networking curl, and Certbot for SSL
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -59,15 +59,16 @@ COPY --from=build-partner /app/dist /var/www/partner
 # Copy ecosystem hub and configurations
 COPY docker/portal /var/www/portal
 COPY docker/nginx.conf /etc/nginx/nginx.conf
-COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+COPY docker/supervisor-main.conf /etc/supervisor/supervisord.conf
+COPY docker/supervisord.conf /etc/supervisor/conf.d/bigchamp.conf
 
 # Expose ports:
 # 80: Ecosystem Hub Gateway
-# 3050: FastAPI Backend & Swagger Docs
-# 3000: Customer Frontend
-# 3001: Admin Console
-# 3002: Partner Portal
-EXPOSE 80 443 3050 3000 3001 3002 3080
+# 4050: FastAPI Backend & Swagger Docs
+# 4000: Customer Frontend
+# 4001: Admin Console
+# 4002: Partner Portal
+EXPOSE 80 443 4050 4000 4001 4002 4080
 
 # Start Supervisord to manage both Uvicorn and Nginx
-CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
+CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/supervisord.conf"]

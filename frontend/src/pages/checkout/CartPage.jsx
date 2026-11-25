@@ -18,7 +18,6 @@ import {
 } from 'lucide-react';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
-import { EmptyState } from '../../components/ui/EmptyState';
 import { useCartStore } from '../../store/cartStore';
 import couponService from '../../services/couponService';
 import api from '../../services/api';
@@ -216,40 +215,58 @@ export default function CartPage() {
   const exceedsMaxItems = totalItemCount > maxItemsPerOrder;
 
   return (
-    <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
+    <div className="min-h-[75vh] py-6 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 text-[#18384e]">
       {/* Header */}
-      <div>
-        <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Shopping Cart</h1>
-        <p className="text-sm text-slate-600 mt-1">
-          Review items, apply authoritative discount coupons, and verify your order total.
+      <div className="border-b border-[#dedfd6] pb-5">
+        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#2f7d94] block mb-1">
+          Order Review & Checkout
+        </span>
+        <h1 className="font-syne font-black text-2xl sm:text-3xl lg:text-4xl text-[#18384e] tracking-tight uppercase leading-tight">
+          SHOPPING <span className="text-[#2f7d94]">CART.</span>
+        </h1>
+        <p className="text-sm text-[#667883] mt-1">
+          Review items, apply discount coupons, and verify your order total.
         </p>
       </div>
 
       {items.length === 0 ? (
-        <Card className="p-12 text-center">
-          <EmptyState
-            icon={ShoppingBag}
-            title="Your cart is empty"
-            description="Explore our sports catalog and Cookey member specials to add items to your cart."
-            action={
-              <Link to="/store">
-                <Button variant="primary" leftIcon={<ShoppingBag className="w-4 h-4" />}>
-                  Explore Store Catalog
-                </Button>
-              </Link>
-            }
-          />
-        </Card>
+        <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-10 sm:p-16 text-center max-w-2xl mx-auto my-6">
+          <div className="w-20 h-20 rounded-full bg-cyan-50 border border-cyan-200/80 flex items-center justify-center mx-auto mb-5">
+            <ShoppingBag className="w-9 h-9 text-[#2f7d94]" />
+          </div>
+          <h2 className="font-syne font-black text-xl sm:text-2xl text-[#18384e] uppercase tracking-tight">
+            YOUR CART IS EMPTY.
+          </h2>
+          <p className="text-sm text-[#667883] max-w-md mx-auto mt-2 mb-7 leading-relaxed">
+            Explore our tournament sports catalog, athletic apparel, and VIP member specials to add gear to your bag.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link
+              to="/products"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#d97862] to-[#c96853] hover:from-[#c96853] hover:to-[#b55845] text-white font-syne font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-[#d97862]/25 transition-all hover:scale-[1.02]"
+            >
+              <ShoppingBag className="w-4 h-4" />
+              <span>Explore Products</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/store"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white border border-slate-200 hover:border-[#18384e]/30 text-[#18384e] font-bold text-xs uppercase tracking-wider transition-all"
+            >
+              <span>Back to Storefront</span>
+            </Link>
+          </div>
+        </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
           {/* Items Table / List */}
           <div className="lg:col-span-2 space-y-4">
-            <Card className="overflow-hidden border border-slate-200">
-              <div className="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-                <span className="text-sm font-bold text-slate-800">
+            <div className="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm">
+              <div className="p-4 sm:px-6 bg-slate-50/80 border-b border-slate-200/80 flex items-center justify-between">
+                <span className="font-syne font-black text-sm uppercase tracking-wider text-[#18384e]">
                   Cart Items ({getCount()})
                 </span>
-                <Link to="/store" className="text-xs font-semibold text-primary-700 hover:underline flex items-center gap-1">
+                <Link to="/products" className="text-xs font-bold text-[#2f7d94] hover:text-[#18384e] flex items-center gap-1 transition-colors">
                   <ArrowLeft className="w-3.5 h-3.5" /> Continue Shopping
                 </Link>
               </div>
@@ -354,14 +371,14 @@ export default function CartPage() {
                   );
                 })}
               </div>
-            </Card>
+            </div>
 
             {/* Member Protection & Trust Banner */}
-            <div className="p-4 rounded-2xl bg-primary-50/60 border border-primary-100 flex items-center gap-3 text-xs text-primary-950">
-              <ShieldCheck className="w-6 h-6 text-primary-700 shrink-0" />
+            <div className="p-4 rounded-2xl bg-cyan-50/70 border border-cyan-200/80 flex items-center gap-3 text-xs text-[#18384e]">
+              <ShieldCheck className="w-6 h-6 text-[#2f7d94] shrink-0" />
               <div>
                 <p className="font-bold">Authoritative Pricing & Member Benefits</p>
-                <p className="text-primary-800 mt-0.5">
+                <p className="text-[#667883] mt-0.5">
                   All coupon eligibility checks and discounts are computed authoritatively on the BIGCHAMP backend.
                 </p>
               </div>
@@ -370,8 +387,8 @@ export default function CartPage() {
 
           {/* Right Column: Order Summary & Coupon Validation */}
           <div className="space-y-4">
-            <Card className="p-6 space-y-5 border border-slate-200">
-              <h3 className="font-bold text-slate-900 text-lg border-b border-slate-100 pb-3">
+            <div className="bg-white p-6 space-y-5 rounded-3xl border border-slate-200/90 shadow-sm">
+              <h3 className="font-syne font-black text-[#18384e] text-lg uppercase tracking-tight border-b border-slate-100 pb-3">
                 Order Summary
               </h3>
 
@@ -511,8 +528,8 @@ export default function CartPage() {
                 )}
 
                 <div className="pt-3 border-t border-slate-200 flex justify-between items-baseline">
-                  <span className="font-extrabold text-slate-900 text-base">Estimated Payable</span>
-                  <span className="font-extrabold text-2xl text-primary-950">
+                  <span className="font-syne font-black text-[#18384e] text-base uppercase">Estimated Payable</span>
+                  <span className="font-mono font-black text-2xl text-[#18384e]">
                     ₹{(finalPayablePaise / 100).toFixed(2)}
                   </span>
                 </div>
@@ -524,26 +541,29 @@ export default function CartPage() {
                   to={isBelowMinOrder || exceedsMaxItems ? '#' : (appliedCoupon ? `/checkout?coupon=${appliedCoupon.code}` : '/checkout')}
                   className="block"
                 >
-                  <Button
-                    variant="primary"
-                    size="lg"
+                  <button
+                    type="button"
                     disabled={isBelowMinOrder || exceedsMaxItems}
-                    className="w-full font-bold shadow-md shadow-primary-900/10"
-                    rightIcon={<ArrowRight className="w-4 h-4" />}
+                    className={`w-full py-3.5 px-6 rounded-full font-syne font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer ${
+                      isBelowMinOrder || exceedsMaxItems
+                        ? 'bg-slate-200 text-slate-400 cursor-not-allowed shadow-none'
+                        : 'bg-gradient-to-r from-[#d97862] to-[#c96853] hover:from-[#c96853] hover:to-[#b55845] text-white shadow-[#d97862]/25 hover:scale-[1.01]'
+                    }`}
                   >
-                    Proceed to Checkout
-                  </Button>
+                    <span>Proceed to Checkout</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
                 </Link>
               </div>
 
               {/* Razorpay Sandbox Checkout Note */}
-              <div className="p-3 rounded-xl bg-primary-50 border border-primary-200 text-[11px] text-primary-900 flex items-start gap-2">
-                <Info className="w-4 h-4 text-primary-600 shrink-0 mt-0.5" />
+              <div className="p-3 rounded-xl bg-cyan-50/70 border border-cyan-200/80 text-[11px] text-[#18384e] flex items-start gap-2">
+                <Info className="w-4 h-4 text-[#2f7d94] shrink-0 mt-0.5" />
                 <p>
                   <strong>Secure Checkout:</strong> Bigchamp Razorpay Sandbox payment gateway is active for testing. Instant order confirmation upon successful payment.
                 </p>
               </div>
-            </Card>
+            </div>
           </div>
         </div>
       )}

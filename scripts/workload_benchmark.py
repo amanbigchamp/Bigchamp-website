@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Dict, Any, List
 import requests
 
-API_URL = os.getenv("API_URL", "http://localhost:3050/api/v1")
+API_URL = os.getenv("API_URL", "http://localhost:4050/api/v1")
 ADMIN_EMAIL = "admin@bigchamp.in"
 ADMIN_PASS = "Admin@123"
 

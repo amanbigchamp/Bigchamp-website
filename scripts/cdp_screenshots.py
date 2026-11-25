@@ -25,7 +25,7 @@ async def login_admin(ws):
             {"email": "admin@bigchamp.in", "password": "Admin@123"}
         ).encode("utf-8")
         req = urllib.request.Request(
-            "http://localhost:3000/api/v1/admin/auth/login",
+            "http://localhost:4000/api/v1/admin/auth/login",
             data=req_data,
             headers={"Content-Type": "application/json"},
             method="POST",
@@ -102,7 +102,7 @@ async def capture_page(
                         {
                             "id": 99,
                             "method": "Page.navigate",
-                            "params": {"url": "http://localhost:3001/"},
+                            "params": {"url": "http://localhost:4001/"},
                         }
                     )
                 )
@@ -181,7 +181,7 @@ async def main():
         targets = [
             # 1. Uncluttered Storefront Homepage Desktop
             (
-                "http://localhost:3000/",
+                "http://localhost:4000/",
                 os.path.join(
                     OUT_DIR, "01_homepage_desktop_uncluttered_1440.png"
                 ),
@@ -192,7 +192,7 @@ async def main():
             ),
             # 2. Uncluttered Storefront Homepage Mobile
             (
-                "http://localhost:3000/",
+                "http://localhost:4000/",
                 os.path.join(
                     OUT_DIR, "02_homepage_mobile_uncluttered_390.png"
                 ),
@@ -203,7 +203,7 @@ async def main():
             ),
             # 3. Dedicated Offers Hub Page
             (
-                "http://localhost:3000/offers",
+                "http://localhost:4000/offers",
                 os.path.join(OUT_DIR, "03_dedicated_offers_page.png"),
                 1440,
                 1800,
@@ -212,7 +212,7 @@ async def main():
             ),
             # 4. Smart Promotional Popup Modal (wait 4.5s for 3s trigger delay)
             (
-                "http://localhost:3000/",
+                "http://localhost:4000/",
                 os.path.join(OUT_DIR, "04_smart_promotional_popup_modal.png"),
                 1440,
                 1400,
@@ -221,7 +221,7 @@ async def main():
             ),
             # 5. Admin Media Studio Desktop
             (
-                "http://localhost:3001/media-library",
+                "http://localhost:4001/media-library",
                 os.path.join(OUT_DIR, "05_admin_media_studio.png"),
                 1440,
                 1600,
@@ -230,7 +230,7 @@ async def main():
             ),
             # 6. Admin Storefront Homepage Builder
             (
-                "http://localhost:3001/storefront-builder",
+                "http://localhost:4001/storefront-builder",
                 os.path.join(OUT_DIR, "06_admin_homepage_builder.png"),
                 1440,
                 1800,
@@ -239,7 +239,7 @@ async def main():
             ),
             # 7. Admin Smart Popups Manager
             (
-                "http://localhost:3001/marketing-popups",
+                "http://localhost:4001/marketing-popups",
                 os.path.join(OUT_DIR, "07_admin_smart_popups_manager.png"),
                 1440,
                 1600,
@@ -248,7 +248,7 @@ async def main():
             ),
             # 8. Cart Page with Active Store Offers
             (
-                "http://localhost:3000/cart",
+                "http://localhost:4000/cart",
                 os.path.join(OUT_DIR, "08_cart_checkout_offers.png"),
                 1440,
                 1400,

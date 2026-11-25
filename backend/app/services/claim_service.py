@@ -169,6 +169,8 @@ async def update_claim_configuration(
         data["campaign_end_at"] = req.campaign_end_at
     if req.terms_and_conditions is not None:
         data["terms_and_conditions"] = req.terms_and_conditions
+    if getattr(req, "description", None) is not None:
+        data["description"] = req.description
 
     # Monotonically increment version
     data["configuration_version"] = current.configuration_version + 1

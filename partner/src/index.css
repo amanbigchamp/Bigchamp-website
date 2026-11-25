@@ -4,6 +4,47 @@
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900;
+    background: #f7f5ef;
+    color: #172d3f;
+    font-family: Inter, "Segoe UI", sans-serif;
   }
+}
+
+.bg-slate-100,
+.bg-slate-50,
+.bg-white,
+.bg-slate-900,
+.bg-slate-950,
+.bg-slate-800 {
+  background-color: #fffdf8 !important;
+}
+
+.text-white,
+.text-slate-900,
+.text-slate-800 {
+  color: #172d3f !important;
+}
+
+.text-slate-400,
+.text-slate-300,
+.text-slate-500,
+.text-slate-600 {
+  color: #697887 !important;
+}
+
+.border-slate-200,
+.border-slate-800,
+.border-slate-700 {
+  border-color: #e3e4dc !important;
+}
+
+.text-accent-500,
+.text-amber-500 {
+  color: #b56f50 !important;
+}
+
+.bg-accent-500,
+.bg-primary-900 {
+  background-color: #b56f50 !important;
+  color: white !important;
 }

@@ -951,6 +951,11 @@ export default function SettingsPage() {
               <div className="space-y-4">
                 {[
                   {
+                    key: 'periodic_claims_enabled',
+                    name: 'Periodic Member Wallet Claims',
+                    desc: 'Recurring wallet reward disbursements for active VIP members.',
+                  },
+                  {
                     key: 'cookey_enabled',
                     name: 'Cookey Rewards Module',
                     desc: 'Weekly Cookey purchases & lucky draws.',

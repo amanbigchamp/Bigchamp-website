@@ -14,6 +14,7 @@ class ClaimIntervalUnit(str, Enum):
 class FirstClaimPolicy(str, Enum):
     IMMEDIATE = "IMMEDIATE"                       # Eligible immediately upon membership activation
     AFTER_INTERVAL = "AFTER_INTERVAL"             # Eligible only after the first complete interval has elapsed
+    WAIT_INTERVAL = "WAIT_INTERVAL"               # Synonym for AFTER_INTERVAL
 
 
 class ClaimStatus(str, Enum):
@@ -55,6 +56,7 @@ class ClaimConfigurationSchema(BaseModel):
     campaign_start_at: Optional[datetime] = Field(default=None, description="Campaign active start timestamp")
     campaign_end_at: Optional[datetime] = Field(default=None, description="Campaign active end timestamp")
 
+    description: Optional[str] = Field(default=None, description="Public campaign description")
     terms_and_conditions: Optional[str] = Field(
         default="1. Must hold an active Bigchamp Membership Card.\n2. Claimed amount is credited directly to your authoritative digital wallet.\n3. Usable exclusively for eligible Bigchamp store product purchases.\n4. Non-transferable and non-withdrawable.",
         description="Public terms shown to customers",
@@ -74,6 +76,7 @@ class ClaimConfigurationSchema(BaseModel):
 class UpdateClaimConfigurationRequest(BaseModel):
     enabled: Optional[bool] = None
     configuration_name: Optional[str] = None
+    description: Optional[str] = None
     claim_amount_rupees: Optional[float] = Field(default=None, ge=1.0)
     claim_amount_paise: Optional[int] = Field(default=None, ge=100)
     interval_value: Optional[int] = Field(default=None, ge=1)
@@ -87,6 +90,11 @@ class UpdateClaimConfigurationRequest(BaseModel):
     campaign_end_at: Optional[datetime] = None
     terms_and_conditions: Optional[str] = None
     change_reason: Optional[str] = Field(default=None, description="Mandatory audit trail note")
+
+
+class ToggleClaimProgramRequest(BaseModel):
+    enabled: Optional[bool] = Field(default=None, description="Target state. If omitted, toggles current state.")
+    reason: Optional[str] = Field(default=None, description="Optional audit reason")
 
 
 # ==============================================================================

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import { ShieldCheck, ArrowRight, RefreshCw, KeyRound } from 'lucide-react';
 import { authService } from '../../services/authService';
+import { BrandLockup } from '../../components/brand/BrandLockup';
 
 export default function VerifyOtpPage() {
   const [otpValues, setOtpValues] = useState(['', '', '', '', '', '']);
@@ -127,7 +128,7 @@ export default function VerifyOtpPage() {
   return (
     <div className="min-h-[80vh] flex items-center justify-center p-4 sm:p-6 py-10 relative z-10">
       <div
-        className={`w-full max-w-[440px] p-7 sm:p-9 rounded-3xl bg-[#060b16]/85 backdrop-blur-2xl border border-white/15 shadow-[0_25px_60px_rgba(0,0,0,0.85),0_0_35px_rgba(245,158,11,0.1)] text-white relative overflow-hidden ${
+        className={`w-full max-w-[440px] p-7 sm:p-9 rounded-3xl bg-white border border-slate-200/90 shadow-sm text-[#18384e] relative overflow-hidden ${
           shake ? 'animate-bounce' : ''
         }`}
       >
@@ -135,39 +136,22 @@ export default function VerifyOtpPage() {
 
         {/* Header */}
         <div className="text-center mb-6">
-          <Link to="/" className="inline-flex items-center gap-2.5 group mb-3">
-            <img
-              src="/assets/logo.png"
-              alt="Bigchamp Brand Crest"
-              className="h-9 w-auto filter drop-shadow-[0_2px_10px_rgba(245,158,11,0.5)] group-hover:scale-105 transition-transform"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
-            />
-            <div className="flex flex-col text-left">
-              <span className="font-syne font-black text-xl tracking-[1.5px] text-white flex items-center gap-1 leading-none">
-                BIG<span className="text-amber-400">CHAMP</span>
-              </span>
-              <span className="text-[9px] font-mono tracking-[1.5px] uppercase text-slate-400 mt-0.5">
-                Born to Win
-              </span>
-            </div>
-          </Link>
+          <BrandLockup tagline="Born to Win" />
 
-          <h1 className="font-syne font-black text-2xl text-white tracking-tight">
+          <h1 className="font-syne font-black text-2xl text-[#18384e] tracking-tight">
             Verify Your Code
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
-            We sent a 6-digit code to <span className="font-bold text-amber-400">{identifier}</span>
+          <p className="text-xs text-slate-500 mt-1">
+            We sent a 6-digit code to <span className="font-bold text-cyan-700">{identifier}</span>
           </p>
         </div>
 
         {/* Development Mode Helper Banner */}
         {devOtp && (
-          <div className="mb-5 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between text-xs text-amber-300">
+          <div className="mb-5 p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between text-xs text-amber-800">
             <div>
               <span className="font-bold">Dev Code: </span>
-              <span className="font-mono text-sm tracking-widest bg-amber-500/20 px-2 py-0.5 rounded font-bold text-amber-200">
+              <span className="font-mono text-sm tracking-widest bg-amber-100 px-2 py-0.5 rounded font-bold text-amber-800">
                 {devOtp}
               </span>
             </div>
@@ -177,7 +161,7 @@ export default function VerifyOtpPage() {
                 const digits = devOtp.split('').slice(0, 6);
                 setOtpValues(digits);
               }}
-              className="text-xs font-bold text-amber-400 underline hover:text-amber-300 cursor-pointer"
+              className="text-xs font-bold text-amber-700 underline hover:text-amber-800 cursor-pointer"
             >
               Auto-fill
             </button>
@@ -197,7 +181,7 @@ export default function VerifyOtpPage() {
                 value={digit}
                 onChange={(e) => handleChange(idx, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(idx, e)}
-                className="w-11 h-14 sm:w-12 sm:h-14 text-center font-mono text-xl font-black rounded-xl border border-white/20 bg-[#02050b]/80 text-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/30 focus:border-amber-400 transition-all"
+                className="w-11 h-14 sm:w-12 sm:h-14 text-center font-mono text-xl font-black rounded-xl border border-slate-200 bg-slate-50 text-[#18384e] focus:outline-none focus:ring-2 focus:ring-cyan-500/25 focus:border-cyan-600 transition-all"
               />
             ))}
           </div>
@@ -209,7 +193,7 @@ export default function VerifyOtpPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-slate-950 font-syne font-black text-xs uppercase tracking-wider shadow-lg shadow-amber-500/30 hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+            className="w-full py-3.5 px-6 rounded-full bg-[#18384e] hover:bg-[#204965] text-white font-syne font-black text-xs uppercase tracking-wider shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
           >
             {loading ? (
               <span className="inline-block w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
@@ -223,15 +207,15 @@ export default function VerifyOtpPage() {
         </form>
 
         {/* Resend Option */}
-        <div className="mt-6 pt-5 border-t border-white/10 text-center text-xs text-slate-400">
+        <div className="mt-6 pt-5 border-t border-slate-200 text-center text-xs text-slate-500">
           {cooldown > 0 ? (
-            <span>Resend available in <strong className="text-amber-400 font-mono">{cooldown}s</strong></span>
+            <span>Resend available in <strong className="text-cyan-700 font-mono">{cooldown}s</strong></span>
           ) : (
             <button
               type="button"
               onClick={handleResend}
               disabled={resending}
-              className="text-amber-400 font-bold hover:underline inline-flex items-center gap-1.5 cursor-pointer"
+              className="text-cyan-700 font-bold hover:underline inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${resending ? 'animate-spin' : ''}`} />
               <span>Resend Verification Code</span>

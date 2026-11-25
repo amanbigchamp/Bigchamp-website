@@ -5,7 +5,7 @@ def test():
     try:
         login_data = json.dumps({"email": "admin@bigchamp.in", "password": "Admin@123"}).encode('utf-8')
         req = urllib.request.Request(
-            'http://localhost:3050/api/v1/admin/auth/login',
+            'http://localhost:4050/api/v1/admin/auth/login',
             data=login_data,
             headers={'Content-Type': 'application/json'}
         )
@@ -15,7 +15,7 @@ def test():
         print(f"Admin auth success! Token acquired ({token[:15]}...)")
 
         req_media = urllib.request.Request(
-            'http://localhost:3050/api/v1/media?limit=30',
+            'http://localhost:4050/api/v1/media?limit=30',
             headers={'Authorization': f'Bearer {token}'}
         )
         media_res = urllib.request.urlopen(req_media)

@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import Lenis from 'lenis';
 import toast from 'react-hot-toast';
 import {
   ShoppingBag,
@@ -24,24 +23,196 @@ import {
   Compass,
   Trophy,
   Truck,
+  HeartHandshake,
+  GraduationCap,
+  Shield,
+  ChevronRight,
 } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
 import { useCartStore } from '../../store/cartStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import { CinematicHeader } from '../../components/navigation/CinematicHeader';
+import { CinematicFooter } from '../../components/navigation/CinematicFooter';
+import OrbitalFlowShowcase from '../../components/home/OrbitalFlowShowcase';
 
-const TOTAL_FRAMES = 240;
+// ── 1. LAYER 1: ARMED FORCES & DEFENSE CADETS ──────────────────────────────
+const DEFENSE_FLOW_IMAGES = [
+  {
+    src: '/assets/landing/army_infantry.jpg',
+    title: 'Indian Army Mountain Infantry',
+    subtitle: 'Tactical Combat Patrol & High Altitude',
+    tag: 'INDIAN ARMY',
+    desc: 'Specialized high-traction combat footwear, tactical rucksacks, weighted fitness vests, and physical endurance conditioning.',
+  },
+  {
+    src: '/assets/landing/army_airforce.jpg',
+    title: 'Indian Air Force Fighter Squadron',
+    subtitle: 'Pilot Precision & G-Force Conditioning',
+    tag: 'AIR FORCE',
+    desc: 'High-altitude reflex enhancement gear, tactical hydration packs, and specialized athletic fitness modules.',
+  },
+  {
+    src: '/assets/landing/army_navy_ship.jpg',
+    title: 'Indian Navy Guided-Missile Destroyer',
+    subtitle: 'Deep Blue Maritime Combat Officers',
+    tag: 'INDIAN NAVY',
+    desc: 'Seaborne physical fitness equipment, non-slip marine combat shoes, and endurance conditioning accessories.',
+  },
+  {
+    src: '/assets/landing/army_girls_cadets.jpg',
+    title: 'Agniveer Girls & Women Cadets',
+    subtitle: 'Obstacle Course & Tactical Drill Readiness',
+    tag: 'WOMEN DEFENSE',
+    desc: 'Dedicated academy physical training kits, agility training hurdles, and sports rehabilitation support for women defense cadets.',
+  },
+  {
+    src: '/assets/landing/army_academy_pop.jpg',
+    title: 'NDA & IMA Cadets Passing Out Parade',
+    subtitle: 'Gentlemen Cadets Drill & Ceremonial Salute',
+    tag: 'ACADEMY POP',
+    desc: 'Ceremonial parade uniform drill, stamina conditioning, razor-sharp discipline, and subsidized academy stays.',
+  },
+  {
+    src: '/assets/landing/army_para_sf.jpg',
+    title: 'Special Forces Strike Commandos',
+    subtitle: 'High-Altitude Mountain Tactical Operations',
+    tag: 'PARA SF',
+    desc: 'Elite tactical assault gear, weighted rucksacks, combat boots, and high-altitude endurance conditioning.',
+  },
+  {
+    src: '/assets/landing/army_tank_corps.jpg',
+    title: 'Indian Army Armoured Corps & Battle Tanks',
+    subtitle: 'T-90 Bhishma Firepower & High Mobility',
+    tag: 'ARMOURED CORPS',
+    desc: 'Armoured regiment training gear, shock-absorbent tactical boots, and heavy terrain endurance conditioning.',
+  },
+  {
+    src: '/assets/landing/army_navy_marcos.jpg',
+    title: 'MARCOS Marine Combat Divers',
+    subtitle: 'Amphibious Coastal Boarding & Special Ops',
+    tag: 'MARCOS DIVERS',
+    desc: 'Tactical dive equipment, rapid-extraction maritime gear, combat flotation vests, and tactical fins.',
+  },
+];
 
-const CHAPTERS = [
-  'PROLOGUE · BORN TO WIN',
-  'CHAPTER I · THE ATHLETE PATHWAY',
-  'CHAPTER II · STUDENT & ACADEMY',
-  'CHAPTER III · MATCH PERFORMANCE',
-  'CHAPTER IV · ARMED FORCES HONOR',
-  'CHAPTER V · THE UNIFIED ECOSYSTEM',
-  'CHAPTER VI · ALL-ACCESS VIP PASS',
-  'CHAPTER VII · FREQUENTLY ASKED QUESTIONS',
-  'EPILOGUE · START YOUR JOURNEY',
+// ── 2. LAYER 2: ATHLETES (AGE 10 TO 25 YEARS) ───────────────────────────────
+const ATHLETE_FLOW_IMAGES = [
+  {
+    src: '/assets/landing/athlete_youth_sprint.jpg',
+    title: 'Grassroots Track Sprinter (Age 10-11)',
+    subtitle: 'School Track & First Selection Trials',
+    tag: 'AGE 10 · GRASSROOTS',
+    desc: 'Foundational running shoes, junior cricket bats, flexible training wear, and safe youth sports nutrition.',
+  },
+  {
+    src: '/assets/landing/athlete_12yo_football.jpg',
+    title: 'Junior Academy Striker (Age 12)',
+    subtitle: 'Youth Pitch Drills & Ball Control',
+    tag: 'AGE 12 · FOOTBALL',
+    desc: 'High-traction youth football cleats, agility training cones, shin guards, and hydration packs.',
+  },
+  {
+    src: '/assets/landing/athlete_14yo_cricket.jpg',
+    title: 'Cricket Academy Batsman (Age 14)',
+    subtitle: 'District Matches & Tournament Willow',
+    tag: 'AGE 14 · CRICKET',
+    desc: 'Grade-1 English and Kashmir willow, high-impact leg guards, lightweight batting gloves, and coach-certified helmets.',
+  },
+  {
+    src: '/assets/landing/athlete_15yo_badminton.jpg',
+    title: 'Badminton Smash Prodigy (Age 15)',
+    subtitle: 'Indoor Court Footwork & Powerful Smashes',
+    tag: 'AGE 15 · BADMINTON',
+    desc: 'Carbon graphite rackets, non-marking indoor court shoes, quick-dry performance tees, and recovery bands.',
+  },
+  {
+    src: '/assets/landing/athlete_16yo_swimmer.jpg',
+    title: 'Championship Butterfly Swimmer (Age 16)',
+    subtitle: 'Competition Pool Laps & Endurance Conditioning',
+    tag: 'AGE 16 · SWIMMING',
+    desc: 'Hydrodynamic competition goggles, silicone racing caps, resistance paddles, and sports physio conditioning.',
+  },
+  {
+    src: '/assets/landing/athlete_20yo_sprinter.jpg',
+    title: 'Olympic 100m Final Sprinter (Age 20)',
+    subtitle: 'Starting Block Explosion & Peak Velocity',
+    tag: 'AGE 20 · SPRINT',
+    desc: 'Sprint spikes with lightweight carbon chassis, sports physio injury recovery, and verified dormitory stays near state stadiums.',
+  },
+  {
+    src: '/assets/landing/athlete_22yo_boxer.jpg',
+    title: 'Ring Combat Champion (Age 22)',
+    subtitle: 'Gold Medal Middleweight Boxing Bout',
+    tag: 'AGE 22 · BOXING',
+    desc: 'Triple-layer foam boxing gloves, headgear, non-slip boxing boots, and fast hand wrap sets for intense sparring.',
+  },
+  {
+    src: '/assets/landing/athlete_25yo_champion.jpg',
+    title: 'Olympic Gold Medal Winner (Age 25)',
+    subtitle: 'Championship Victory & World Podium Pinnacle',
+    tag: 'AGE 25 · PODIUM GOLD',
+    desc: 'Championship podium kit, elite physiological conditioning, recovery cryo therapy, and athlete VIP network.',
+  },
+];
+
+// ── 3. LAYER 3: STUDENTS & FUTURE LEADERS (SCHOOL TO IAS, DOCTOR, ENGINEER) ──
+const STUDENT_FLOW_IMAGES = [
+  {
+    src: '/assets/landing/student_school_kids.jpg',
+    title: 'School Achievers & Uniform Scholars',
+    subtitle: 'Morning Assemblies, Sports Day & Olympiads',
+    tag: 'SCHOOL LEVEL',
+    desc: 'Ergonomic school backpacks, lightweight running shoes, foundational badminton kits, and hydration flasks.',
+  },
+  {
+    src: '/assets/landing/student_science_lab.jpg',
+    title: 'High-School & University Science Lab',
+    subtitle: 'Chemistry Formulations & Physics Apparatus',
+    tag: 'SCIENCE & LAB',
+    desc: 'Safety lab coats, protective eye shields, analytical instruments, and student STEM innovation grants.',
+  },
+  {
+    src: '/assets/landing/student_ias_aspirant.jpg',
+    title: 'UPSC & IAS Civil Service Aspirants',
+    subtitle: 'Dedicated Library Study & Focus Conditioning',
+    tag: 'UPSC · CIVIL SERVICES',
+    desc: 'Ergonomic lumbar support chairs, posture correctors, blue-cut study eyewear, and verified quiet dorms near coaching hubs.',
+  },
+  {
+    src: '/assets/landing/student_engineer_tech.jpg',
+    title: 'Software Developers & Tech Innovators',
+    subtitle: 'Algorithmic Coding & Production Systems',
+    tag: 'TECH & CODE',
+    desc: 'Anti-fatigue wrist support, blue-light filtering gear, high-energy focus nutrition, and developer community discounts.',
+  },
+  {
+    src: '/assets/landing/student_doctor.jpg',
+    title: 'Medical Scholars & AIIMS Doctors',
+    subtitle: 'Clinical Rotations & Anatomy Labs',
+    tag: 'MEDICINE · AIIMS',
+    desc: 'Comfort standing footwear for 14-hour hospital rotations, stamina supplements, and premium athlete hostel accommodation.',
+  },
+  {
+    src: '/assets/landing/student_ias_officers.jpg',
+    title: 'IAS Officers & Public Administrators',
+    subtitle: 'National Governance, District Leadership & Policy',
+    tag: 'IAS OFFICERS',
+    desc: 'Executive transit lounges, administrative conference stays, ergonomic travel folios, and civil servant network.',
+  },
+  {
+    src: '/assets/landing/student_isro_aerospace.jpg',
+    title: 'ISRO Aerospace & Cleanroom Scientists',
+    subtitle: 'Chandrayaan & Deep Space Satellite Assembly',
+    tag: 'AEROSPACE & ISRO',
+    desc: 'Precision scientific cleanroom wear, posture ergonomics, analytical focus nutrition, and student research transit stays.',
+  },
+  {
+    src: '/assets/landing/student_advocate_law.jpg',
+    title: 'High Court Advocates & Moot Court Scholars',
+    subtitle: 'Constitutional Law, Oral Arguments & Legal Chambers',
+    tag: 'LAW & ADVOCACY',
+    desc: 'Ergonomic library reading stands, posture cushions, transit stays near high court complexes, and legal student passes.',
+  },
 ];
 
 export default function LandingPage() {
@@ -54,381 +225,58 @@ export default function LandingPage() {
   const siteContact = getSiteContact();
   const cartCount = items.reduce((total, item) => total + (item.qty || item.quantity || 1), 0);
 
-  const canvasRef = useRef(null);
-  const videoRef = useRef(null);
-  const flareRef = useRef(null);
-  const progressBarRef = useRef(null);
-  const hudTextRef = useRef(null);
-  const lenisRef = useRef(null);
-
-  const [activeChapter, setActiveChapter] = useState(0);
-  const [isCanvasReady, setIsCanvasReady] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [contactInput, setContactInput] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
-
-  // References for smooth animation loop & frame cache
-  const framesCacheRef = useRef(new Map());
-  const lastDrawnImgRef = useRef(null);
-  const currentFrameRef = useRef(0);
-  const targetFrameRef = useRef(0);
-  const mouseRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
-  const scrollMetricsRef = useRef({ progress: 0, velocity: 0 });
 
   useEffect(() => {
     fetchSettings();
   }, [fetchSettings]);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // 1. Progressive High-Definition 3D Frame Preloader
-  useEffect(() => {
-    let cancelled = false;
-
-    // Phase A: Immediately preload Priority 1 (Frames 0-15 and keyframes every 8th frame)
-    const priorityIndices = new Set();
-    for (let i = 0; i < 16; i++) priorityIndices.add(i);
-    for (let i = 16; i < TOTAL_FRAMES; i += 8) priorityIndices.add(i);
-
-    priorityIndices.forEach((idx) => {
-      const img = new Image();
-      const num = ('00' + idx).slice(-3);
-      img.src = `/assets/frames/frame_${num}.webp`;
-      img.onload = () => {
-        if (cancelled) return;
-        framesCacheRef.current.set(idx, img);
-        if (idx === 0) {
-          setIsCanvasReady(true);
-        }
-      };
-    });
-
-    // Phase B: Smooth non-blocking background queue for remaining frames
-    let currentIdx = 0;
-    const batchSize = 12;
-
-    const loadNextBatch = () => {
-      if (cancelled || currentIdx >= TOTAL_FRAMES) return;
-      const promises = [];
-      const end = Math.min(currentIdx + batchSize, TOTAL_FRAMES);
-
-      for (let i = currentIdx; i < end; i++) {
-        if (!framesCacheRef.current.has(i)) {
-          const p = new Promise((resolve) => {
-            const img = new Image();
-            const num = ('00' + i).slice(-3);
-            img.src = `/assets/frames/frame_${num}.webp`;
-            img.onload = () => {
-              if (!cancelled) framesCacheRef.current.set(i, img);
-              resolve();
-            };
-            img.onerror = () => resolve();
-          });
-          promises.push(p);
-        }
-      }
-
-      currentIdx = end;
-      Promise.all(promises).then(() => {
-        if (!cancelled && currentIdx < TOTAL_FRAMES) {
-          setTimeout(loadNextBatch, 30);
-        }
-      });
-    };
-
-    // Kick off batch loading after priority frames begin
-    const timer = setTimeout(loadNextBatch, 80);
-
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-      framesCacheRef.current.clear();
-    };
-  }, []);
-
-  // 2. Interactive Parallax & Flashlight
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      const m = mouseRef.current;
-      m.targetX = (e.clientX / window.innerWidth - 0.5) * 2;
-      m.targetY = (e.clientY / window.innerHeight - 0.5) * 2;
-      if (flareRef.current) {
-        flareRef.current.style.setProperty('--x', `${e.clientX}px`);
-        flareRef.current.style.setProperty('--y', `${e.clientY}px`);
-      }
-    };
-
-    const handleTouchMove = (e) => {
-      if (e.touches && e.touches.length > 0) {
-        const t = e.touches[0];
-        const m = mouseRef.current;
-        m.targetX = (t.clientX / window.innerWidth - 0.5) * 2;
-        m.targetY = (t.clientY / window.innerHeight - 0.5) * 2;
-        if (flareRef.current) {
-          flareRef.current.style.setProperty('--x', `${t.clientX}px`);
-          flareRef.current.style.setProperty('--y', `${t.clientY}px`);
-        }
-      }
-    };
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('touchmove', handleTouchMove, { passive: true });
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('touchmove', handleTouchMove);
-    };
-  }, []);
-
-  // 3. Lenis Smooth Inertial Scroll Engine
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const updateMetrics = (scrollY, velocity) => {
-      const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-      const progress = Math.max(0, Math.min(1, scrollY / maxScroll));
-      scrollMetricsRef.current.progress = progress;
-      scrollMetricsRef.current.velocity = velocity || 0;
-
-      if (progressBarRef.current) {
-        progressBarRef.current.style.width = `${progress * 100}%`;
-      }
-    };
-
-    let lenis = null;
-    if (!prefersReduced) {
-      try {
-        lenis = new Lenis({
-          duration: 1.25,
-          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          smoothWheel: true,
-          wheelMultiplier: 0.95,
-          touchMultiplier: 1.4,
-        });
-
-        lenis.on('scroll', (e) => {
-          updateMetrics(e.scroll, e.velocity);
-        });
-        lenisRef.current = lenis;
-      } catch (err) {
-        console.warn('Lenis initialization fallback:', err);
-      }
-    }
-
-    const fallbackScroll = () => {
-      updateMetrics(window.scrollY || window.pageYOffset, 0);
-    };
-
-    if (!lenis) {
-      window.addEventListener('scroll', fallbackScroll, { passive: true });
-    }
-
-    return () => {
-      if (lenis) {
-        lenis.destroy();
-        lenisRef.current = null;
-      } else {
-        window.removeEventListener('scroll', fallbackScroll);
-      }
-    };
-  }, []);
-
-  // 4. Butter-Smooth 60-120 FPS Scroll Scrubbing & Parallax Canvas Engine
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d', { alpha: false });
-    if (!ctx) return;
-
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-
-    const resizeCanvas = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-    };
-
-    window.addEventListener('resize', resizeCanvas, { passive: true });
-    resizeCanvas();
-
-    let animationFrameId = null;
-
-    const renderCanvasFrame = (frameIndex) => {
-      const targetIdx = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(frameIndex)));
-
-      // Intelligent frame retrieval: Never jump back to frame 0!
-      let img = framesCacheRef.current.get(targetIdx);
-      if (!img || !img.complete || img.naturalWidth === 0) {
-        // Search nearest neighbor in cache (up to 20 frames offset)
-        for (let offset = 1; offset <= 20; offset++) {
-          const prev = framesCacheRef.current.get(targetIdx - offset);
-          if (prev && prev.complete && prev.naturalWidth > 0) {
-            img = prev;
-            break;
-          }
-          const next = framesCacheRef.current.get(targetIdx + offset);
-          if (next && next.complete && next.naturalWidth > 0) {
-            img = next;
-            break;
-          }
-        }
-      }
-
-      // If still not found, keep the last drawn image to prevent any flickering
-      if (!img && lastDrawnImgRef.current) {
-        img = lastDrawnImgRef.current;
-      }
-
-      if (!img || !img.complete || img.naturalWidth === 0) return;
-
-      lastDrawnImgRef.current = img;
-
-      const cw = canvas.width;
-      const ch = canvas.height;
-      const iw = img.naturalWidth;
-      const ih = img.naturalHeight;
-
-      // 1.05 scale to ensure full coverage with mouse parallax without border gaps
-      const scale = Math.max(cw / iw, ch / ih) * 1.05;
-      const nw = iw * scale;
-      const nh = ih * scale;
-
-      const m = mouseRef.current;
-      const nx = (cw - nw) / 2 + m.x * cw * 0.012;
-      const ny = (ch - nh) / 2 + m.y * ch * 0.010;
-
-      ctx.drawImage(img, nx, ny, nw, nh);
-    };
-
-    const renderTick = (now) => {
-      animationFrameId = requestAnimationFrame(renderTick);
-
-      if (lenisRef.current) {
-        lenisRef.current.raf(now);
-      }
-
-      // Smooth mouse parallax lerp
-      const m = mouseRef.current;
-      m.x += (m.targetX - m.x) * 0.06;
-      m.y += (m.targetY - m.y) * 0.06;
-
-      // Map scroll progress smoothly to frame timeline [0, 239]
-      targetFrameRef.current = scrollMetricsRef.current.progress * (TOTAL_FRAMES - 1);
-
-      // Silky frame lerp (0.14 factor provides instant response with butter-smooth deceleration)
-      currentFrameRef.current += (targetFrameRef.current - currentFrameRef.current) * 0.14;
-
-      renderCanvasFrame(currentFrameRef.current);
-    };
-
-    animationFrameId = requestAnimationFrame(renderTick);
-
-    return () => {
-      window.removeEventListener('resize', resizeCanvas);
-      if (animationFrameId) {
-        cancelAnimationFrame(animationFrameId);
-      }
-    };
-  }, []);
-
-  // 6. Section Intersection Observer for Telemetry HUD
-  useEffect(() => {
-    const secs = document.querySelectorAll('section[data-i]');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('on');
-            const idx = parseInt(entry.target.dataset.i, 10);
-            if (!isNaN(idx)) {
-              setActiveChapter(idx);
-              if (hudTextRef.current && CHAPTERS[idx]) {
-                hudTextRef.current.textContent = CHAPTERS[idx];
-              }
-            }
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-
-    secs.forEach((sec) => observer.observe(sec));
-
-    return () => observer.disconnect();
-  }, []);
-
-  // Smooth Scroll Helper
-  const scrollToSection = (e, id) => {
-    e.preventDefault();
-    setMobileMenuOpen(false);
-    const target = document.querySelector(id);
-    if (!target) return;
-
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { duration: 1.3, offset: -50 });
-    } else {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
+  const toggleFaq = (idx) => {
+    setOpenFaq(openFaq === idx ? null : idx);
   };
 
-  // Lead Generation Submit
   const handleLeadSubmit = (e) => {
     e.preventDefault();
     if (!contactInput.trim()) {
-      toast.error('Please enter a valid mobile number or email address.');
+      toast.error('Please enter your WhatsApp number or email address');
       return;
     }
     setIsSubmitted(true);
-    toast.success('Welcome to the BIGCHAMP Network! Our athletic advisory team will connect with you within 24 hours.', {
-      duration: 5000,
-    });
+    toast.success('Thank you! A BIGCHAMP athletic specialist will connect shortly.');
     setContactInput('');
   };
 
-  const toggleFaq = (index) => {
-    setOpenFaq(openFaq === index ? null : index);
-  };
-
-  // Real match-grade products for Performance Showcase
+  // Featured Product Cards with verified real Cloudinary/local images
   const showcaseProducts = [
     {
       id: 1,
-      title: 'English Willow Bat Grade 1',
-      subtitle: 'Match Grade Pro Willow · Hand Crafted',
-      price: '₹4,499',
-      mrp: '₹7,999',
-      image: '/uploads/products/prod_bb5773fb3301.jpg',
-      badge: 'Match Grade',
+      title: 'Pro Kashmir Willow Cricket Bat',
+      subtitle: 'Handcrafted Grade-1 · Massive Sweet Spot',
+      price: '₹1,899',
+      mrp: '₹2,999',
+      image: 'https://res.cloudinary.com/ibq3zgu8/image/upload/v1793031740/bigchamp/products/prod_bb5773fb3301.jpg',
+      badge: 'Top Seller',
       link: '/store?search=bat',
     },
     {
       id: 2,
-      title: 'FIFA Pro Match Football',
-      subtitle: 'Size 5 High-Traction Official Match Ball',
-      price: '₹1,299',
-      mrp: '₹2,499',
-      image: '/uploads/products/prod_615e0bf0fe1b.jpg',
-      badge: 'FIFA Certified',
+      title: 'Match-Pro Tournament Football',
+      subtitle: 'Thermo-Bonded Seamless · FIFA Spec',
+      price: '₹999',
+      mrp: '₹1,599',
+      image: 'https://res.cloudinary.com/ibq3zgu8/image/upload/v1793031731/bigchamp/products/prod_615e0bf0fe1b.jpg',
+      badge: 'Match Ready',
       link: '/store?search=football',
     },
     {
       id: 3,
-      title: 'Pro Velocity Running Shoes',
+      title: 'Sprint-X Track Spikes & Shoes',
       subtitle: 'Sprint Track Spike & Trail Cushion',
       price: '₹2,199',
       mrp: '₹3,999',
-      image: '/uploads/products/prod_04d47c2d2d11.jpg',
+      image: 'https://res.cloudinary.com/ibq3zgu8/image/upload/v1793031727/bigchamp/products/prod_04d47c2d2d11.jpg',
       badge: 'High Traction',
       link: '/store?search=shoes',
     },
@@ -438,25 +286,25 @@ export default function LandingPage() {
       subtitle: 'Lightweight Graphite · High String Tension',
       price: '₹1,899',
       mrp: '₹3,299',
-      image: '/uploads/products/prod_5c6a0e7b3536.jpg',
+      image: 'https://res.cloudinary.com/ibq3zgu8/image/upload/v1793031738/bigchamp/products/prod_5c6a0e7b3536.jpg',
       badge: 'Tournament Pro',
       link: '/store?search=racket',
     },
   ];
 
   return (
-    <div className="landing-root bg-[#030712] text-[#f8fafc] font-sans overflow-x-hidden selection:bg-cyan-500 selection:text-slate-950">
-      {/* ── Brand Styling System: Obsidian Carbon + Liquid Chrome + Electric Cyan ── */}
+    <div className="landing-root bg-[#fbfcfb] text-[#18384e] font-sans overflow-x-hidden selection:bg-[#efb7a6] selection:text-[#18384e] min-h-screen relative">
+      {/* ── Brand Styling System: Light Editorial Canvas + Terracotta + Deep Navy ── */}
       <style>{`
         :root {
-          --brand-cyan: #00f0ff;
-          --brand-cyan-glow: rgba(0, 240, 255, 0.45);
-          --brand-cyan-deep: #0284c7;
-          --brand-chrome-top: #ffffff;
-          --brand-chrome-mid: #cbd5e1;
-          --brand-chrome-dark: #64748b;
-          --dark-base: #030712;
-          --panel-glass: rgba(6, 11, 23, 0.84);
+          --brand-cyan: #2f7d94;
+          --brand-cyan-glow: rgba(47, 125, 148, 0.28);
+          --brand-cyan-deep: #245d72;
+          --brand-terracotta: #d97862;
+          --text-navy: #18384e;
+          --text-muted: #667883;
+          --card-bg: rgba(255, 255, 255, 0.94);
+          --card-border: #dde5e4;
           --font-display: 'Syne', system-ui, -apple-system, sans-serif;
           --font-body: 'Inter', system-ui, -apple-system, sans-serif;
         }
@@ -465,137 +313,22 @@ export default function LandingPage() {
           font-family: var(--font-display);
         }
 
-        /* 3D Cinematic Viewport */
-        #viewport3D {
+        /* Ambient Lighting Canvas Mesh */
+        .ambient-mesh {
           position: fixed;
           inset: 0;
-          width: 100vw;
-          height: 100vh;
+          pointer-events: none;
           z-index: 0;
-          overflow: hidden;
-          pointer-events: none;
-          background: #020617;
-        }
-
-        #canvasFrame {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
-          z-index: 1;
-          /* Crystal clear, vibrant 3D enhancement: high clarity, zero murkiness */
-          filter: brightness(1.06) contrast(1.12) saturate(1.22);
-          image-rendering: -webkit-optimize-contrast;
-          transform: translateZ(0);
-          will-change: transform;
-        }
-
-        #bgVideo {
-          position: absolute;
-          inset: -3% -3%;
-          width: 106%;
-          height: 106%;
-          object-fit: cover;
-          z-index: 0;
-          filter: brightness(1.06) contrast(1.12) saturate(1.22);
-          transform: translateZ(0);
-        }
-
-        /* Clean Cinematic Vignette: 100% transparent center, subtle dark framing at edges */
-        .fx-vig {
-          position: fixed;
-          inset: 0;
-          z-index: 1;
-          pointer-events: none;
-          background: radial-gradient(circle at 50% 50%, rgba(2, 6, 23, 0) 35%, rgba(2, 6, 23, 0.3) 72%, rgba(2, 6, 23, 0.75) 100%);
-        }
-
-        /* Subtle Linear Scrim: Soft tint behind header & footer, crystal clear in middle */
-        .fx-shade {
-          position: fixed;
-          inset: 0;
-          z-index: 1;
-          pointer-events: none;
-          background: linear-gradient(180deg, rgba(2, 6, 23, 0.65) 0%, rgba(2, 6, 23, 0.15) 12%, transparent 22%, transparent 78%, rgba(2, 6, 23, 0.35) 88%, rgba(2, 6, 23, 0.85) 100%);
-        }
-
-        /* Interactive Clean Lighting Accent (No milky haze) */
-        #fl {
-          position: fixed;
-          inset: 0;
-          z-index: 2;
-          pointer-events: none;
-          background: radial-gradient(circle at var(--x, 50%) var(--y, 40%), rgba(6, 182, 212, 0.04), transparent 35%);
-          transition: background 0.1s ease-out;
-        }
-
-        /* 2.39:1 Hollywood Letterbox Film Bars */
-        .bar {
-          position: fixed;
-          left: 0;
-          right: 0;
-          height: clamp(12px, 1.8vh, 22px);
-          background: #000;
-          z-index: 25;
-          pointer-events: none;
-        }
-        .bar.t { top: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-        .bar.b { bottom: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-
-        /* Telemetry HUD - Placed at Bottom-Left */
-        #hud {
-          position: fixed;
-          bottom: clamp(20px, 3vh, 32px);
-          left: 3vw;
-          z-index: 35;
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          font-size: 10px;
-          letter-spacing: 2px;
-          text-transform: uppercase;
-          font-weight: 700;
-          color: #fff;
-          background: rgba(6, 11, 23, 0.88);
-          backdrop-filter: blur(16px);
-          padding: 6px 14px;
-          border-radius: 999px;
-          border: 1px solid rgba(0, 240, 255, 0.25);
-          pointer-events: none;
-          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 240, 255, 0.15);
-        }
-
-        #hud .dot {
-          width: 7px;
-          height: 7px;
-          border-radius: 50%;
-          background: var(--brand-cyan);
-          box-shadow: 0 0 10px var(--brand-cyan);
-          animation: pulseDot 2s infinite ease-in-out;
-        }
-        @keyframes pulseDot {
-          0%, 100% { transform: scale(1); opacity: 1; }
-          50% { transform: scale(1.4); opacity: 0.5; }
-        }
-
-        /* Bottom Progress Line */
-        #progressBar {
-          position: fixed;
-          bottom: 0;
-          left: 0;
-          height: 3px;
-          width: 0%;
-          background: linear-gradient(90deg, #0284c7, var(--brand-cyan), #ffffff);
-          z-index: 100;
-          transition: width 0.05s linear;
-          box-shadow: 0 0 14px var(--brand-cyan);
+          background:
+            radial-gradient(circle at 88% 8%, rgba(129, 174, 189, 0.16), transparent 28rem),
+            radial-gradient(circle at 12% 40%, rgba(217, 120, 98, 0.08), transparent 32rem),
+            radial-gradient(circle at 80% 75%, rgba(47, 125, 148, 0.08), transparent 32rem),
+            linear-gradient(180deg, #fbfcfb 0%, #f4f7f5 50%, #f7f9fb 100%) !important;
         }
 
         /* Typography */
         .k-tag {
-          letter-spacing: 0.22em;
+          letter-spacing: 0.20em;
           font-size: 11px;
           font-weight: 800;
           text-transform: uppercase;
@@ -607,1007 +340,917 @@ export default function LandingPage() {
 
         .heading-hero {
           font-family: var(--font-display);
-          line-height: 0.94;
-          letter-spacing: -0.02em;
+          line-height: 0.92;
+          letter-spacing: -0.04em;
           text-transform: uppercase;
-          font-weight: 900;
-          font-size: clamp(48px, 8vw, 108px);
-          text-shadow: 0 4px 35px rgba(0, 0, 0, 0.95);
+          font-weight: 950;
+          font-size: clamp(48px, 7vw, 92px);
+          color: #18384e;
         }
 
         .heading-section {
           font-family: var(--font-display);
-          line-height: 1.04;
-          letter-spacing: -0.02em;
+          line-height: 1.08;
+          letter-spacing: -0.03em;
           text-transform: uppercase;
           font-weight: 900;
-          font-size: clamp(32px, 5vw, 64px);
-          text-shadow: 0 4px 30px rgba(0, 0, 0, 0.95);
+          font-size: clamp(26px, 3.2vw, 40px);
+          color: #18384e;
         }
 
-        /* Liquid Chrome Metallic Text (Matches Silver Winged Logo) */
+        /* Liquid Metallic Accent */
         .g-chrome {
-          background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 45%, #94a3b8 100%) !important;
+          background: linear-gradient(135deg, #18384e 0%, #315b70 55%, #18384e 100%) !important;
           -webkit-background-clip: text !important;
           -webkit-text-fill-color: transparent !important;
           display: inline-block;
-          filter: drop-shadow(0 2px 16px rgba(255, 255, 255, 0.45));
         }
 
-        /* Electric Cyan Gradient Accent */
+        /* Terracotta Cyan Accent */
         .g-cyan {
-          background: linear-gradient(135deg, #a5f3fc 0%, #22d3ee 50%, #0284c7 100%) !important;
+          background: linear-gradient(135deg, #d97862 0%, #e58b74 50%, #c96853 100%) !important;
           -webkit-background-clip: text !important;
           -webkit-text-fill-color: transparent !important;
           display: inline-block;
-          filter: drop-shadow(0 2px 18px rgba(6, 182, 212, 0.6));
         }
 
-        /* Electric Emerald / Defense Gradient */
         .g-defense {
-          background: linear-gradient(135deg, #a7f3d0 0%, #10b981 50%, #047857 100%) !important;
+          background: linear-gradient(135deg, #059669 0%, #10b981 50%, #047857 100%) !important;
           -webkit-background-clip: text !important;
           -webkit-text-fill-color: transparent !important;
           display: inline-block;
-          filter: drop-shadow(0 2px 16px rgba(16, 185, 129, 0.6));
         }
 
-        /* High-Performance Action Buttons (Electric Cyan & Chrome) */
-        .btn-cyan {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          padding: 12px 28px;
-          border-radius: 9999px;
-          font-family: var(--font-display);
-          font-weight: 800;
-          letter-spacing: 1.2px;
-          text-transform: uppercase;
-          font-size: 11px;
-          background: linear-gradient(135deg, #00f0ff, #38bdf8, #0284c7);
-          color: #030712;
-          border: 0;
-          cursor: pointer;
-          transition: transform 0.25s, box-shadow 0.25s, filter 0.25s;
-          box-shadow: 0 4px 24px rgba(0, 240, 255, 0.35);
-        }
-        .btn-cyan:hover {
-          filter: brightness(1.15);
-          transform: translateY(-2px);
-          box-shadow: 0 8px 30px rgba(0, 240, 255, 0.55);
-        }
-
-        .btn-outline {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          padding: 12px 26px;
-          border-radius: 9999px;
-          font-family: var(--font-display);
-          font-weight: 700;
-          letter-spacing: 1.2px;
-          text-transform: uppercase;
-          font-size: 11px;
-          background: rgba(255, 255, 255, 0.06);
-          color: #f8fafc;
-          border: 1px solid rgba(255, 255, 255, 0.25);
-          backdrop-filter: blur(14px);
-          cursor: pointer;
-          transition: transform 0.25s, background 0.25s, border-color 0.25s, box-shadow 0.25s;
-        }
-        .btn-outline:hover {
-          background: rgba(255, 255, 255, 0.15);
-          border-color: #38bdf8;
-          color: #ffffff;
-          transform: translateY(-2px);
-          box-shadow: 0 4px 20px rgba(56, 189, 248, 0.25);
-        }
-
-        /* Glass Tile Backplates: High contrast against video light */
+        /* Glass Tile Backplates: Clean White Frosted Tiles */
         .glass-tile {
-          background: rgba(6, 11, 23, 0.82);
+          background: rgba(255, 255, 255, 0.94);
           backdrop-filter: blur(20px);
           -webkit-backdrop-filter: blur(20px);
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          border-radius: 20px;
+          border: 1px solid #dde5e4;
+          border-radius: 24px;
           transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
-          box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+          box-shadow: 0 16px 40px rgba(42, 76, 91, 0.08);
         }
+
         .glass-tile:hover {
           transform: translateY(-4px);
-          border-color: rgba(0, 240, 255, 0.45);
-          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(0, 240, 255, 0.15);
+          border-color: rgba(47, 125, 148, 0.35);
+          box-shadow: 0 20px 50px rgba(42, 76, 91, 0.12), 0 0 30px rgba(47, 125, 148, 0.08);
         }
 
-        /* Staggered Reveal Animation */
-        .rv {
-          opacity: 0;
-          transform: translateY(24px);
-          filter: blur(5px);
-          transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        section.on .rv {
-          opacity: 1;
-          transform: translateY(0);
-          filter: blur(0);
-        }
-
-        /* Section Ambient Backing: Guarantees 100% text readability */
+        /* Section Ambient Backing */
         .section-backplate {
-          background: radial-gradient(circle at 50% 50%, rgba(4, 8, 18, 0.92) 0%, rgba(3, 7, 18, 0.75) 65%, transparent 100%);
-          border-radius: 20px;
-          padding: 1.5rem 1rem;
-        }
-        @media(min-width: 640px) {
-          .section-backplate {
-            border-radius: 32px;
-            padding: 2.5rem 1.5rem;
-          }
+          background: rgba(255, 255, 255, 0.94);
+          border: 1px solid #dde5e4;
+          border-radius: 28px;
+          box-shadow: 0 16px 40px rgba(42, 76, 91, 0.08);
         }
 
-        /* Smooth Anchor Scroll Margin */
-        section {
-          scroll-margin-top: 90px;
+        /* ── HERO COMPONENT STYLING ── */
+        .bc-hero {
+          min-height: auto;
+          display: grid;
+          grid-template-columns: minmax(0, 1.15fr) minmax(360px, .85fr);
+          align-items: center;
+          gap: 40px;
+          padding: 30px 44px;
+          border: 1px solid #dde5e4;
+          border-radius: 36px;
+          background: linear-gradient(135deg, rgba(255,255,255,.98) 0%, rgba(245,248,246,.96) 100%);
+          box-shadow: 0 24px 70px rgba(42, 76, 91, .10);
+          overflow: hidden;
+          position: relative;
+        }
+
+        .bc-hero-copy {
+          position: relative;
+          z-index: 3;
+          max-width: 640px;
+        }
+
+        .bc-hero-kicker {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          border: 1px solid #e3e8e6;
+          border-radius: 999px;
+          background: #fff;
+          color: #2f7d94;
+          padding: 8px 14px;
+          font-size: 10px;
+          font-weight: 900;
+          letter-spacing: .14em;
+          text-transform: uppercase;
+          box-shadow: 0 8px 24px rgba(42,76,91,.07);
+        }
+
+        .bc-hero h1 {
+          margin: 18px 0 16px;
+          display: flex;
+          flex-direction: column;
+          font-family: var(--font-display);
+          font-size: clamp(48px, 5.4vw, 76px);
+          line-height: .92;
+          letter-spacing: -.05em;
+          font-weight: 950;
+          color: #18384e;
+        }
+
+        .bc-hero h1 strong {
+          margin-top: 6px;
+          color: #d97862;
+          font-style: normal;
+          font-weight: 950;
+        }
+
+        .bc-hero-copy > p {
+          max-width: 540px;
+          color: #667883;
+          font-size: 15px;
+          line-height: 1.65;
+          margin: 0 0 22px;
+        }
+
+        .bc-primary-button,
+        .bc-secondary-button {
+          min-height: 50px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+          border-radius: 999px;
+          padding: 0 24px;
+          font-family: var(--font-display);
+          font-size: 11px;
+          font-weight: 900;
+          letter-spacing: .08em;
+          text-transform: uppercase;
+          transition: .2s ease;
+        }
+
+        .bc-primary-button {
+          border: 1px solid #d97862;
+          background: #d97862;
+          color: #fff;
+          box-shadow: 0 12px 28px rgba(217,120,98,.22);
+        }
+
+        .bc-primary-button:hover {
+          background: #c96853;
+          transform: translateY(-2px);
+          box-shadow: 0 16px 32px rgba(217,120,98,.30);
+        }
+
+        .bc-secondary-button {
+          border: 1px solid #dce5e4;
+          background: #fff;
+          color: #18384e;
+          box-shadow: 0 4px 16px rgba(42,76,91,.05);
+        }
+
+        .bc-secondary-button:hover {
+          border-color: #81aebd;
+          background: #f7faf9;
+          transform: translateY(-2px);
+          box-shadow: 0 8px 24px rgba(42,76,91,.10);
+        }
+
+        .bc-pathways {
+          margin-top: 20px;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 6px;
+          border-top: 1px solid #edf1ef;
+          padding-top: 14px;
+        }
+
+        .bc-pathways > span {
+          margin-right: 4px;
+          color: #849187;
+          font-size: 9.5px;
+          font-weight: 900;
+          letter-spacing: .12em;
+          text-transform: uppercase;
+        }
+
+        .bc-pathway {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          border: 1px solid #e1e7e5;
+          border-radius: 999px;
+          background: #fff;
+          color: #526976;
+          padding: 5px 10px;
+          font-size: 10px;
+          font-weight: 800;
+          box-shadow: 0 2px 8px rgba(42,76,91,.04);
+        }
+
+        .bc-pathway > span:first-child {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+        }
+
+        .bc-hero-visual {
+          position: relative;
+          min-height: 480px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .bc-hero-visual > img {
+          position: absolute;
+          z-index: 2;
+          right: 20px;
+          bottom: 0;
+          width: 82%;
+          height: 440px;
+          border: 10px solid rgba(255,255,255,.90);
+          border-radius: 240px 240px 32px 32px;
+          object-fit: cover;
+          box-shadow: 0 28px 60px rgba(42,76,91,.16);
+        }
+
+        .bc-hero-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #dce7e7;
+          pointer-events: none;
+        }
+
+        .bc-hero-ring-one {
+          width: 520px;
+          height: 520px;
+          right: -130px;
+          top: -30px;
+          box-shadow: inset 0 0 0 62px rgba(129,174,189,.08);
+        }
+
+        .bc-hero-ring-two {
+          width: 340px;
+          height: 340px;
+          right: 200px;
+          bottom: -120px;
+        }
+
+        .bc-hero-badge {
+          position: absolute;
+          z-index: 4;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          border: 1px solid #e2e8e6;
+          border-radius: 18px;
+          background: rgba(255,255,255,.96);
+          color: #d97862;
+          padding: 12px 16px;
+          box-shadow: 0 16px 35px rgba(42,76,91,.12);
+          backdrop-filter: blur(12px);
+        }
+
+        .bc-hero-badge div {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .bc-hero-badge strong {
+          color: #18384e;
+          font-size: 13px;
+          font-weight: 800;
+        }
+
+        .bc-hero-badge span {
+          margin-top: 2px;
+          color: #849187;
+          font-size: 10px;
+          font-weight: 600;
+        }
+
+        .bc-hero-badge-top { right: -12px; top: 64px; }
+        .bc-hero-badge-bottom { left: 12px; bottom: 42px; }
+
+        /* Ensure photo text inside moving cards stays razor sharp white */
+        .orbital-showcase-container .text-white {
+          color: #ffffff !important;
         }
 
         @media(max-width: 900px) {
-          #hud { display: none; }
+          .bc-hero {
+            min-height: auto;
+            grid-template-columns: 1fr;
+            padding: 40px 24px 28px;
+          }
+          .bc-hero-copy {
+            max-width: 680px;
+          }
+          .bc-hero h1 {
+            font-size: clamp(48px, 13vw, 72px);
+          }
+          .bc-hero-visual {
+            min-height: 400px;
+          }
+          .bc-hero-visual > img {
+            right: 50%;
+            transform: translateX(50%);
+            width: min(390px, 86%);
+            height: 370px;
+          }
+          .bc-hero-badge-top { right: 4%; }
+          .bc-hero-badge-bottom { left: 4%; }
+        }
+
+        @media(max-width: 560px) {
+          .bc-hero { border-radius: 24px; padding: 28px 16px; }
+          .bc-hero h1 { font-size: 46px; }
+          .bc-pathways > span { width: 100%; }
+          .bc-hero-visual { min-height: 330px; }
+          .bc-hero-visual > img { height: 310px; }
+          .bc-hero-badge-top { display: none; }
+          .bc-hero-badge-bottom { left: 0; bottom: 12px; }
         }
       `}</style>
 
-      {/* 1. Cinematic Background Viewport (Scroll-Driven 3D Canvas Scrubber + Ambient Fallback) */}
-      <div id="viewport3D">
-        <canvas ref={canvasRef} id="canvasFrame" />
-        <video
-          ref={videoRef}
-          id="bgVideo"
-          src="/gemini_generated_video_51bd0262.mp4"
-          muted
-          playsInline
-          autoPlay
-          loop
-          preload="auto"
-          style={{ opacity: isCanvasReady ? 0 : 0.85, transition: 'opacity 0.8s ease' }}
-        />
-      </div>
+      {/* Ambient background mesh */}
+      <div className="ambient-mesh" />
 
-      {/* Atmospheric Contrast Overlays: Crystal-clear center, subtle edge framing */}
-      <div className="fx-vig" />
-      <div className="fx-shade" />
-      <div ref={flareRef} id="fl" />
-
-      {/* Hollywood Letterbox Bars */}
-      <div className="bar t" />
-      <div className="bar b" />
-
-      {/* Telemetry HUD (Bottom Left) */}
-      <div id="hud">
-        <span className="dot" />
-        <span ref={hudTextRef}>PROLOGUE · BORN TO WIN</span>
-      </div>
-
-      {/* Top Scroll Progress Line */}
-      <div ref={progressBarRef} id="progressBar" />
-
-      {/* =========================================================================
-          SECTION 1: UNIFIED MASTER STORE HEADER
-          ========================================================================= */}
+      {/* Cinematic Navigation Header */}
       <CinematicHeader />
 
-      {/* Main Narrative Chapters Track */}
-      <main className="relative z-10 pointer-events-none">
-        {/* =====================================================================
-            SECTION 2: HERO
-            ===================================================================== */}
-        <section
-          id="top"
-          data-i="0"
-          className="min-h-screen flex flex-col justify-center items-center text-center px-4 pt-28 pb-16 pointer-events-auto relative on"
-        >
-          <div className="max-w-4xl mx-auto text-center rv section-backplate">
-            {/* Pill Tag */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-400/40 text-cyan-300 text-[11px] font-bold uppercase tracking-widest mb-5 backdrop-blur-md shadow-lg shadow-black/40">
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-              <span>India's First Integrated Athlete Ecosystem</span>
-            </div>
-
-            {/* Massive Heading: Metallic Chrome + Cyan */}
-            <h1 className="heading-hero mb-4">
-              <span className="g-chrome">BORN TO </span>
-              <span className="g-cyan">WIN.</span>
-            </h1>
-
-            {/* Subtitle with High Contrast Guarantee */}
-            <p className="text-base sm:text-xl text-slate-200 max-w-2xl mx-auto leading-relaxed mb-8 drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)] font-medium">
-              The complete sports performance platform. Uniting tournament-grade equipment, verified athlete accommodations, certified recovery clinics, and all-access memberships in one destination.
-            </p>
-
-            {/* Two Primary Action Buttons */}
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link to="/store" className="btn-cyan inline-flex text-xs sm:text-sm px-8 py-3.5">
-                <ShoppingBag className="w-4 h-4 text-slate-950" />
-                <span>Shop Sports Gear</span>
-              </Link>
-
-              <a
-                href="#pathway"
-                onClick={(e) => scrollToSection(e, '#pathway')}
-                className="btn-outline text-xs sm:text-sm px-7 py-3.5"
-              >
-                <span>Explore the Platform</span>
-                <ChevronDown className="w-4 h-4 text-cyan-400" />
-              </a>
-            </div>
-
-            {/* Persona Quick-Jump Chips */}
-            <div className="flex flex-wrap items-center justify-center gap-3 mt-10 pt-6 border-t border-white/10 max-w-md mx-auto">
-              <span className="text-[11px] uppercase tracking-wider text-slate-300 font-semibold mr-1">
-                Explore Pathways:
-              </span>
-              <a
-                href="#student"
-                onClick={(e) => scrollToSection(e, '#student')}
-                className="px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-200 text-xs font-bold hover:bg-sky-500/30 transition-all flex items-center gap-1.5 backdrop-blur-md"
-              >
-                <span className="w-2 h-2 rounded-full bg-sky-400" />
-                <span>Student Athletes</span>
-              </a>
-              <a
-                href="#competitors"
-                onClick={(e) => scrollToSection(e, '#competitors')}
-                className="px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-bold hover:bg-cyan-500/30 transition-all flex items-center gap-1.5 backdrop-blur-md"
-              >
-                <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                <span>Championship Arena</span>
-              </a>
-              <a
-                href="#defense"
-                onClick={(e) => scrollToSection(e, '#defense')}
-                className="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs font-bold hover:bg-emerald-500/30 transition-all flex items-center gap-1.5 backdrop-blur-md"
-              >
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                <span>Armed Forces</span>
-              </a>
-            </div>
-
-            {/* Subtle Scroll Indicator */}
-            <div className="mt-8 flex flex-col items-center gap-1 text-[11px] uppercase tracking-widest text-slate-300 animate-bounce">
-              <span>Scroll to Explore</span>
-              <ChevronDown className="w-4 h-4 text-cyan-400" />
-            </div>
-          </div>
-        </section>
-
-        {/* =====================================================================
-            SECTION 3: NUMBERS STRIP
-            ===================================================================== */}
-        <section className="px-4 py-6 pointer-events-auto relative">
-          <div className="max-w-6xl mx-auto glass-tile p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6 text-left shadow-xl border-cyan-500/20">
-            <div className="flex items-center gap-3">
-              <ShieldCheck className="w-5 h-5 text-cyan-400 shrink-0" />
-              <div className="text-left">
-                <div className="font-syne font-bold text-sm text-white">Tournament Match Gear</div>
-                <div className="text-[10px] text-slate-400 uppercase tracking-wider">100% Coach-Approved Quality</div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <Truck className="w-5 h-5 text-cyan-400 shrink-0" />
-              <div className="text-left">
-                <div className="font-syne font-bold text-sm text-white">Free Standard Shipping</div>
-                <div className="text-[10px] text-slate-400 uppercase tracking-wider">On Orders Above ₹500</div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <Building2 className="w-5 h-5 text-cyan-400 shrink-0" />
-              <div className="text-left">
-                <div className="font-syne font-bold text-sm text-white">Verified Athlete Hostels</div>
-                <div className="text-[10px] text-slate-400 uppercase tracking-wider">Near Major Stadiums &amp; SAI Hubs</div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <Activity className="w-5 h-5 text-cyan-400 shrink-0" />
-              <div className="text-left">
-                <div className="font-syne font-bold text-sm text-white">Sports Physio Clinics</div>
-                <div className="text-[10px] text-slate-400 uppercase tracking-wider">Certified Injury Rehabilitation</div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <CreditCard className="w-5 h-5 text-cyan-400 shrink-0" />
-              <div className="text-left">
-                <div className="font-syne font-bold text-sm text-white">₹100 Athlete Pass</div>
-                <div className="text-[10px] text-slate-400 uppercase tracking-wider">11 Months Nationwide Access</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* =====================================================================
-            SECTION 4: THE ATHLETE PATHWAY
-            ===================================================================== */}
-        <section
-          id="pathway"
-          data-i="1"
-          className="min-h-[85vh] flex flex-col justify-center items-center text-center px-4 py-20 pointer-events-auto relative"
-        >
-          <span id="safar" className="absolute -top-24 pointer-events-none" />
-
-          <div className="max-w-5xl mx-auto w-full rv section-backplate">
-            <span className="k-tag text-cyan-400 mx-auto">
-              <Compass className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Structured Athlete Progression</span>
-            </span>
-
-            <h2 className="heading-section mb-3">
-              EVERY CHAMPION'S JOURNEY <span className="g-cyan">STARTS WITH PURPOSE.</span>
-            </h2>
-
-            <p className="text-slate-200 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-12 drop-shadow-md">
-              From a student discovering passion on school grounds, to an elite competitor commanding the arena, to defense personnel maintaining peak tactical readiness — BIGCHAMP provides dedicated athletic infrastructure at every milestone.
-            </p>
-
-            {/* Connected Journey Stepper */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
-              {/* Step 1 */}
-              <a
-                href="#student"
-                onClick={(e) => scrollToSection(e, '#student')}
-                className="glass-tile p-6 text-left group border-sky-500/30 hover:border-sky-400"
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-sky-400">
-                    Stage 01
-                  </span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8]" />
-                </div>
-                <h3 className="font-syne font-bold text-xl text-white mb-2 group-hover:text-sky-300 transition-colors">
-                  Student &amp; Academy
-                </h3>
-                <p className="text-xs text-slate-300 leading-relaxed mb-4">
-                  Grassroots development, selection trial subsidies, and verified budget dormitory accommodations.
-                </p>
-                <span className="text-xs font-bold text-sky-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  Explore Student Pathway &rarr;
-                </span>
-              </a>
-
-              {/* Step 2 */}
-              <a
-                href="#competitors"
-                onClick={(e) => scrollToSection(e, '#competitors')}
-                className="glass-tile p-6 text-left group border-cyan-500/30 hover:border-cyan-400"
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-cyan-400">
-                    Stage 02
-                  </span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#00f0ff]" />
-                </div>
-                <h3 className="font-syne font-bold text-xl text-white mb-2 group-hover:text-cyan-300 transition-colors">
-                  Arena &amp; Tournament
-                </h3>
-                <p className="text-xs text-slate-300 leading-relaxed mb-4">
-                  Professional match-certified equipment, high-traction footwear, and sports injury recovery clinics.
-                </p>
-                <span className="text-xs font-bold text-cyan-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  Explore Championship Gear &rarr;
-                </span>
-              </a>
-
-              {/* Step 3 */}
-              <a
-                href="#defense"
-                onClick={(e) => scrollToSection(e, '#defense')}
-                className="glass-tile p-6 text-left group border-emerald-500/30 hover:border-emerald-400"
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-400">
-                    Stage 03
-                  </span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#10b981]" />
-                </div>
-                <h3 className="font-syne font-bold text-xl text-white mb-2 group-hover:text-emerald-300 transition-colors">
-                  Armed Forces &amp; Defense
-                </h3>
-                <p className="text-xs text-slate-300 leading-relaxed mb-4">
-                  Tactical endurance gear, transit accommodations for duty transfers, and an exclusive 10% defense privilege.
-                </p>
-                <span className="text-xs font-bold text-emerald-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  Explore Defense Privileges &rarr;
-                </span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* =====================================================================
-            SECTION 5: ACT 1 - STUDENT
-            ===================================================================== */}
-        <section
-          id="student"
-          data-i="2"
-          className="min-h-screen flex flex-col justify-center px-4 py-20 pointer-events-auto relative"
-        >
-          <div className="max-w-6xl mx-auto w-full rv section-backplate">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              {/* Left Column: Story & Benefits */}
-              <div className="lg:col-span-7">
-                <span className="k-tag text-sky-400">
-                  <span className="w-2 h-2 rounded-full bg-sky-400" />
-                  <span>Phase I · Grassroots &amp; Aspiration</span>
-                </span>
-
-                <h2 className="heading-section mb-3">
-                  STUDENT ATHLETES.<br />
-                  <span className="g-cyan">TOMORROW'S CHAMPIONS.</span>
-                </h2>
-
-                <p className="text-slate-200 text-sm sm:text-base leading-relaxed mb-6 drop-shadow-md">
-                  High ambitions should never be compromised by financial barriers. BIGCHAMP equips emerging student athletes with tournament-grade equipment, selection trial subsidies, and safe hostel accommodations without excessive costs.
-                </p>
-
-                {/* Big Highlight: Screen's biggest number */}
-                <div className="p-4 sm:p-5 rounded-2xl glass-tile border-cyan-500/40 flex items-baseline gap-4 mb-6">
-                  <span className="font-syne font-black text-5xl sm:text-6xl text-cyan-300 leading-none drop-shadow-[0_2px_15px_rgba(0,240,255,0.5)]">
-                    ₹100
-                  </span>
-                  <div>
-                    <div className="font-syne font-bold text-white text-base">Digital Athlete Pass</div>
-                    <div className="text-xs text-slate-300">11 Months Nationwide Validity + Instant ₹100 Wallet Credit</div>
-                  </div>
-                </div>
-
-                {/* 3 Benefits with Icons */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
-                  <div className="p-3.5 rounded-xl glass-tile border-white/10">
-                    <Trophy className="w-4 h-4 text-sky-400 mb-2" />
-                    <div className="font-bold text-xs text-white mb-0.5">Trial &amp; Selection Subsidies</div>
-                    <div className="text-[11px] text-slate-300">Direct concessions for stadium, state, and SAI trials</div>
-                  </div>
-                  <div className="p-3.5 rounded-xl glass-tile border-white/10">
-                    <Building2 className="w-4 h-4 text-sky-400 mb-2" />
-                    <div className="font-bold text-xs text-white mb-0.5">Budget Dormitory Stays</div>
-                    <div className="text-[11px] text-slate-300">Safe, verified beds near premier sports hubs</div>
-                  </div>
-                  <div className="p-3.5 rounded-xl glass-tile border-white/10">
-                    <CreditCard className="w-4 h-4 text-sky-400 mb-2" />
-                    <div className="font-bold text-xs text-white mb-0.5">100% Wallet Credit</div>
-                    <div className="text-[11px] text-slate-300">₹100 fee returned instantly for sports gear savings</div>
-                  </div>
-                </div>
-
-                {/* CTA Button */}
-                <div className="flex flex-wrap items-center gap-4">
-                  <Link to="/membership" className="btn-cyan inline-flex">
-                    <CreditCard className="w-3.5 h-3.5 text-slate-950" />
-                    <span>Claim ₹100 Athlete Pass</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-950" />
-                  </Link>
-                  <Link to="/dormitory" className="btn-outline">
-                    <Building2 className="w-3.5 h-3.5 text-sky-400" />
-                    <span>View Accommodations</span>
-                  </Link>
-                </div>
+      {/* Main Content Flow */}
+      <main className="relative z-10 pt-20 sm:pt-24 space-y-16 lg:space-y-24">
+        {/* ==================================================================== */}
+        {/* HERO SECTION: Editorial Master Piece with Arched Visual              */}
+        {/* ==================================================================== */}
+        <section id="top" className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 pt-2 sm:pt-4">
+          <div className="bc-hero">
+            {/* Left Hero Content */}
+            <div className="bc-hero-copy">
+              <div className="bc-hero-kicker">
+                <Sparkles className="w-3.5 h-3.5 text-[#d97862]" />
+                <span>India's Integrated Sports, Defense &amp; Student Ecosystem</span>
               </div>
 
-              {/* Right Column: Visual Pass Mockup Card */}
-              <div className="lg:col-span-5 flex justify-center">
-                <div className="w-full max-w-sm rounded-3xl p-7 bg-gradient-to-br from-slate-950/95 via-[#061224]/90 to-slate-950/95 border border-cyan-500/40 shadow-2xl relative overflow-hidden group">
-                  <div className="absolute top-0 right-0 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+              <h1>
+                <span className="whitespace-nowrap">BORN TO</span>
+                <strong>WIN.</strong>
+              </h1>
 
-                  {/* Pass Header */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="flex items-center gap-2">
-                      <img src="/assets/logo_emblem.png" alt="Bigchamp" className="h-7 w-auto" />
-                      <span className="font-syne font-black italic text-sm text-white tracking-wider">BIGCHAMP</span>
-                    </div>
-                    <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-[10px] font-bold uppercase tracking-wider">
-                      Student Pass
-                    </span>
-                  </div>
-
-                  {/* Pass Chip & Hologram graphic */}
-                  <div className="flex items-center justify-between mb-8">
-                    <div className="w-12 h-9 rounded-md bg-gradient-to-r from-slate-200 via-slate-100 to-slate-300 shadow-md flex items-center justify-center border border-white/40">
-                      <div className="w-9 h-6 border border-slate-400/50 rounded-sm grid grid-cols-2 gap-0.5 opacity-80" />
-                    </div>
-                    <div className="text-right">
-                      <div className="text-[10px] font-mono uppercase text-slate-400 tracking-widest">Valid Thru</div>
-                      <div className="font-mono text-xs text-cyan-300 font-bold">11 MONTHS</div>
-                    </div>
-                  </div>
-
-                  {/* QR Graphic & Price */}
-                  <div className="flex items-center justify-between pt-4 border-t border-white/10">
-                    <div>
-                      <div className="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Official Price</div>
-                      <div className="font-syne font-black text-2xl text-cyan-300">₹100</div>
-                    </div>
-                    <div className="w-14 h-14 bg-white/10 rounded-xl border border-white/20 p-1 flex items-center justify-center">
-                      <div className="w-full h-full bg-slate-950 rounded-lg flex items-center justify-center text-cyan-400 font-mono text-[9px] font-black text-center leading-tight">
-                        QR PASS
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-[11px] text-slate-300">
-                    <span>Includes ₹100 Cashback</span>
-                    <span className="text-emerald-400 font-bold">● Active Digital ID</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* =====================================================================
-            SECTION 6: ACT 2 - MATCH PERFORMANCE
-            ===================================================================== */}
-        <section
-          id="competitors"
-          data-i="3"
-          className="min-h-screen flex flex-col justify-center px-4 py-20 pointer-events-auto relative"
-        >
-          <span id="khiladi" className="absolute -top-24 pointer-events-none" />
-
-          <div className="max-w-6xl mx-auto w-full rv section-backplate">
-            {/* Header */}
-            <div className="max-w-2xl mb-8">
-              <span className="k-tag text-cyan-400">
-                <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                <span>Phase II · The Competitive Arena</span>
-              </span>
-
-              <h2 className="heading-section mb-2">
-                MATCH PLAY.<br />
-                <span className="g-chrome">ZERO COMPROMISE.</span>
-              </h2>
-
-              <p className="text-slate-200 text-sm sm:text-base leading-relaxed drop-shadow-md">
-                When stepping into the competitive arena, your equipment must deliver uncompromising precision. Tournament-certified cricket willow, match balls, and performance apparel tested by top coaches.
+              <p>
+                Empowering the guardians of our defense forces, championship athletes (age 10–25),
+                and ambitious student achievers (IAS, IPS, Doctors) with tournament equipment,
+                verified athlete dormitories, sports clinics, and all-access memberships.
               </p>
-            </div>
 
-            {/* Badges Strip */}
-            <div className="flex flex-wrap gap-2.5 mb-8">
-              <span className="px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 text-xs font-bold flex items-center gap-1.5 backdrop-blur-md">
-                <Award className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Match-Grade Certified</span>
-              </span>
-              <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-slate-200 text-xs font-bold flex items-center gap-1.5 backdrop-blur-md">
-                <Activity className="w-3.5 h-3.5 text-purple-400" />
-                <span>Sports Physio Approved</span>
-              </span>
-              <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-slate-200 text-xs font-bold flex items-center gap-1.5 backdrop-blur-md">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                <span>7-Day Hassle-Free Exchange</span>
-              </span>
-            </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link to="/store" className="bc-primary-button">
+                  <ShoppingBag className="w-4 h-4" />
+                  <span>Shop Sports Gear</span>
+                </Link>
 
-            {/* Product Showcase Cards Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-8">
-              {showcaseProducts.map((p) => (
-                <div
-                  key={p.id}
-                  className="glass-tile p-3 sm:p-4 flex flex-col justify-between group border-white/10 hover:border-cyan-400/40"
-                >
-                  <div>
-                    {/* Image Box */}
-                    <div className="w-full h-28 sm:h-44 rounded-xl overflow-hidden bg-slate-900/70 mb-2.5 sm:mb-3.5 relative flex items-center justify-center p-1.5 sm:p-2 border border-white/5">
-                      <img
-                        src={p.image}
-                        alt={p.title}
-                        className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
-                        onError={(e) => {
-                          e.currentTarget.src = '/assets/logo_clean.png';
-                        }}
-                      />
-                      <span className="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 px-1.5 sm:px-2 py-0.5 rounded-md bg-cyan-400 text-slate-950 font-black text-[8px] sm:text-[9px] uppercase tracking-wider">
-                        {p.badge}
-                      </span>
-                    </div>
-
-                    <h4 className="font-syne font-bold text-xs sm:text-sm text-white mb-1 group-hover:text-cyan-400 transition-colors line-clamp-1">
-                      {p.title}
-                    </h4>
-                    <p className="text-[10px] sm:text-[11px] text-slate-300 line-clamp-1 mb-2 sm:mb-3">
-                      {p.subtitle}
-                    </p>
-                  </div>
-
-                  <div className="pt-2 sm:pt-3 border-t border-white/10 flex items-center justify-between">
-                    <div>
-                      <span className="font-syne font-bold text-cyan-300 text-sm sm:text-base">{p.price}</span>
-                      <span className="text-[9px] sm:text-[10px] text-slate-400 line-through ml-1 sm:ml-1.5">{p.mrp}</span>
-                    </div>
-                    <Link
-                      to={p.link}
-                      className="p-1 sm:p-1.5 rounded-full bg-cyan-500/15 text-cyan-400 hover:bg-cyan-400 hover:text-slate-950 transition-colors"
-                      title="View Product"
-                    >
-                      <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4">
-              <Link to="/store" className="btn-cyan inline-flex">
-                <ShoppingBag className="w-3.5 h-3.5 text-slate-950" />
-                <span>Explore Sports Gear</span>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-950" />
-              </Link>
-              <Link to="/physio" className="btn-outline">
-                <Activity className="w-3.5 h-3.5 text-purple-400" />
-                <span>Book Sports Physio</span>
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* =====================================================================
-            SECTION 7: ACT 3 - ARMED FORCES HONOR
-            ===================================================================== */}
-        <section
-          id="defense"
-          data-i="4"
-          className="min-h-screen flex flex-col justify-center items-center px-4 py-20 pointer-events-auto relative"
-        >
-          <span id="jawan" className="absolute -top-24 pointer-events-none" />
-
-          <div className="max-w-4xl mx-auto w-full text-center rv section-backplate">
-            <span className="k-tag text-emerald-400 mx-auto">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span>Phase III · Armed Forces Honor</span>
-            </span>
-
-            <h2 className="heading-section mb-3">
-              ARMED FORCES.<br />
-              <span className="g-defense">UNYIELDING VALOR.</span>
-            </h2>
-
-            <p className="text-slate-200 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-8 drop-shadow-md">
-              A dedicated salute to the guardians of our nation. Exclusive privileges on tactical training equipment, clean transit stays during duty transfers, and priority athletic support.
-            </p>
-
-            {/* Highlight: 10% Extra Defense Privilege */}
-            <div className="max-w-xl mx-auto p-5 rounded-2xl glass-tile border-emerald-500/40 mb-8 shadow-xl">
-              <div className="flex items-center justify-center gap-2 mb-1">
-                <Award className="w-5 h-5 text-emerald-400" />
-                <span className="font-syne font-black text-2xl sm:text-3xl text-emerald-300">
-                  10% Exclusive Defense Privilege
-                </span>
-              </div>
-              <p className="text-xs text-slate-200 max-w-md mx-auto">
-                Applied automatically across all tactical endurance gear, verified transit dormitory stays, and family sports wellness orders.
-              </p>
-            </div>
-
-            {/* 3 Benefits Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-left">
-              <div className="p-4 rounded-xl glass-tile border-emerald-500/20">
-                <ShieldCheck className="w-5 h-5 text-emerald-400 mb-2" />
-                <h4 className="font-syne font-bold text-sm text-white mb-1">Tactical Training Gear</h4>
-                <p className="text-xs text-slate-300">
-                  High-durability endurance footwear, weighted vests, tactical hydration packs, and heavy-duty grip gear.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl glass-tile border-emerald-500/20">
-                <Building2 className="w-5 h-5 text-emerald-400 mb-2" />
-                <h4 className="font-syne font-bold text-sm text-white mb-1">Transit Dormitory Stays</h4>
-                <p className="text-xs text-slate-300">
-                  Secure, verified dormitory accommodations located near key transit junctions and defense bases during transfers.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl glass-tile border-emerald-500/20">
-                <Phone className="w-5 h-5 text-emerald-400 mb-2" />
-                <h4 className="font-syne font-bold text-sm text-white mb-1">24x7 Priority Support</h4>
-                <p className="text-xs text-slate-300">
-                  Dedicated customer priority assistance line for armed forces personnel, veterans, and military academy recruits.
-                </p>
-              </div>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link to="/store" className="btn-cyan inline-flex">
-                <ShieldCheck className="w-3.5 h-3.5 text-slate-950" />
-                <span>Shop Defense Gear</span>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-950" />
-              </Link>
-              <Link to="/dormitory" className="btn-outline">
-                <Building2 className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Transit Hostels</span>
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* =====================================================================
-            SECTION 8: ECOSYSTEM (BENTO GRID)
-            ===================================================================== */}
-        <section
-          id="ecosystem"
-          data-i="5"
-          className="min-h-screen flex flex-col justify-center px-4 py-20 pointer-events-auto relative"
-        >
-          <div className="max-w-6xl mx-auto w-full rv section-backplate">
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <span className="k-tag text-cyan-400">
-                <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Comprehensive Athletic Architecture</span>
-              </span>
-
-              <h2 className="heading-section mb-2">
-                THE BIGCHAMP <span className="g-cyan">ECOSYSTEM</span>
-              </h2>
-
-              <p className="text-slate-200 text-sm sm:text-base leading-relaxed drop-shadow-md">
-                Everything an athlete requires to train, compete, recover, and travel — unified under one trusted roof.
-              </p>
-            </div>
-
-            {/* Bento Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {/* Pillar 1: Large Featured Card */}
-              <div className="glass-tile lg:col-span-2 p-6 sm:p-7 flex flex-col justify-between group border-cyan-500/25">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                      🛒
-                    </div>
-                    <span className="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-[10px] font-bold uppercase tracking-wider">
-                      Flagship Store
-                    </span>
-                  </div>
-                  <h3 className="font-syne font-bold text-xl sm:text-2xl text-white mb-2 tracking-tight">
-                    Sports Gear &amp; Equipment
-                  </h3>
-                  <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6">
-                    Handcrafted English Willow cricket bats, FIFA-grade footballs, athletic sprint spikes, badminton rackets, and high-compression wear. 100% authentic, directly from certified manufacturers with Free Shipping above ₹500.
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                  <span className="text-xs text-slate-400">7-Day Hassle-Free Exchange</span>
-                  <Link
-                    to="/store"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-400 hover:text-white uppercase tracking-wider group-hover:translate-x-1 transition-transform"
-                  >
-                    <span>Explore Store &rarr;</span>
-                  </Link>
-                </div>
-              </div>
-
-              {/* Pillar 2: Athlete Dormitories */}
-              <div className="glass-tile p-6 flex flex-col justify-between group border-sky-500/25">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                      🏨
-                    </div>
-                    <span className="px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 text-[10px] font-bold uppercase tracking-wider">
-                      Accommodations
-                    </span>
-                  </div>
-                  <h3 className="font-syne font-bold text-lg sm:text-xl text-white mb-2 tracking-tight">
-                    Athlete Accommodations
-                  </h3>
-                  <p className="text-slate-300 text-xs leading-relaxed mb-6">
-                    Affordable, secure hostel stays located within minutes of major sports complexes, stadiums, and SAI selection trials across India.
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                  <span className="text-xs text-slate-400">Near Selection Arenas</span>
-                  <Link
-                    to="/dormitory"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-400 hover:text-white uppercase tracking-wider group-hover:translate-x-1 transition-transform"
-                  >
-                    <span>View Hostels &rarr;</span>
-                  </Link>
-                </div>
-              </div>
-
-              {/* Pillar 3: Sports Physio Clinics */}
-              <div className="glass-tile p-6 flex flex-col justify-between group border-purple-500/25">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                      💪
-                    </div>
-                    <span className="px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 text-[10px] font-bold uppercase tracking-wider">
-                      Recovery
-                    </span>
-                  </div>
-                  <h3 className="font-syne font-bold text-lg sm:text-xl text-white mb-2 tracking-tight">
-                    Sports Physio Clinics
-                  </h3>
-                  <p className="text-slate-300 text-xs leading-relaxed mb-6">
-                    Post-match recovery sessions, biomechanical posture assessments, and injury prevention programs with certified sports specialists.
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                  <span className="text-xs text-slate-400">Certified Specialists</span>
-                  <Link
-                    to="/physio"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-purple-400 hover:text-white uppercase tracking-wider group-hover:translate-x-1 transition-transform"
-                  >
-                    <span>Book Physio &rarr;</span>
-                  </Link>
-                </div>
-              </div>
-
-              {/* Pillar 4: Cookey Nutrition */}
-              <div className="glass-tile p-6 flex flex-col justify-between group border-emerald-500/25">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                      🍪
-                    </div>
-                    <span className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
-                      Nutrition
-                    </span>
-                  </div>
-                  <h3 className="font-syne font-bold text-lg sm:text-xl text-white mb-2 tracking-tight">
-                    Cookey Sports Nutrition
-                  </h3>
-                  <p className="text-slate-300 text-xs leading-relaxed mb-6">
-                    Coach-approved high-protein athlete diets, custom macronutrient tracking, and weekly gear draws for sports kits and equipment.
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                  <span className="text-xs text-slate-400">Diet &amp; Gear Drops</span>
-                  <Link
-                    to="/cookey"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:text-white uppercase tracking-wider group-hover:translate-x-1 transition-transform"
-                  >
-                    <span>Explore Cookey &rarr;</span>
-                  </Link>
-                </div>
-              </div>
-
-              {/* Pillar 5: VIP Membership Pass */}
-              <div className="glass-tile p-6 md:col-span-2 lg:col-span-1 flex flex-col justify-between group border-cyan-500/35 bg-gradient-to-br from-cyan-950/40 via-slate-900/80 to-slate-950/90">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                      🎖️
-                    </div>
-                    <span className="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-[10px] font-bold uppercase tracking-wider">
-                      All-Access
-                    </span>
-                  </div>
-                  <h3 className="font-syne font-bold text-lg sm:text-xl text-white mb-2 tracking-tight">
-                    VIP Membership Pass (₹100)
-                  </h3>
-                  <p className="text-slate-300 text-xs leading-relaxed mb-6">
-                    Single digital identity pass unlocking 11 months validity, instant joining wallet cashback, 15% store discounts, and dormitory privileges.
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                  <span className="text-xs text-cyan-300 font-bold">₹100 / 11 Months</span>
-                  <Link
-                    to="/membership"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-400 hover:text-white uppercase tracking-wider group-hover:translate-x-1 transition-transform"
-                  >
-                    <span>Get Pass &rarr;</span>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* =====================================================================
-            SECTION 9: MEMBERSHIP SPOTLIGHT
-            ===================================================================== */}
-        <section
-          id="membership"
-          data-i="6"
-          className="min-h-screen flex flex-col justify-center px-4 py-20 pointer-events-auto relative"
-        >
-          <div className="max-w-5xl mx-auto w-full rv section-backplate">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              {/* Left Column: 3 Steps & Benefits */}
-              <div className="lg:col-span-7">
-                <span className="k-tag text-cyan-400">
-                  <Star className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>The All-Access Key</span>
-                </span>
-
-                <h2 className="heading-section mb-3">
-                  BIGCHAMP VIP <span className="g-cyan">ATHLETE PASS</span>
-                </h2>
-
-                <p className="text-slate-200 text-sm leading-relaxed mb-6 drop-shadow-md">
-                  A comprehensive ₹100 annual membership unlocking privileged rates across the entire BIGCHAMP sports network for 11 full months.
-                </p>
-
-                {/* 3 Simple Steps */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-                  <div className="p-3.5 rounded-xl glass-tile border-white/10">
-                    <div className="font-mono text-cyan-400 font-bold text-xs mb-1">01. ENTER MOBILE</div>
-                    <div className="text-[11px] text-slate-300">10-second instant sign-up</div>
-                  </div>
-                  <div className="p-3.5 rounded-xl glass-tile border-white/10">
-                    <div className="font-mono text-cyan-400 font-bold text-xs mb-1">02. RECEIVE PASS</div>
-                    <div className="text-[11px] text-slate-300">Instant dynamic QR card</div>
-                  </div>
-                  <div className="p-3.5 rounded-xl glass-tile border-white/10">
-                    <div className="font-mono text-cyan-400 font-bold text-xs mb-1">03. ENJOY PRIVILEGES</div>
-                    <div className="text-[11px] text-slate-300">Store, dorms &amp; physio</div>
-                  </div>
-                </div>
-
-                {/* Benefits Checklist */}
-                <ul className="space-y-2.5 mb-8 text-xs sm:text-sm text-slate-200">
-                  <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-cyan-400 shrink-0" />
-                    <span>Extra 15% storewide discount on all sports equipment and apparel</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-cyan-400 shrink-0" />
-                    <span>Up to 20% savings on verified athlete dormitory reservations</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-cyan-400 shrink-0" />
-                    <span>Instant ₹100 wallet cashback credited directly upon activation</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-cyan-400 shrink-0" />
-                    <span>Priority access to limited edition equipment drops and athlete draws</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-cyan-400 shrink-0" />
-                    <span>Free nationwide standard delivery on all orders above ₹500</span>
-                  </li>
-                </ul>
-
-                <Link to="/membership" className="btn-cyan inline-flex text-xs sm:text-sm py-3 px-8">
-                  <CreditCard className="w-4 h-4 text-slate-950" />
-                  <span>Get VIP Pass Now (₹100)</span>
-                  <ArrowRight className="w-4 h-4 text-slate-950" />
+                <Link to="/membership" className="bc-secondary-button">
+                  <Award className="w-4 h-4 text-[#d97862]" />
+                  <span>Join ₹100 VIP Card</span>
                 </Link>
               </div>
 
-              {/* Right Column: Glowing VIP Card Spotlight */}
+              <div className="bc-pathways">
+                <span>Explore Pathways:</span>
+                <a href="#defense" className="bc-pathway hover:border-emerald-300 transition-colors">
+                  <span className="bg-emerald-500" />
+                  <span>Armed Forces &amp; Cadets</span>
+                </a>
+                <a href="#competitors" className="bc-pathway hover:border-[#2f7d94] transition-colors">
+                  <span className="bg-[#2f7d94]" />
+                  <span>Championship Arena (10-25)</span>
+                </a>
+                <a href="#student" className="bc-pathway hover:border-amber-400 transition-colors">
+                  <span className="bg-amber-500" />
+                  <span>Academic Achievers</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Right Hero Visual with Arched Photo and Orbiting Badges */}
+            <div className="bc-hero-visual">
+              <div className="bc-hero-ring bc-hero-ring-one" />
+              <div className="bc-hero-ring bc-hero-ring-two" />
+
+              <img
+                src="/assets/banners/banner_fitness.jpg"
+                alt="Elite Indian Athlete Training"
+                onError={(e) => {
+                  e.currentTarget.src = '/assets/landing/athlete_25yo_fitness.jpg';
+                }}
+              />
+
+              <div className="bc-hero-badge bc-hero-badge-top">
+                <Trophy className="w-5 h-5 text-[#2f7d94]" />
+                <div>
+                  <strong>Match Ready</strong>
+                  <span>Top-Tier Willow &amp; Turf Spikes</span>
+                </div>
+              </div>
+
+              <div className="bc-hero-badge bc-hero-badge-bottom">
+                <Award className="w-5 h-5 text-[#d97862]" />
+                <div>
+                  <strong>₹100 VIP Pass</strong>
+                  <span>Flat 10% Extra Cashback</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================== */}
+        {/* TRUST PILLARS STRIP                                                  */}
+        {/* ==================================================================== */}
+        <section className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+            <div className="glass-tile p-5 flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-5 h-5 text-[#2f7d94]" />
+              </div>
+              <div className="text-left">
+                <div className="font-syne font-bold text-xs sm:text-sm text-[#18384e]">Match-Grade Certified</div>
+                <div className="text-[11px] text-[#667883]">Tested By Professional Coaches</div>
+              </div>
+            </div>
+
+            <div className="glass-tile p-5 flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center shrink-0">
+                <Activity className="w-5 h-5 text-emerald-600" />
+              </div>
+              <div className="text-left">
+                <div className="font-syne font-bold text-xs sm:text-sm text-[#18384e]">Sports Physio Approved</div>
+                <div className="text-[11px] text-[#667883]">Doctor-Led Recovery Care</div>
+              </div>
+            </div>
+
+            <div className="glass-tile p-5 flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center shrink-0">
+                <Building2 className="w-5 h-5 text-amber-600" />
+              </div>
+              <div className="text-left">
+                <div className="font-syne font-bold text-xs sm:text-sm text-[#18384e]">Verified Athlete Hostels</div>
+                <div className="text-[11px] text-[#667883]">Near Major Stadiums &amp; SAI Hubs</div>
+              </div>
+            </div>
+
+            <div className="glass-tile p-5 flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center shrink-0">
+                <Truck className="w-5 h-5 text-[#d97862]" />
+              </div>
+              <div className="text-left">
+                <div className="font-syne font-bold text-xs sm:text-sm text-[#18384e]">Free Express Delivery</div>
+                <div className="text-[11px] text-[#667883]">On Orders Above ₹500</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================== */}
+        {/* LAYER 1: ARMED FORCES & DEFENSE CADETS                               */}
+        {/* Content on LEFT, Moving Box on RIGHT                                  */}
+        {/* ==================================================================== */}
+        <section id="defense" className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Content */}
+            <div className="lg:col-span-6 flex flex-col justify-center space-y-4 lg:space-y-5 text-left">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold uppercase tracking-widest">
+                  <Shield className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Layer 01 · Armed Forces &amp; Defense Cadets</span>
+                </div>
+              </div>
+
+              <h2 className="heading-section !text-2xl sm:!text-3xl lg:!text-4xl !leading-tight">
+                DEFENDING INDIA.<br />
+                <span className="g-defense">SERVING THE BRAVE.</span>
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#667883] leading-relaxed">
+                Specialized military endurance gear, heavy-duty tactical training boots, weighted fitness vests,
+                and physical conditioning apparatus. Dedicated support for the Indian Army, Indian Air Force,
+                Indian Navy, Agniveer women cadets, and NDA academy aspirants.
+              </p>
+
+              {/* Special Defense Privilege Card */}
+              <div className="glass-tile p-4 sm:p-5 border-l-4 border-l-emerald-600 rounded-2xl">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="font-syne font-bold text-sm text-[#18384e]">
+                    Armed Forces Privilege Benefit
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-mono font-bold">
+                    CODE: JAWAN
+                  </span>
+                </div>
+                <p className="text-xs text-[#667883] leading-relaxed mb-3">
+                  Flat 15% discount on all tactical endurance kits + subsidized dormitory stays near major regimental centers and SSB trial hubs across India.
+                </p>
+                <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-emerald-800">
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    Tri-Services Verified
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    Agniveer Academy Grants
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    Priority Transit Stays
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                <Link
+                  to="/store?category=defense"
+                  className="bc-primary-button !bg-emerald-600 hover:!bg-emerald-700 !border-emerald-600"
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>Shop Defense Gear</span>
+                </Link>
+                <Link
+                  to="/dormitory?type=defense"
+                  className="bc-secondary-button hover:!border-emerald-400"
+                >
+                  <Building2 className="w-4 h-4 text-emerald-600" />
+                  <span>Regimental Stays</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Moving Showcase Box */}
+            <div className="lg:col-span-6 w-full">
+              <OrbitalFlowShowcase
+                theme="defense"
+                badge="ARMED FORCES &amp; CADETS"
+                images={DEFENSE_FLOW_IMAGES}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================== */}
+        {/* LAYER 2: ATHLETES (AGE 10 TO 25 YEARS)                               */}
+        {/* Moving Box on LEFT, Content on RIGHT                                  */}
+        {/* ==================================================================== */}
+        <section id="competitors" className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Moving Showcase Box */}
+            <div className="lg:col-span-6 w-full order-2 lg:order-1">
+              <OrbitalFlowShowcase
+                theme="athlete"
+                badge="ATHLETES (10 TO 25 YEARS)"
+                images={ATHLETE_FLOW_IMAGES}
+              />
+            </div>
+
+            {/* Right Content */}
+            <div className="lg:col-span-6 flex flex-col justify-center space-y-4 lg:space-y-5 text-left order-1 lg:order-2">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200 text-[10px] font-bold uppercase tracking-widest">
+                  <Trophy className="w-3.5 h-3.5 text-[#2f7d94]" />
+                  <span>Layer 02 · Athlete Age-Continuum (10 - 25 Years)</span>
+                </div>
+              </div>
+
+              <h2 className="heading-section !text-2xl sm:!text-3xl lg:!text-4xl !leading-tight">
+                FROM GRASSROOTS DREAMS<br />
+                <span className="g-cyan">TO PODIUM GLORY.</span>
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#667883] leading-relaxed">
+                Nurturing Indian sporting talent at every defining milestone — from 10-year-old grassroots
+                champions discovering their first drive, to 25-year-old international tournament competitors.
+                Certified willow bats, FIFA-spec footballs, track sprint spikes, and precision sports physio.
+              </p>
+
+              {/* Special Athlete Privilege Card */}
+              <div className="glass-tile p-4 sm:p-5 border-l-4 border-l-sky-500 rounded-2xl">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="font-syne font-bold text-sm text-[#18384e]">
+                    Athlete Performance &amp; Physio Grants
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-mono font-bold">
+                    CODE: CHAMPION
+                  </span>
+                </div>
+                <p className="text-xs text-[#667883] leading-relaxed mb-3">
+                  Direct factory access on match-ready athletic kits + certified sports physiotherapist injury consults + athlete dormitory booking near state stadiums.
+                </p>
+                <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-sky-800">
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-sky-600" />
+                    Tournament Willow &amp; Spikes
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-sky-600" />
+                    Certified Sports Physio
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-sky-600" />
+                    Stadium Transit Stays
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                <Link to="/store" className="bc-primary-button !bg-[#18384e] hover:!bg-[#254d68] !border-[#18384e]">
+                  <ShoppingBag className="w-4 h-4 text-amber-300" />
+                  <span>Explore Sports Gear</span>
+                </Link>
+                <Link to="/physio" className="bc-secondary-button hover:!border-sky-400">
+                  <Activity className="w-4 h-4 text-[#2f7d94]" />
+                  <span>Book Sports Physio</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================== */}
+        {/* LAYER 3: STUDENTS & FUTURE LEADERS (SCHOOL TO IAS & DOCTOR)          */}
+        {/* Content on LEFT, Moving Box on RIGHT                                  */}
+        {/* ==================================================================== */}
+        <section id="student" className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Content */}
+            <div className="lg:col-span-6 flex flex-col justify-center space-y-4 lg:space-y-5 text-left">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold uppercase tracking-widest">
+                  <GraduationCap className="w-3.5 h-3.5 text-amber-600" />
+                  <span>Layer 03 · Students &amp; Academic Scholars</span>
+                </div>
+              </div>
+
+              <h2 className="heading-section !text-2xl sm:!text-3xl lg:!text-4xl !leading-tight">
+                FUELING AMBITION.<br />
+                <span className="text-amber-600">SCHOOL TO UPSC &amp; AIIMS.</span>
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#667883] leading-relaxed">
+                Dedicated infrastructure for school students, competitive civil services scholars (UPSC, NDA,
+                State PSC), NEET medical aspirants, and tech innovators. Combining ergonomic study aids,
+                safe athlete hostels near examination centers, and community sports recreation.
+              </p>
+
+              {/* Student Pass Benefit Card */}
+              <div className="glass-tile p-4 sm:p-5 border-l-4 border-l-amber-500 rounded-2xl">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="font-syne font-bold text-sm text-[#18384e]">
+                    ₹100 Student All-Access Pass
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-mono font-bold">
+                    STUDENT VIP
+                  </span>
+                </div>
+                <p className="text-xs text-[#667883] leading-relaxed mb-3">
+                  Get 10% Extra Cashback on all sports gear + 100 Cookey Joining Bonus + priority booking at verified quiet dormitories near major exam hubs (Delhi Mukherjee Nagar, Kota, Indore, Prayagraj).
+                </p>
+                <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-amber-800">
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-amber-600" />
+                    Verified Quiet Dorms
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-amber-600" />
+                    100 Cookey Bonus
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-amber-600" />
+                    Exam Transit Support
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                <Link
+                  to="/membership"
+                  className="bc-primary-button !bg-amber-600 hover:!bg-amber-700 !border-amber-600"
+                >
+                  <Award className="w-4 h-4" />
+                  <span>Join ₹100 Student Pass</span>
+                </Link>
+                <Link to="/dormitory" className="bc-secondary-button hover:!border-amber-400">
+                  <Building2 className="w-4 h-4 text-amber-600" />
+                  <span>Exam Hub Hostels</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Moving Showcase Box */}
+            <div className="lg:col-span-6 w-full">
+              <OrbitalFlowShowcase
+                theme="student"
+                badge="STUDENTS &amp; FUTURE LEADERS"
+                images={STUDENT_FLOW_IMAGES}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================== */}
+        {/* BIGCHAMP UNIFIED ECOSYSTEM BENTO GRID                                */}
+        {/* ==================================================================== */}
+        <section id="ecosystem" className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 pt-4 pb-12 scroll-mt-24">
+          <div className="text-center max-w-5xl mx-auto mb-8 space-y-2">
+            <span className="k-tag text-[#2f7d94] mx-auto">
+              <Compass className="w-3.5 h-3.5" />
+              Unified Ecosystem
+            </span>
+            <h2 className="heading-section !text-2xl sm:!text-3xl lg:!text-4xl !leading-tight">
+              FOUR VERTICALS.<br />
+              <span className="g-chrome lg:whitespace-nowrap">ONE INTEGRATED DESTINATION.</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-[#667883] max-w-2xl mx-auto leading-relaxed pt-1">
+              Everything an aspiring champion, defense cadet, and competitive student needs under one unified platform.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {/* 1. Store */}
+            <div className="glass-tile p-5 sm:p-6 flex flex-col justify-between text-left group hover:border-cyan-300 transition-all duration-300">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-cyan-50 border border-cyan-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <ShoppingBag className="w-6 h-6 text-[#2f7d94]" />
+                </div>
+                <div className="text-[10px] font-mono text-[#2f7d94] uppercase tracking-wider font-bold mb-1">
+                  Vertical 01 · Commerce
+                </div>
+                <h3 className="font-syne font-bold text-base sm:text-lg text-[#18384e] mb-2">
+                  Match-Grade Sports Gear
+                </h3>
+                <p className="text-xs text-[#667883] leading-relaxed mb-4">
+                  Handcrafted cricket bats, match footballs, track sprint spikes, and defense training equipment tested by certified coaches.
+                </p>
+              </div>
+              <Link
+                to="/store"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#18384e] group-hover:text-[#d97862] transition-colors pt-3 border-t border-slate-100"
+              >
+                <span>Shop Catalog</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+
+            {/* 2. Dormitories */}
+            <div className="glass-tile p-5 sm:p-6 flex flex-col justify-between text-left group hover:border-amber-300 transition-all duration-300">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <Building2 className="w-6 h-6 text-amber-600" />
+                </div>
+                <div className="text-[10px] font-mono text-amber-600 uppercase tracking-wider font-bold mb-1">
+                  Vertical 02 · Stays
+                </div>
+                <h3 className="font-syne font-bold text-base sm:text-lg text-[#18384e] mb-2">
+                  Verified Athlete Hostels
+                </h3>
+                <p className="text-xs text-[#667883] leading-relaxed mb-4">
+                  Safe, affordable dormitories near SAI training centers, state tournament stadiums, and exam hubs across India.
+                </p>
+              </div>
+              <Link
+                to="/dormitory"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#18384e] group-hover:text-[#d97862] transition-colors pt-3 border-t border-slate-100"
+              >
+                <span>Book Athlete Stay</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+
+            {/* 3. Physio */}
+            <div className="glass-tile p-5 sm:p-6 flex flex-col justify-between text-left group hover:border-emerald-300 transition-all duration-300">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <Activity className="w-6 h-6 text-emerald-600" />
+                </div>
+                <div className="text-[10px] font-mono text-emerald-600 uppercase tracking-wider font-bold mb-1">
+                  Vertical 03 · Medical
+                </div>
+                <h3 className="font-syne font-bold text-base sm:text-lg text-[#18384e] mb-2">
+                  Sports Physio &amp; Recovery
+                </h3>
+                <p className="text-xs text-[#667883] leading-relaxed mb-4">
+                  Certified physiotherapy appointments, biomechanical assessments, injury rehabilitation, and athletic conditioning.
+                </p>
+              </div>
+              <Link
+                to="/physio"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#18384e] group-hover:text-[#d97862] transition-colors pt-3 border-t border-slate-100"
+              >
+                <span>Consult Specialists</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+
+            {/* 4. Cookey */}
+            <div className="glass-tile p-5 sm:p-6 flex flex-col justify-between text-left group hover:border-rose-300 transition-all duration-300">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <Award className="w-6 h-6 text-[#d97862]" />
+                </div>
+                <div className="text-[10px] font-mono text-[#d97862] uppercase tracking-wider font-bold mb-1">
+                  Vertical 04 · Rewards
+                </div>
+                <h3 className="font-syne font-bold text-base sm:text-lg text-[#18384e] mb-2">
+                  Cookey &amp; Lucky Draw
+                </h3>
+                <p className="text-xs text-[#667883] leading-relaxed mb-4">
+                  Earn Cookey tokens on every purchase and booking. Spend Cookey for tournament kit discounts and participate in prize draws.
+                </p>
+              </div>
+              <Link
+                to="/cookey"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#18384e] group-hover:text-[#d97862] transition-colors pt-3 border-t border-slate-100"
+              >
+                <span>Claim Rewards</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================== */}
+        {/* VIP PASS MEMBERSHIP SECTION                                          */}
+        {/* ==================================================================== */}
+        <section id="membership" className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 py-8">
+          <div className="section-backplate p-8 sm:p-12 lg:p-16">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-7 space-y-6 text-left">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-rose-50 text-[#d97862] border border-rose-200 text-[10px] font-bold uppercase tracking-widest">
+                  <Award className="w-3.5 h-3.5" />
+                  <span>All-Access Athlete Privilege</span>
+                </div>
+
+                <h2 className="heading-section">
+                  BIGCHAMP VIP <span className="g-cyan">ATHLETE PASS.</span>
+                </h2>
+
+                <p className="text-base text-[#667883] leading-relaxed">
+                  Join India’s premier sports &amp; student membership for just ₹100/year. Unlock flat 10%
+                  cashback into your Bigchamp wallet on every order, earn 100 Cookey welcome tokens, and
+                  enjoy priority booking across all verified dormitories.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  <div className="flex items-center gap-2.5 text-xs text-[#18384e] font-semibold">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>Flat 10% Wallet Cashback on all gear</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 text-xs text-[#18384e] font-semibold">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>100 Instant Cookey Bonus credited</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 text-xs text-[#18384e] font-semibold">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>Priority athlete dormitory reservation</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 text-xs text-[#18384e] font-semibold">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>Free quarterly online sports physio consult</span>
+                  </div>
+                </div>
+
+                <div className="pt-4">
+                  <Link to="/membership" className="bc-primary-button">
+                    <Sparkles className="w-4 h-4" />
+                    <span>Join Now for ₹100 / Year</span>
+                  </Link>
+                </div>
+              </div>
+
+              {/* VIP Card Visual */}
               <div className="lg:col-span-5 flex justify-center">
-                <div className="w-full max-w-sm rounded-3xl p-7 bg-gradient-to-br from-cyan-950/60 via-[#071328] to-slate-950 border-2 border-cyan-400/80 shadow-[0_0_50px_rgba(0,240,255,0.25)] relative overflow-hidden group">
+                <div className="w-full max-w-sm rounded-3xl p-7 bg-gradient-to-br from-[#18384e] via-[#244c66] to-[#122838] text-white shadow-2xl border-2 border-white/20 relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-44 h-44 bg-[#d97862]/20 rounded-full blur-2xl" />
                   <div className="flex items-center justify-between mb-8">
-                    <div className="flex items-center gap-2.5">
-                      <img src="/assets/logo_emblem.png" alt="Bigchamp" className="h-8 w-auto drop-shadow-md" />
-                      <span className="font-syne font-black italic text-sm text-white tracking-wider">BIGCHAMP VIP</span>
+                    <div className="flex items-center gap-2">
+                      <img src="/assets/brand_emblem_light_v2.png" alt="Bigchamp" className="h-8 w-auto filter drop-shadow-[0_2px_8px_rgba(255,255,255,0.2)]" />
+                      <span className="font-syne font-black text-sm tracking-wider">BIGCHAMP</span>
                     </div>
-                    <span className="px-3 py-1 rounded-full bg-cyan-400 text-slate-950 text-[10px] font-black uppercase tracking-wider">
-                      ₹100 PASS
+                    <span className="px-3 py-1 rounded-full bg-white/20 text-[10px] font-mono font-bold uppercase tracking-wider backdrop-blur-sm">
+                      VIP PASS
                     </span>
                   </div>
 
-                  <div className="mb-8">
-                    <div className="text-[10px] font-mono uppercase tracking-widest text-cyan-300/80 mb-1">
-                      Athlete Privilege Identity
-                    </div>
-                    <div className="font-syne font-black text-2xl text-white tracking-wide">
-                      ALL-ACCESS PASS
-                    </div>
-                    <div className="text-xs text-slate-300 mt-1">11 Months Nationwide Validity</div>
-                  </div>
+                  <div className="font-mono text-xs text-cyan-300 tracking-widest mb-1">ALL-ACCESS TIER</div>
+                  <div className="font-syne font-bold text-lg text-white mb-6">CHAMPIONSHIP PRIVILEGE</div>
 
-                  <div className="flex items-center justify-between pt-4 border-t border-cyan-500/25">
+                  <div className="flex items-end justify-between pt-4 border-t border-white/15">
                     <div>
-                      <div className="text-[10px] uppercase tracking-wider text-slate-400">Wallet Bonus</div>
-                      <div className="font-syne font-bold text-cyan-300 text-lg">₹100 Cashback</div>
+                      <div className="text-[10px] text-slate-300 uppercase">Annual Fee</div>
+                      <div className="font-syne font-black text-2xl text-white">₹100<span className="text-xs font-normal text-slate-300">/yr</span></div>
                     </div>
-                    <div className="px-3 py-1.5 rounded-lg bg-cyan-400/20 border border-cyan-400/40 text-cyan-300 font-mono text-xs font-bold">
-                      VERIFIED
+                    <div className="text-right">
+                      <div className="text-[10px] text-emerald-400 font-bold uppercase">Active Status</div>
+                      <div className="text-xs font-mono text-slate-300">Instant Activation</div>
                     </div>
                   </div>
                 </div>
@@ -1616,242 +1259,139 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* =====================================================================
-            SECTION 10: FAQ ACCORDION
-            ===================================================================== */}
-        <section
-          id="faq"
-          data-i="7"
-          className="min-h-[75vh] flex flex-col justify-center px-4 py-20 pointer-events-auto relative"
-        >
-          <div className="max-w-4xl mx-auto w-full rv section-backplate">
-            <div className="text-center max-w-xl mx-auto mb-10">
-              <span className="k-tag text-cyan-400 mx-auto">
-                <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Clear &amp; Direct Answers</span>
-              </span>
-              <h2 className="heading-section mb-2">
-                FREQUENTLY ASKED <span className="g-cyan">QUESTIONS</span>
-              </h2>
-              <p className="text-slate-300 text-xs sm:text-sm">
-                Essential information regarding pass activation, defense privileges, hostel reservations, and equipment guarantees.
-              </p>
-            </div>
+        {/* ==================================================================== */}
+        {/* FREQUENTLY ASKED QUESTIONS                                           */}
+        {/* ==================================================================== */}
+        <section id="faq" className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 py-8">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <span className="k-tag text-[#2f7d94] mx-auto">
+              Got Questions?
+            </span>
+            <h2 className="heading-section !text-2xl sm:!text-3xl lg:!text-4xl !leading-tight">
+              FREQUENTLY ASKED <span className="g-cyan">QUESTIONS</span>
+            </h2>
+          </div>
 
-            {/* Accordion Questions */}
-            <div className="space-y-3">
-              {[
-                {
-                  q: 'How does the BIGCHAMP ₹100 Digital Athlete Pass work and what is its validity?',
-                  a: 'The Athlete Pass is an annual membership valid for 11 months across India for just ₹100. Upon activation, ₹100 is credited immediately back to your wallet as cashback, unlocking an additional 15% storewide discount on athletic equipment and preferential rates on partner hostels.',
-                },
-                {
-                  q: 'How do Indian Armed Forces and defense personnel activate the 10% Defense Privilege?',
-                  a: 'Defense personnel can select the Defense Privilege option during checkout or verify credentials via WhatsApp customer support. An additional 10% discount is applied instantly to tactical equipment, endurance gear, and transit dormitory bookings without administrative delay.',
-                },
-                {
-                  q: 'Where are the athlete dormitories located and how can I book a bed?',
-                  a: 'Our verified dormitories are situated in primary sports hubs near SAI training grounds, state academies, and major stadiums hosting national trials. You can check availability, view verified room photos, and book stays directly from the Hostels section.',
-                },
-                {
-                  q: 'How can I schedule an appointment with BIGCHAMP Sports Physio clinics?',
-                  a: 'Navigate to our Physio section to select your athletic discipline, injury rehabilitation requirement, or recovery goals. We provide both virtual telehealth consultations and in-person assessments with licensed sports physiotherapists.',
-                },
-                {
-                  q: 'What are the shipping timelines and the 7-day exchange guarantee?',
-                  a: 'All merchandise orders above ₹500 qualify for free nationwide shipping, with standard metro orders arriving in 2-4 business days. We provide a 7-day hassle-free replacement on all equipment if sizes, weights, or performance specifications do not match your requirements.',
-                },
-              ].map((item, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-xl glass-tile border-white/10 overflow-hidden transition-colors hover:border-cyan-500/50"
+          <div className="max-w-3xl mx-auto space-y-3">
+            {[
+              {
+                q: 'How does the ₹100 VIP Athlete Pass work?',
+                a: 'The ₹100 VIP Pass gives you 365 days of all-access benefits: 10% instant wallet cashback on every purchase, 100 Cookey joining reward, priority booking for athlete hostels, and subsidized sports physiotherapy.',
+              },
+              {
+                q: 'How do defense personnel & Agniveers claim benefits?',
+                a: 'Defense personnel and Agniveer academy candidates can enter coupon code JAWAN at checkout to get an automatic 15% discount. For verified dormitory transit stays, simple military/academy ID verification applies.',
+              },
+              {
+                q: 'Are the cricket bats and sports gear tournament certified?',
+                a: 'Yes. All equipment is match-grade and sourced directly from certified makers (such as Kashmir & English Willow bat artisans). Gear is inspected and endorsed by BCCI & state level coaches before cataloging.',
+              },
+              {
+                q: 'How are athlete dormitories verified?',
+                a: 'All hostels listed under Bigchamp Stays undergo strict inspections for clean nutritional catering, quiet recovery environments, security, and proximity within 3 km of major sports complexes and competitive exam hubs.',
+              },
+              {
+                q: 'What is Cookey and how do I use it?',
+                a: 'Cookey is Bigchamp’s loyalty currency. You earn Cookey with every product purchase and verified hostel booking. You can redeem Cookey for direct cart discounts or enter lucky draws for championship equipment.',
+              },
+            ].map((faq, idx) => (
+              <div
+                key={idx}
+                className="glass-tile overflow-hidden text-left"
+              >
+                <button
+                  onClick={() => toggleFaq(idx)}
+                  className="w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
                 >
-                  <button
-                    onClick={() => toggleFaq(idx)}
-                    className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-syne font-bold text-sm sm:text-base text-white cursor-pointer"
-                  >
-                    <span>{item.q}</span>
-                    <span className="p-1 rounded-full bg-white/10 text-cyan-400 shrink-0">
-                      {openFaq === idx ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                    </span>
-                  </button>
-                  {openFaq === idx && (
-                    <div className="px-5 pb-5 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3 animate-in fade-in duration-200">
-                      {item.a}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
+                  <span className="font-syne font-bold text-sm text-[#18384e]">{faq.q}</span>
+                  <div className="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center shrink-0 text-[#18384e]">
+                    {openFaq === idx ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                  </div>
+                </button>
+
+                {openFaq === idx && (
+                  <div className="px-5 pb-5 text-xs text-[#667883] leading-relaxed border-t border-slate-100 pt-3">
+                    {faq.a}
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* =====================================================================
-            SECTION 11: FINAL FULL-WIDTH CTA
-            ===================================================================== */}
-        <section
-          id="join"
-          data-i="8"
-          className="min-h-[85vh] flex flex-col justify-center items-center text-center px-4 py-20 pointer-events-auto relative"
-        >
-          <div className="max-w-4xl mx-auto w-full glass-tile p-8 sm:p-14 text-center rv border-cyan-500/35 shadow-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-950/60 border border-cyan-400/40 text-cyan-300 text-[10px] font-bold uppercase tracking-widest mb-4">
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Join Over 50,000+ Athletes, Students &amp; Warriors</span>
-            </div>
+        {/* ==================================================================== */}
+        {/* CONNECT / LEAD INTAKE FORM                                           */}
+        {/* ==================================================================== */}
+        <section id="join" className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 py-10 lg:py-16">
+          <div className="section-backplate p-8 sm:p-14 text-center max-w-4xl mx-auto relative overflow-hidden">
+            {/* Ambient subtle backglows */}
+            <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#d97862]/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-[#2f7d94]/10 rounded-full blur-3xl pointer-events-none" />
 
-            <h2 className="heading-section mb-3">
-              BEGIN YOUR <span className="g-cyan">CHAMPIONSHIP JOURNEY.</span>
-            </h2>
+            <div className="relative z-10">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200/80 text-[#d97862] text-[10px] font-bold uppercase tracking-widest mx-auto mb-4">
+                <Sparkles className="w-3.5 h-3.5 text-[#d97862]" />
+                <span>Join The Ranks</span>
+              </div>
 
-            <p className="text-slate-200 text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-8 drop-shadow-md">
-              Enter your WhatsApp number or email address below — our athletic advisory team will connect with you within 24 hours to help elevate your game.
-            </p>
+              <h2 className="heading-section !text-2xl sm:!text-3xl lg:!text-4xl !leading-tight mb-4">
+                BEGIN YOUR<br className="hidden sm:inline" />{' '}
+                <span className="g-cyan">CHAMPIONSHIP JOURNEY.</span>
+              </h2>
 
-            {/* Interactive Lead Generation Form */}
-            <form
-              onSubmit={handleLeadSubmit}
-              className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-md mx-auto mb-5"
-            >
-              <input
-                type="text"
-                placeholder="WhatsApp Number or Email Address"
-                value={contactInput}
-                onChange={(e) => setContactInput(e.target.value)}
-                className="w-full px-5 py-3.5 rounded-full bg-[#060b17]/90 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 transition-all text-xs backdrop-blur-xl"
-              />
-              <button
-                type="submit"
-                className="btn-cyan inline-flex w-full sm:w-auto shrink-0 py-3.5 px-8"
-              >
-                {isSubmitted ? '✓ Welcome!' : 'Join Now'}
-              </button>
-            </form>
+              <p className="text-sm sm:text-base text-[#667883] max-w-xl mx-auto leading-relaxed mb-8">
+                Leave your WhatsApp number or email to receive customized kit recommendations,
+                tournament stay updates, and defense/student privileges.
+              </p>
 
-            <p className="text-[11px] text-slate-400 mb-6">
-              Response within 24 hours. Zero spam guarantee.
-            </p>
+              <form onSubmit={handleLeadSubmit} className="max-w-xl mx-auto">
+                <div className="p-1.5 sm:p-2 rounded-full border border-slate-200/90 bg-white shadow-lg flex flex-col sm:flex-row items-center gap-2 focus-within:border-[#d97862] focus-within:ring-2 focus-within:ring-[#d97862]/20 transition-all">
+                  <div className="flex items-center gap-2.5 px-4 py-2 sm:py-0 flex-1 w-full">
+                    <Sparkles className="w-4 h-4 text-[#d97862] shrink-0 opacity-70" />
+                    <input
+                      type="text"
+                      placeholder="WhatsApp Number or Email..."
+                      value={contactInput}
+                      onChange={(e) => setContactInput(e.target.value)}
+                      className="w-full bg-transparent text-sm text-[#18384e] placeholder-slate-400 focus:outline-none font-medium"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="bc-primary-button !min-h-[46px] !px-6 whitespace-nowrap cursor-pointer shrink-0 w-full sm:w-auto shadow-md"
+                  >
+                    <span>Connect With Coach</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </form>
 
-            <div className="flex flex-wrap items-center justify-center gap-6 pt-5 text-xs text-slate-300 border-t border-white/10">
-              <Link to="/store" className="hover:text-cyan-400 transition-colors flex items-center gap-1.5 font-bold">
-                <ShoppingBag className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Sports Store</span>
-              </Link>
-              <span className="opacity-30">&bull;</span>
-              <Link to="/membership" className="hover:text-cyan-400 transition-colors flex items-center gap-1.5 font-bold">
-                <CreditCard className="w-3.5 h-3.5 text-cyan-400" />
-                <span>₹100 Pass</span>
-              </Link>
-              <span className="opacity-30">&bull;</span>
-              <Link to="/register" className="hover:text-white transition-colors">
-                Register Free
-              </Link>
+              {/* Trust highlights below form */}
+              <div className="flex flex-wrap items-center justify-center gap-6 mt-7 text-xs text-[#667883] font-medium">
+                <span className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <span>Zero Spam Guarantee</span>
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <span>Direct Coach Call Back</span>
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <span>Priority Trial Allocations</span>
+                </span>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
-      {/* =========================================================================
-          SECTION 12: CINEMATIC MODERN FOOTER
-          ========================================================================= */}
-      <footer className="relative z-20 py-12 px-4 sm:px-6 text-slate-400 text-xs border-t border-white/10 bg-[#02050b]/95 backdrop-blur-2xl">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-          {/* Column 1: Brand & Promise */}
-          <div className="text-left">
-            <div className="flex items-center gap-3 mb-3">
-              <img
-                src="/assets/logo_emblem.png"
-                alt="Bigchamp Winged Crest"
-                className="h-8 w-auto filter drop-shadow-[0_2px_8px_rgba(255,255,255,0.3)]"
-              />
-              <span className="font-syne font-black italic text-xl tracking-wide bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">
-                BIGCHAMP
-              </span>
-            </div>
-            <p className="text-slate-400 text-xs leading-relaxed mb-4 max-w-sm">
-              Born to Win. India's premier integrated athletic, student, and defense ecosystem. Certified tournament equipment, athlete dormitories, and specialized sports physiotherapy.
-            </p>
-            <div className="text-[11px] text-slate-400">
-              Support Helpline: <a href={`mailto:${siteContact.email}`} className="text-cyan-400 hover:underline">{siteContact.email}</a>
-            </div>
-          </div>
-
-          {/* Column 2: Ecosystem & Services */}
-          <div className="text-left">
-            <h4 className="font-syne font-bold text-white uppercase tracking-wider text-xs mb-3">
-              The Ecosystem
-            </h4>
-            <ul className="space-y-2 text-slate-400 text-xs">
-              <li>
-                <Link to="/store" className="hover:text-cyan-400 transition-colors font-medium">
-                  Official Sports Gear Store
-                </Link>
-              </li>
-              <li>
-                <Link to="/membership" className="hover:text-cyan-400 transition-colors font-medium">
-                  ₹100 VIP Athlete Pass
-                </Link>
-              </li>
-              <li>
-                <Link to="/dormitory" className="hover:text-cyan-400 transition-colors">
-                  Athlete Dormitories &amp; Hostels
-                </Link>
-              </li>
-              <li>
-                <Link to="/physio" className="hover:text-cyan-400 transition-colors">
-                  Sports Physio Rehabilitation
-                </Link>
-              </li>
-              <li>
-                <Link to="/cookey" className="hover:text-cyan-400 transition-colors">
-                  Cookey Nutrition &amp; Draws
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 3: Trust & Legal */}
-          <div className="text-left">
-            <h4 className="font-syne font-bold text-white uppercase tracking-wider text-xs mb-3">
-              Trust &amp; Governance
-            </h4>
-            <ul className="space-y-2 text-slate-400 text-xs">
-              <li>
-                <Link to="/contact" className="hover:text-white transition-colors">
-                  Contact Customer Care
-                </Link>
-              </li>
-              <li>
-                <Link to="/terms" className="hover:text-white transition-colors">
-                  Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link to="/privacy" className="hover:text-white transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link to="/shipping-policy" className="hover:text-white transition-colors">
-                  Free Shipping Above ₹500 Policy
-                </Link>
-              </li>
-              <li>
-                <Link to="/refund-policy" className="hover:text-white transition-colors">
-                  7-Day Hassle-Free Exchange
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="max-w-6xl mx-auto pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400">
-          <div>&copy; {new Date().getFullYear()} BIGCHAMP Sports Private Limited. All Rights Reserved.</div>
-          <div className="text-slate-400">
-            Engineered with Precision for Athletes Across India
-          </div>
-        </div>
-      </footer>
+      {/* ==================================================================== */}
+      {/* EDITORIAL LIGHT THEME FOOTER                                         */}
+      {/* ==================================================================== */}
+      {/* 10. RICHE ECOSYSTEM CINEMATIC FOOTER                                */}
+      {/* ==================================================================== */}
+      <CinematicFooter />
     </div>
   );
 }

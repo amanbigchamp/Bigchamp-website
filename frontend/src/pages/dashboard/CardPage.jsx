@@ -6,6 +6,7 @@ import { Button } from '../../components/ui/Button';
 import { QrCode, Shield, ShieldAlert, Sparkles, Loader2, ArrowRight } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
 import { membershipService } from '../../services/membershipService';
+import { BrandLockup } from '../../components/brand/BrandLockup';
 
 export default function CardPage() {
   const { user } = useAuthStore();
@@ -74,14 +75,7 @@ export default function CardPage() {
             <div className="absolute -top-16 -right-16 w-40 h-40 bg-accent-500/20 rounded-full blur-2xl pointer-events-none" />
 
             <div className="flex items-center justify-between mb-10 relative z-10">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-accent-500 text-white font-black text-sm flex items-center justify-center">
-                  BC
-                </div>
-                <span className="font-extrabold text-xl tracking-tight font-display">
-                  BIG<span className="text-accent-400">CHAMP</span>
-                </span>
-              </div>
+              <BrandLockup asLink={false} tagline="Digital Athlete Pass" />
 
               <div
                 className={`flex items-center gap-1 text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur-sm uppercase tracking-wider ${
@@ -106,20 +100,20 @@ export default function CardPage() {
 
             <div className="flex justify-between items-end relative z-10">
               <div>
-                <p className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">
+                <p className="text-[10px] text-slate-500 uppercase tracking-widest font-bold">
                   Cardholder
                 </p>
-                <h3 className="text-lg font-bold text-white tracking-tight">
+                <h3 className="text-lg font-bold text-[#18384e] tracking-tight">
                   {user?.full_name || 'Valued Athlete'}
                 </h3>
                 <p className="text-xs font-mono text-accent-400 mt-1">{cardNumber}</p>
               </div>
 
               <div className="text-right">
-                <p className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">
+                <p className="text-[10px] text-slate-500 uppercase tracking-widest font-bold">
                   Valid Till
                 </p>
-                <p className="text-xs font-semibold text-slate-200 mt-0.5">{formattedExpiry}</p>
+                <p className="text-xs font-semibold text-slate-700 mt-0.5">{formattedExpiry}</p>
                 {membership?.remaining_days > 0 && (
                   <p className="text-[10px] text-emerald-400 font-medium">
                     {membership.remaining_days} days remaining
@@ -140,10 +134,10 @@ export default function CardPage() {
                   </span>
                 </div>
                 <div className="space-y-1.5">
-                  <h4 className="text-sm font-bold text-white uppercase tracking-wider font-display">
+                  <h4 className="text-sm font-bold text-[#18384e] uppercase tracking-wider font-display">
                     Dynamic Security QR
                   </h4>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-500">
                     Scan for immediate check-in at verified partner sports facilities.
                   </p>
                 </div>
@@ -154,8 +148,8 @@ export default function CardPage() {
                   <Sparkles className="w-8 h-8" />
                 </div>
                 <div className="space-y-1">
-                  <h4 className="text-lg font-bold text-white font-display">Digital Pass Not Active</h4>
-                  <p className="text-xs text-slate-400 max-w-xs mx-auto leading-relaxed">
+                  <h4 className="text-lg font-bold text-[#18384e] font-display">Digital Pass Not Active</h4>
+                  <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
                     Activate your BIGCHAMP Digital Pass to unlock instant store discounts, dynamic QR check-ins, and weekly Cookey vouchers.
                   </p>
                 </div>

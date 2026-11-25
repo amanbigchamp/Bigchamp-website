@@ -27,7 +27,7 @@ async def debug():
 
         await call(1, "Page.enable")
         await call(2, "Runtime.enable")
-        await call(3, "Page.navigate", {"url": "http://localhost:3000/"})
+        await call(3, "Page.navigate", {"url": "http://localhost:4000/"})
         
         t_end = time.time() + 5
         logs = []

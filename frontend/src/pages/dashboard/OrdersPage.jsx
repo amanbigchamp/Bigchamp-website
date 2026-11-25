@@ -180,7 +180,7 @@ export default function OrdersPage() {
         );
       default:
         return (
-          <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-300 border border-white/10">
+          <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-600 border border-slate-200">
             {status}
           </span>
         );
@@ -200,14 +200,14 @@ export default function OrdersPage() {
         <div className="min-h-[40vh] flex items-center justify-center p-8">
           <div className="text-center space-y-3">
             <Loader2 className="w-8 h-8 animate-spin text-amber-500 mx-auto" />
-            <p className="text-sm text-slate-400 font-medium">Loading your orders...</p>
+            <p className="text-sm text-slate-500 font-medium">Loading your orders...</p>
           </div>
         </div>
       ) : error ? (
         <Card className="p-8 text-center space-y-3">
           <AlertCircle className="w-10 h-10 text-rose-500 mx-auto" />
-          <h3 className="font-bold text-white">Unable to load orders</h3>
-          <p className="text-xs text-slate-400">{error}</p>
+          <h3 className="font-bold text-[#18384e]">Unable to load orders</h3>
+          <p className="text-xs text-slate-500">{error}</p>
         </Card>
       ) : orders.length === 0 ? (
         <EmptyState
@@ -238,10 +238,10 @@ export default function OrdersPage() {
             return (
               <Card
                 key={order.id}
-                className="overflow-hidden border border-white/10 transition-shadow hover:shadow-xl"
+                className="overflow-hidden border border-slate-200 transition-shadow hover:shadow-xl"
               >
                 {/* Header Summary Row */}
-                <div className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-950/70 border-b border-white/10">
+                <div className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-50 border-b border-slate-200">
                   <div className="space-y-1">
                     <div className="flex items-center gap-3">
                       <span className="font-mono font-extrabold text-sm text-white tracking-wider">
@@ -249,14 +249,14 @@ export default function OrdersPage() {
                       </span>
                       {getStatusBadge(order.order_status)}
                     </div>
-                    <p className="text-xs text-slate-400 flex items-center gap-1">
+                    <p className="text-xs text-slate-500 flex items-center gap-1">
                       <Calendar className="w-3.5 h-3.5 text-slate-500" /> Placed on {dateStr}
                     </p>
                   </div>
 
                   <div className="flex items-center justify-between md:justify-end gap-6">
                     <div className="text-left md:text-right">
-                      <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                      <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
                         Total Amount ({itemsCount} items)
                       </p>
                       <p className="text-base font-extrabold text-amber-400 font-display">
@@ -269,7 +269,7 @@ export default function OrdersPage() {
                         variant="primary"
                         size="sm"
                         onClick={() => handlePayOrder(order)}
-                        className="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs"
+                        className="bg-amber-600 hover:bg-amber-700 text-[#18384e] font-bold text-xs"
                       >
                         Pay Now
                       </Button>
@@ -336,18 +336,18 @@ export default function OrdersPage() {
 
                 {/* Expanded Details Drawer */}
                 {isExpanded && (
-                  <div className="p-5 space-y-5 bg-slate-950/90 text-slate-200">
+                  <div className="p-5 space-y-5 bg-white text-slate-700">
                     {/* Item List */}
                     <div>
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
                         Ordered Items
                       </h4>
-                      <div className="divide-y divide-white/10 border border-white/10 rounded-xl overflow-hidden">
+                      <div className="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden">
                         {order.items.map((it, idx) => (
                           <div key={idx} className="p-3 flex items-center justify-between text-xs hover:bg-white/5">
                             <div>
-                              <p className="font-bold text-white">{it.name}</p>
-                              <p className="text-slate-400 mt-0.5">
+                              <p className="font-bold text-[#18384e]">{it.name}</p>
+                              <p className="text-slate-500 mt-0.5">
                                 Qty: {it.qty} &bull; Unit: ₹{(it.unit_price_paise / 100).toFixed(2)}
                                 {it.is_member_price && (
                                   <span className="ml-2 text-[10px] font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-500/30 px-1.5 py-0.5 rounded">
@@ -365,28 +365,28 @@ export default function OrdersPage() {
                     </div>
 
                     {/* Pricing Breakdown & Shipping Address Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-3 border-t border-white/10 text-xs">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-3 border-t border-slate-200 text-xs">
                       {/* Shipping Address */}
                       <div className="space-y-1.5">
-                        <span className="font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
+                        <span className="font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
                           <MapPin className="w-3.5 h-3.5 text-amber-400" /> Delivery Address
                         </span>
-                        <p className="font-bold text-white">
+                        <p className="font-bold text-[#18384e]">
                           {order.delivery_address?.full_name} ({order.delivery_address?.phone})
                         </p>
-                        <p className="text-slate-300">
+                        <p className="text-slate-600">
                           {order.delivery_address?.street_address}, {order.delivery_address?.city}, {order.delivery_address?.state} - {order.delivery_address?.pin_code}
                         </p>
                         {order.delivery_address?.notes && (
-                          <p className="text-slate-400 italic mt-1">
+                          <p className="text-slate-500 italic mt-1">
                             Note: {order.delivery_address?.notes}
                           </p>
                         )}
                       </div>
 
                       {/* Pricing Breakdown */}
-                      <div className="space-y-1.5 bg-slate-900/80 p-4 rounded-xl border border-white/10">
-                        <div className="flex justify-between text-slate-300">
+                      <div className="space-y-1.5 bg-white p-4 rounded-xl border border-slate-200">
+                        <div className="flex justify-between text-slate-600">
                           <span>Subtotal:</span>
                           <span className="font-semibold text-white">
                             ₹{(order.subtotal_paise / 100).toFixed(2)}
@@ -400,11 +400,11 @@ export default function OrdersPage() {
                             <span>-₹{(order.discount_paise / 100).toFixed(2)}</span>
                           </div>
                         )}
-                        <div className="flex justify-between text-slate-300">
+                        <div className="flex justify-between text-slate-600">
                           <span>Delivery:</span>
                           <span className="text-emerald-400 font-bold uppercase">FREE</span>
                         </div>
-                        <div className="pt-2 border-t border-white/10 flex justify-between font-extrabold text-white text-sm">
+                        <div className="pt-2 border-t border-slate-200 flex justify-between font-extrabold text-white text-sm">
                           <span>Total Amount:</span>
                           <span className="text-amber-400 font-display">
                             ₹{(order.final_payable_paise / 100).toFixed(2)}

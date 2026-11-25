@@ -46,6 +46,7 @@ export default function App() {
         <Route path="/orders" element={<OrdersPage />} />
         <Route path="/payments" element={<PaymentsPage />} />
         <Route path="/cookey" element={<CookeyBuyersPage />} />
+        <Route path="/cookies" element={<CookeyBuyersPage />} />
         <Route path="/lucky-draw" element={<LuckyDrawPage />} />
         <Route path="/partners" element={<PartnersPage />} />
         <Route path="/finance" element={<FinancePage />} />

@@ -4,7 +4,7 @@ import json
 def run_audit():
     print("=== 1. STOREFRONT SECTIONS ===")
     try:
-        req = urllib.request.urlopen('http://localhost:3050/api/v1/storefront/sections')
+        req = urllib.request.urlopen('http://localhost:4050/api/v1/storefront/sections')
         sections = json.loads(req.read().decode('utf-8'))
         print(f"Total sections: {len(sections)}")
         for s in sections:
@@ -24,7 +24,7 @@ def run_audit():
 
     print("\n=== 2. CATEGORIES ===")
     try:
-        req = urllib.request.urlopen('http://localhost:3050/api/v1/categories')
+        req = urllib.request.urlopen('http://localhost:4050/api/v1/categories')
         cats = json.loads(req.read().decode('utf-8'))
         print(f"Total categories: {len(cats)}")
         for c in cats:
@@ -34,7 +34,7 @@ def run_audit():
 
     print("\n=== 3. PRODUCTS ===")
     try:
-        req = urllib.request.urlopen('http://localhost:3050/api/v1/products?limit=100')
+        req = urllib.request.urlopen('http://localhost:4050/api/v1/products?limit=100')
         prods = json.loads(req.read().decode('utf-8'))
         print(f"Total products: {len(prods)}")
         for p in prods:

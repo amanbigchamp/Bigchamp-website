@@ -9,7 +9,7 @@ opts.set_capability('goog:loggingPrefs', {'browser': 'ALL'})
 driver = webdriver.Chrome(options=opts)
 
 try:
-    driver.get('http://localhost:3000/store')
+    driver.get('http://localhost:4000/store')
     time.sleep(3)
     btns = driver.find_elements(By.CSS_SELECTOR, 'button[title="Add to cart"]')
     print('Buttons found:', len(btns))
@@ -21,7 +21,7 @@ try:
 
     # Now navigate to /cart
     print('Navigating to /cart...')
-    driver.get('http://localhost:3000/cart')
+    driver.get('http://localhost:4000/cart')
     time.sleep(3)
     print('URL on cart:', driver.current_url)
     cart_text = driver.find_element(By.TAG_NAME, 'body').text

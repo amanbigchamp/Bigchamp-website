@@ -54,14 +54,14 @@ def main():
     out_dir = os.path.abspath(os.path.join("docs", "frontend", "screenshots"))
 
     targets = [
-        ("http://localhost:3000/", os.path.join(out_dir, "01_homepage_desktop_1440.png"), 1440, 2800),
-        ("http://localhost:3000/", os.path.join(out_dir, "02_homepage_mobile_390.png"), 390, 2800),
-        ("http://localhost:3000/store", os.path.join(out_dir, "03_store_catalogue_1440.png"), 1440, 2200),
-        ("http://localhost:3000/store?category=APPAREL", os.path.join(out_dir, "04_store_apparel_filtered.png"), 1440, 2000),
-        ("http://localhost:3000/membership", os.path.join(out_dir, "05_membership_page.png"), 1440, 1800),
-        ("http://localhost:3000/cookey", os.path.join(out_dir, "06_cookey_page.png"), 1440, 1800),
-        ("http://localhost:3000/army-offer", os.path.join(out_dir, "07_army_offer_page.png"), 1440, 1800),
-        ("http://localhost:3001/", os.path.join(out_dir, "08_admin_panel.png"), 1440, 1600),
+        ("http://localhost:4000/", os.path.join(out_dir, "01_homepage_desktop_1440.png"), 1440, 2800),
+        ("http://localhost:4000/", os.path.join(out_dir, "02_homepage_mobile_390.png"), 390, 2800),
+        ("http://localhost:4000/store", os.path.join(out_dir, "03_store_catalogue_1440.png"), 1440, 2200),
+        ("http://localhost:4000/store?category=APPAREL", os.path.join(out_dir, "04_store_apparel_filtered.png"), 1440, 2000),
+        ("http://localhost:4000/membership", os.path.join(out_dir, "05_membership_page.png"), 1440, 1800),
+        ("http://localhost:4000/cookey", os.path.join(out_dir, "06_cookey_page.png"), 1440, 1800),
+        ("http://localhost:4000/army-offer", os.path.join(out_dir, "07_army_offer_page.png"), 1440, 1800),
+        ("http://localhost:4001/", os.path.join(out_dir, "08_admin_panel.png"), 1440, 1600),
     ]
 
     for url, path, w, h in targets:

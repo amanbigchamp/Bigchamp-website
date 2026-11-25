@@ -6,7 +6,7 @@ import urllib.error
 import urllib.parse
 from datetime import datetime
 
-BASE_URL = "http://localhost:3000/api/v1"
+BASE_URL = "http://localhost:4000/api/v1"
 ADMIN_TOKEN = None
 
 # Track test results
@@ -167,7 +167,7 @@ def test_promotions_offers_hub():
 
 
 def test_campaign_video_http_serving():
-    video_url = "http://localhost:3000/uploads/media/videos/hero_campaign_track.mp4"
+    video_url = "http://localhost:4000/uploads/media/videos/hero_campaign_track.mp4"
     try:
         req = urllib.request.Request(video_url, method="HEAD")
         with urllib.request.urlopen(req) as resp:
@@ -187,7 +187,7 @@ def test_campaign_video_http_serving():
 
 
 def test_campaign_poster_http_serving():
-    poster_url = "http://localhost:3000/uploads/media/images/hero_campaign_banner_1793006420241.jpg"
+    poster_url = "http://localhost:4000/uploads/media/images/hero_campaign_banner_1793006420241.jpg"
     try:
         req = urllib.request.Request(poster_url, method="HEAD")
         with urllib.request.urlopen(req) as resp:

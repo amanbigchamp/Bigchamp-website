@@ -7,7 +7,7 @@ import time
 import urllib.request
 import uuid
 
-BASE_API = "http://localhost:3050/api/v1"
+BASE_API = "http://localhost:4050/api/v1"
 ADMIN_EMAIL = "admin@bigchamp.in"
 ADMIN_PASS = "Admin@123"
 
@@ -59,11 +59,11 @@ def main():
 
     # 2. Test existing image serving before recreation
     rep_image = "/uploads/products/prod_bb5773fb3301.jpg"
-    with urllib.request.urlopen(f"http://localhost:3000{rep_image}") as r:
+    with urllib.request.urlopen(f"http://localhost:4000{rep_image}") as r:
         assert r.status == 200, "Port 3000 failed before recreation"
         print(f"[PASS] Port 3000 serves {rep_image}: HTTP 200 ({len(r.read())} bytes)")
 
-    with urllib.request.urlopen(f"http://localhost:3050{rep_image}") as r:
+    with urllib.request.urlopen(f"http://localhost:4050{rep_image}") as r:
         assert r.status == 200, "Port 3050 failed before recreation"
         print(f"[PASS] Port 3050 serves {rep_image}: HTTP 200 ({len(r.read())} bytes)")
 
@@ -73,7 +73,7 @@ def main():
     uploaded_url = upload_test_image(token, test_filename)
     print(f"[PASS] Uploaded new image via API: {uploaded_url}")
 
-    with urllib.request.urlopen(f"http://localhost:3000{uploaded_url}") as r:
+    with urllib.request.urlopen(f"http://localhost:4000{uploaded_url}") as r:
         assert r.status == 200
         print(f"[PASS] Newly uploaded image served via port 3000: HTTP 200 ({len(r.read())} bytes)")
 
@@ -90,19 +90,19 @@ def main():
 
     # 5. Verify image serving AFTER container recreation
     print("\n--- Verifying Images AFTER Container Recreation ---")
-    with urllib.request.urlopen(f"http://localhost:3000{rep_image}") as r:
+    with urllib.request.urlopen(f"http://localhost:4000{rep_image}") as r:
         assert r.status == 200, "Port 3000 failed after recreation"
         print(f"[PASS] Pre-existing image still served on port 3000: HTTP 200 ({len(r.read())} bytes)")
 
-    with urllib.request.urlopen(f"http://localhost:3050{rep_image}") as r:
+    with urllib.request.urlopen(f"http://localhost:4050{rep_image}") as r:
         assert r.status == 200, "Port 3050 failed after recreation"
         print(f"[PASS] Pre-existing image still served on port 3050: HTTP 200 ({len(r.read())} bytes)")
 
-    with urllib.request.urlopen(f"http://localhost:3000{uploaded_url}") as r:
+    with urllib.request.urlopen(f"http://localhost:4000{uploaded_url}") as r:
         assert r.status == 200, "Port 3000 failed for newly uploaded image after recreation"
         print(f"[PASS] Newly uploaded image survived container recreation on port 3000: HTTP 200 ({len(r.read())} bytes)")
 
-    with urllib.request.urlopen(f"http://localhost:3050{uploaded_url}") as r:
+    with urllib.request.urlopen(f"http://localhost:4050{uploaded_url}") as r:
         assert r.status == 200, "Port 3050 failed for newly uploaded image after recreation"
         print(f"[PASS] Newly uploaded image survived container recreation on port 3050: HTTP 200 ({len(r.read())} bytes)")
 

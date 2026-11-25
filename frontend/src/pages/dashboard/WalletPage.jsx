@@ -156,7 +156,7 @@ export default function WalletPage() {
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-white/20 text-[11px] opacity-90 flex justify-between items-center">
+              <div className="pt-3 border-t border-slate-200 text-[11px] opacity-90 flex justify-between items-center">
                 <span className="flex items-center gap-1 font-medium">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300" />
                   Server Verified
@@ -166,23 +166,23 @@ export default function WalletPage() {
             </Card>
 
             {/* Quick Stats Card */}
-            <Card className="p-4 border border-white/10 divide-y divide-white/10 text-xs bg-slate-900/80 backdrop-blur-xl">
+            <Card className="p-4 border border-slate-200 divide-y divide-slate-200 text-xs bg-white backdrop-blur-xl">
               <div className="py-2.5 flex justify-between items-center">
-                <span className="text-slate-400">Lifetime Credited</span>
+                <span className="text-slate-500">Lifetime Credited</span>
                 <span className="font-bold text-emerald-400">+₹{creditedRupees}</span>
               </div>
               <div className="py-2.5 flex justify-between items-center">
-                <span className="text-slate-400">Lifetime Debited</span>
+                <span className="text-slate-500">Lifetime Debited</span>
                 <span className="font-bold text-rose-400">-₹{debitedRupees}</span>
               </div>
               <div className="py-2.5 flex justify-between items-center">
-                <span className="text-slate-400">Total Transactions</span>
-                <span className="font-bold text-white">{summary?.total_transactions || transactions.length}</span>
+                <span className="text-slate-500">Total Transactions</span>
+                <span className="font-bold text-[#18384e]">{summary?.total_transactions || transactions.length}</span>
               </div>
             </Card>
 
             {/* Security Notice */}
-            <div className="p-3.5 rounded-xl bg-slate-900/60 border border-white/10 text-xs text-slate-300 flex items-start gap-2.5">
+            <div className="p-3.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 flex items-start gap-2.5">
               <ShieldAlert className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
               <p className="leading-relaxed">
                 Your wallet is secured with an authoritative, append-only ledger. All credits and deductions are recorded with immutable transaction identifiers.
@@ -195,7 +195,7 @@ export default function WalletPage() {
                 <Gift className="w-4 h-4 text-amber-400" />
                 <span>Claim Center</span>
               </div>
-              <p className="text-slate-300 leading-relaxed text-[11px]">
+              <p className="text-slate-600 leading-relaxed text-[11px]">
                 Active VIP passholder? Claim your periodic money drops directly into your wallet.
               </p>
               <Link
@@ -208,17 +208,17 @@ export default function WalletPage() {
           </div>
 
           {/* Right Column: Transaction Ledger Table with Search & Filter Tabs */}
-          <Card className="p-6 md:col-span-2 border border-white/10 bg-slate-900/80 backdrop-blur-xl space-y-4">
+          <Card className="p-6 md:col-span-2 border border-slate-200 bg-white backdrop-blur-xl space-y-4">
             {/* Header + Filter Tabs */}
-            <div className="space-y-3 pb-3 border-b border-white/10">
+            <div className="space-y-3 pb-3 border-b border-slate-200">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <History className="w-4 h-4 text-emerald-400" />
-                  <h3 className="font-bold text-white text-sm uppercase tracking-wider">
+                  <h3 className="font-bold text-[#18384e] text-sm uppercase tracking-wider">
                     Transaction Ledger
                   </h3>
                 </div>
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-slate-500">
                   {filteredTransactions.length} of {transactions.length} records
                 </span>
               </div>
@@ -226,18 +226,18 @@ export default function WalletPage() {
               {/* Search Bar + Tabs */}
               <div className="flex flex-col sm:flex-row gap-2">
                 <div className="relative flex-1">
-                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search by ID, reason, or notes..."
-                    className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-white/10 focus:outline-none focus:border-emerald-500 bg-slate-950/60 text-white placeholder-slate-500"
+                    className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:border-emerald-500 bg-slate-50 text-white placeholder-slate-500"
                   />
                   {searchQuery && (
                     <button
                       onClick={() => setSearchQuery('')}
-                      className="text-xs text-slate-400 hover:text-white absolute right-2.5 top-1/2 -translate-y-1/2"
+                      className="text-xs text-slate-500 hover:text-white absolute right-2.5 top-1/2 -translate-y-1/2"
                     >
                       ×
                     </button>
@@ -252,7 +252,7 @@ export default function WalletPage() {
                       className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                         filterType === tab
                           ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                          : 'bg-white/5 text-slate-300 hover:bg-white/10 border border-white/5'
+                          : 'bg-white/5 text-slate-600 hover:bg-white/10 border border-slate-100'
                       }`}
                     >
                       {tab === 'ALL' ? 'All' : tab.charAt(0) + tab.slice(1).toLowerCase() + 's'}
@@ -266,17 +266,17 @@ export default function WalletPage() {
             {filteredTransactions.length === 0 ? (
               <div className="py-12 text-center space-y-2">
                 <Coins className="w-10 h-10 text-slate-600 mx-auto" />
-                <p className="text-sm font-bold text-white">
+                <p className="text-sm font-bold text-[#18384e]">
                   {transactions.length === 0 ? 'No transactions recorded yet' : 'No matching transactions'}
                 </p>
-                <p className="text-xs text-slate-400 max-w-sm mx-auto">
+                <p className="text-xs text-slate-500 max-w-sm mx-auto">
                   {transactions.length === 0
                     ? 'Your wallet is ready with ₹0.00. Credits from purchases, promotional rewards, and refunds will appear here.'
                     : 'Try adjusting your search query or tab filter.'}
                 </p>
               </div>
             ) : (
-              <div className="divide-y divide-white/10 max-h-[520px] overflow-y-auto pr-1">
+              <div className="divide-y divide-slate-200 max-h-[520px] overflow-y-auto pr-1">
                 {filteredTransactions.map((txn) => {
                   const isCredit = txn.direction === 'CREDIT';
                   const amtRupees = (txn.amount_paise / 100).toFixed(2);
@@ -310,11 +310,11 @@ export default function WalletPage() {
                         </div>
 
                         <div className="min-w-0">
-                          <p className="font-bold text-white truncate">
+                          <p className="font-bold text-[#18384e] truncate">
                             {txn.reason || txn.description || 'Wallet Transaction'}
                           </p>
-                          <div className="flex flex-wrap items-center gap-2 mt-0.5 text-[11px] text-slate-400">
-                            <span className="font-mono text-slate-400 inline-flex items-center gap-1">
+                          <div className="flex flex-wrap items-center gap-2 mt-0.5 text-[11px] text-slate-500">
+                            <span className="font-mono text-slate-500 inline-flex items-center gap-1">
                               {txn.transaction_id}
                               <button
                                 type="button"
@@ -334,7 +334,7 @@ export default function WalletPage() {
                             {txn.transaction_type && (
                               <>
                                 <span>&bull;</span>
-                                <span className="uppercase text-[10px] font-semibold text-slate-400">
+                                <span className="uppercase text-[10px] font-semibold text-slate-500">
                                   {txn.transaction_type}
                                 </span>
                               </>
@@ -351,7 +351,7 @@ export default function WalletPage() {
                         >
                           {isCredit ? '+' : '-'}₹{amtRupees}
                         </span>
-                        <p className="text-[10px] text-slate-400 mt-0.5 font-mono">
+                        <p className="text-[10px] text-slate-500 mt-0.5 font-mono">
                           Bal: ₹{(txn.balance_after_paise / 100).toFixed(2)}
                         </p>
                       </div>

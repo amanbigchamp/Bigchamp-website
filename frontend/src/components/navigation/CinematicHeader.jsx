@@ -84,9 +84,10 @@ const getCategoryMeta = (cat = {}) => {
   };
 };
 
-export function CinematicHeader() {
+export function CinematicHeader({ variant }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const isLight = variant !== 'dark';
   const dropdownRef = useRef(null);
   const catMenuRef = useRef(null);
 
@@ -176,9 +177,13 @@ export function CinematicHeader() {
       {/* Sleek, Clean Master Commerce Navigation Bar */}
       <div
         className={`transition-all duration-300 border-b ${
-          isScrolled
-            ? 'bg-slate-950/95 backdrop-blur-2xl border-white/10 shadow-2xl'
-            : 'bg-slate-950/80 backdrop-blur-xl border-white/10 shadow-lg'
+          isLight
+            ? isScrolled
+              ? 'bg-white/95 backdrop-blur-2xl border-slate-200/90 shadow-sm'
+              : 'bg-white/85 backdrop-blur-xl border-slate-200/60 shadow-xs'
+            : isScrolled
+              ? 'bg-slate-950/95 backdrop-blur-2xl border-white/10 shadow-2xl'
+              : 'bg-slate-950/80 backdrop-blur-xl border-white/10 shadow-lg'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -195,18 +200,28 @@ export function CinematicHeader() {
 
               <Link to="/" className="flex items-center gap-3 group">
                 <img
-                  src="/assets/logo_emblem.png"
+                  src={isLight ? "/assets/brand_emblem_v2.png" : "/assets/brand_emblem_light_v2.png"}
                   alt="Bigchamp Winged Crest"
-                  className="h-9 w-auto filter drop-shadow-[0_2px_12px_rgba(0,240,255,0.4)] group-hover:scale-105 transition-transform shrink-0"
+                  className={`h-9 w-auto group-hover:scale-105 transition-transform shrink-0 ${
+                    isLight
+                      ? 'drop-shadow-[0_1px_3px_rgba(24,56,78,0.15)]'
+                      : 'filter drop-shadow-[0_2px_12px_rgba(0,240,255,0.4)]'
+                  }`}
                   onError={(e) => {
-                    e.currentTarget.src = '/assets/logo.png';
+                    e.currentTarget.src = '/assets/brand_logo_v2.png';
                   }}
                 />
                 <div className="flex flex-col">
-                  <span className="font-extrabold text-xl sm:text-2xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-300 font-display leading-tight italic drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+                  <span className={`font-extrabold text-xl sm:text-2xl tracking-wider font-display leading-tight italic ${
+                    isLight
+                      ? 'text-[#18384e]'
+                      : 'text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]'
+                  }`}>
                     BIGCHAMP
                   </span>
-                  <span className="text-[9px] font-mono uppercase tracking-[0.25em] text-cyan-400 -mt-0.5 hidden sm:block font-bold">
+                  <span className={`text-[9px] font-mono uppercase tracking-[0.25em] -mt-0.5 hidden sm:block font-bold ${
+                    isLight ? 'text-[#2f7d94]' : 'text-cyan-400'
+                  }`}>
                     Sports Commerce
                   </span>
                 </div>
@@ -219,8 +234,12 @@ export function CinematicHeader() {
                 to="/store"
                 className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold tracking-wider uppercase transition-colors ${
                   location.pathname === '/store' && !location.search.includes('category=')
-                    ? 'text-cyan-400 bg-white/5'
-                    : 'text-slate-300 hover:text-white hover:bg-white/5'
+                    ? isLight
+                      ? 'text-[#2f7d94] bg-slate-100/90 font-black'
+                      : 'text-cyan-400 bg-white/5'
+                    : isLight
+                      ? 'text-[#18384e] hover:text-[#2f7d94] hover:bg-slate-100/60'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
                 }`}
               >
                 Store
@@ -233,8 +252,12 @@ export function CinematicHeader() {
                   onClick={() => setCatMenuOpen(!catMenuOpen)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold tracking-wider uppercase transition-colors flex items-center gap-1.5 cursor-pointer ${
                     catMenuOpen || (location.pathname === '/store' && location.search.includes('category='))
-                      ? 'text-cyan-400 bg-white/5'
-                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                      ? isLight
+                        ? 'text-[#2f7d94] bg-slate-100/90 font-black'
+                        : 'text-cyan-400 bg-white/5'
+                      : isLight
+                        ? 'text-[#18384e] hover:text-[#2f7d94] hover:bg-slate-100/60'
+                        : 'text-slate-300 hover:text-white hover:bg-white/5'
                   }`}
                 >
                   <span>Categories</span>
@@ -242,22 +265,22 @@ export function CinematicHeader() {
                 </button>
 
                 {catMenuOpen && (
-                  <div className="absolute top-full left-0 mt-3 w-[540px] bg-[#060b17] rounded-2xl border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.95)] z-[100] animate-in fade-in zoom-in-95 duration-150 overflow-hidden">
+                  <div className={`absolute top-full left-0 mt-3 w-[540px] rounded-2xl border z-[100] animate-in fade-in zoom-in-95 duration-150 overflow-hidden ${isLight ? "bg-white border-slate-200 shadow-2xl" : "bg-[#060b17] border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.95)]"}`}>
                     {/* Top Bar: Clean Disciplines Title & Count */}
-                    <div className="flex items-center justify-between px-5 py-3 border-b border-white/10 bg-[#0a1022]">
+                    <div className={`flex items-center justify-between px-5 py-3 border-b ${isLight ? "bg-slate-50 border-slate-100 text-[#18384e]" : "bg-[#0a1022] border-white/10 text-white"}`}>
                       <div className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(0,240,255,1)]" />
-                        <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-slate-200 font-bold">
+                        <span className={`w-2 h-2 rounded-full ${isLight ? "bg-[#2f7d94]" : "bg-cyan-400 shadow-[0_0_10px_rgba(0,240,255,1)]"}`} />
+                        <span className={`text-[11px] font-mono uppercase tracking-[0.2em] font-bold ${isLight ? "text-[#18384e]" : "text-slate-200"}`}>
                           Sports Disciplines &amp; Catalog
                         </span>
                       </div>
-                      <span className="text-[10px] font-mono text-cyan-400 font-semibold bg-cyan-400/10 px-2 py-0.5 rounded border border-cyan-400/20">
+                      <span className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded border ${isLight ? "text-[#2f7d94] bg-[#2f7d94]/10 border-[#2f7d94]/20" : "text-cyan-400 bg-cyan-400/10 border-cyan-400/20"}`}>
                         {categories.length} Verified Disciplines
                       </span>
                     </div>
 
                     {/* 2-Column Responsive Category Grid */}
-                    <div className="p-4 grid grid-cols-2 gap-3 bg-[#060b17]">
+                    <div className={`p-4 grid grid-cols-2 gap-3 ${isLight ? "bg-white" : "bg-[#060b17]"}`}>
                       {categories.map((cat) => {
                         const catName = cat.name || cat.slug || 'Category';
                         const meta = getCategoryMeta(cat);
@@ -268,7 +291,11 @@ export function CinematicHeader() {
                             key={cat._id || cat.slug || catName}
                             to={`/store?category=${encodeURIComponent(catName)}`}
                             onClick={() => setCatMenuOpen(false)}
-                            className="group flex flex-col justify-between p-3.5 rounded-xl bg-[#0d1629] hover:bg-[#13203c] border border-white/10 hover:border-cyan-400/50 transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md"
+                            className={`group flex flex-col justify-between p-3.5 rounded-xl border transition-all duration-200 cursor-pointer shadow-xs hover:shadow-md ${
+                              isLight
+                                ? "bg-slate-50/80 hover:bg-slate-100 border-slate-200/90 hover:border-[#2f7d94]/50"
+                                : "bg-[#0d1629] hover:bg-[#13203c] border-white/10 hover:border-cyan-400/50"
+                            }`}
                           >
                             <div className="space-y-2">
                               <div className="flex items-center justify-between">
@@ -276,27 +303,33 @@ export function CinematicHeader() {
                                   <IconComp className="w-4 h-4" strokeWidth={2.2} />
                                 </div>
                                 {meta.badge && (
-                                  <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded bg-white/5 text-cyan-300 border border-white/10 tracking-widest">
+                                  <span className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded border tracking-widest ${
+                                    isLight ? "bg-[#d97862]/10 text-[#d97862] border-[#d97862]/20" : "bg-white/5 text-cyan-300 border-white/10"
+                                  }`}>
                                     {meta.badge}
                                   </span>
                                 )}
                               </div>
                               <div>
-                                <div className="text-xs font-bold text-white group-hover:text-cyan-300 transition-colors uppercase tracking-wider font-display">
+                                <div className={`text-xs font-bold transition-colors uppercase tracking-wider font-display ${
+                                  isLight ? "text-[#18384e] group-hover:text-[#2f7d94]" : "text-white group-hover:text-cyan-300"
+                                }`}>
                                   {catName}
                                 </div>
-                                <div className="text-[11px] text-slate-300 line-clamp-2 leading-relaxed mt-1">
+                                <div className={`text-[11px] line-clamp-2 leading-relaxed mt-1 ${isLight ? "text-slate-500" : "text-slate-300"}`}>
                                   {meta.desc}
                                 </div>
                               </div>
                             </div>
-                            <div className="flex items-center justify-between mt-3 pt-2 border-t border-white/10 text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors">
+                            <div className={`flex items-center justify-between mt-3 pt-2 border-t text-[11px] transition-colors ${
+                              isLight ? "border-slate-200 text-slate-500 group-hover:text-[#2f7d94]" : "border-white/10 text-slate-400 group-hover:text-cyan-300"
+                            }`}>
                               <span className="font-medium">
                                 {typeof itemCount === 'number' && itemCount > 0
                                   ? `${itemCount} Pro Items`
                                   : 'Tournament Grade'}
                               </span>
-                              <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all" />
+                              <ChevronRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                             </div>
                           </Link>
                         );
@@ -304,15 +337,19 @@ export function CinematicHeader() {
                     </div>
 
                     {/* Bottom Action Strip */}
-                    <div className="flex items-center justify-between px-5 py-3.5 bg-[#030712] border-t border-white/10">
-                      <div className="flex items-center gap-2 text-xs text-slate-400">
-                        <Sparkles className="w-4 h-4 text-cyan-400 shrink-0" />
+                    <div className={`flex items-center justify-between px-5 py-3.5 border-t ${
+                      isLight ? "bg-slate-50 border-slate-100 text-slate-600" : "bg-[#030712] border-white/10 text-slate-400"
+                    }`}>
+                      <div className="flex items-center gap-2 text-xs">
+                        <Sparkles className={`w-4 h-4 shrink-0 ${isLight ? "text-[#d97862]" : "text-cyan-400"}`} />
                         <span>100% Match Grade &amp; Coach Tested</span>
                       </div>
                       <Link
                         to="/store"
                         onClick={() => setCatMenuOpen(false)}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-400 hover:text-cyan-300 transition-colors uppercase tracking-wider font-mono group"
+                        className={`inline-flex items-center gap-1.5 text-xs font-bold transition-colors uppercase tracking-wider font-mono group ${
+                          isLight ? "text-[#2f7d94] hover:text-[#18384e]" : "text-cyan-400 hover:text-cyan-300"
+                        }`}
                       >
                         <span>Explore Full Store</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -326,8 +363,12 @@ export function CinematicHeader() {
                 to="/dormitory"
                 className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold tracking-wider uppercase transition-colors ${
                   location.pathname === '/dormitory'
-                    ? 'text-cyan-400 bg-white/5'
-                    : 'text-slate-300 hover:text-white hover:bg-white/5'
+                    ? isLight
+                      ? 'text-[#2f7d94] bg-slate-100/90 font-black'
+                      : 'text-cyan-400 bg-white/5'
+                    : isLight
+                      ? 'text-[#18384e] hover:text-[#2f7d94] hover:bg-slate-100/60'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
                 }`}
               >
                 Stays
@@ -337,8 +378,12 @@ export function CinematicHeader() {
                 to="/physio"
                 className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold tracking-wider uppercase transition-colors ${
                   location.pathname === '/physio'
-                    ? 'text-cyan-400 bg-white/5'
-                    : 'text-slate-300 hover:text-white hover:bg-white/5'
+                    ? isLight
+                      ? 'text-[#2f7d94] bg-slate-100/90 font-black'
+                      : 'text-cyan-400 bg-white/5'
+                    : isLight
+                      ? 'text-[#18384e] hover:text-[#2f7d94] hover:bg-slate-100/60'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
                 }`}
               >
                 Medical
@@ -348,8 +393,10 @@ export function CinematicHeader() {
                 to="/offers"
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold tracking-wider uppercase transition-colors ${
                   location.pathname === '/offers'
-                    ? 'text-cyan-300 bg-cyan-400/20'
-                    : 'text-cyan-400 hover:text-cyan-300 hover:bg-cyan-400/10'
+                    ? 'text-[#d97862] bg-[#d97862]/15 font-bold'
+                    : isLight
+                      ? 'text-[#d97862] hover:bg-[#d97862]/10'
+                      : 'text-cyan-400 hover:text-cyan-300 hover:bg-cyan-400/10'
                 }`}
               >
                 <Flame className="w-3.5 h-3.5 animate-pulse" />
@@ -360,8 +407,12 @@ export function CinematicHeader() {
                 to="/membership"
                 className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold tracking-wider uppercase transition-colors ${
                   location.pathname === '/membership'
-                    ? 'text-cyan-400 bg-white/5'
-                    : 'text-slate-300 hover:text-white hover:bg-white/5'
+                    ? isLight
+                      ? 'text-[#2f7d94] bg-slate-100/90 font-black'
+                      : 'text-cyan-400 bg-white/5'
+                    : isLight
+                      ? 'text-[#18384e] hover:text-[#2f7d94] hover:bg-slate-100/60'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
                 }`}
               >
                 Membership
@@ -396,7 +447,11 @@ export function CinematicHeader() {
               ) : (
                 <button
                   onClick={() => setSearchOpen(true)}
-                  className="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer flex items-center justify-center"
+                  className={`p-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center ${
+                    isLight
+                      ? 'text-slate-700 hover:text-[#18384e] hover:bg-slate-100'
+                      : 'text-slate-300 hover:text-white hover:bg-white/10'
+                  }`}
                   aria-label="Search Catalog"
                   title="Search gear"
                 >
@@ -407,13 +462,21 @@ export function CinematicHeader() {
               {/* Shopping Cart Button */}
               <Link
                 to="/cart"
-                className="relative p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors flex items-center justify-center cursor-pointer group"
+                className={`relative p-2 rounded-xl transition-colors flex items-center justify-center cursor-pointer group ${
+                  isLight
+                    ? 'text-[#18384e] hover:text-[#2f7d94] hover:bg-slate-100'
+                    : 'text-cyan-400 hover:text-white hover:bg-white/10'
+                }`}
                 aria-label={`Shopping Cart, ${totalCartItems} items`}
                 title="View Shopping Cart"
               >
-                <ShoppingBag className="w-5 h-5 text-cyan-400 group-hover:scale-105 transition-transform" />
+                <ShoppingBag className="w-5 h-5 group-hover:scale-105 transition-transform" />
                 {totalCartItems > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-cyan-400 text-slate-950 text-[10px] font-black min-w-[19px] h-[19px] px-1 rounded-full flex items-center justify-center shadow-lg ring-2 ring-slate-950 leading-none">
+                  <span className={`absolute -top-1 -right-1 text-[10px] font-black min-w-[19px] h-[19px] px-1 rounded-full flex items-center justify-center shadow-md leading-none ${
+                    isLight
+                      ? 'bg-[#d97862] text-white ring-2 ring-white'
+                      : 'bg-cyan-400 text-slate-950 ring-2 ring-slate-950'
+                  }`}>
                     {totalCartItems > 99 ? '99+' : totalCartItems}
                   </span>
                 )}
@@ -457,7 +520,7 @@ export function CinematicHeader() {
                   </button>
 
                   {userDropdownOpen && (
-                    <div className="absolute right-0 mt-2 w-64 bg-slate-950/95 backdrop-blur-2xl rounded-2xl border border-white/15 p-2 shadow-2xl z-50 text-xs animate-in fade-in zoom-in-95">
+                    <div className={`absolute right-0 mt-2 w-64 rounded-2xl border p-2 shadow-2xl z-50 text-xs animate-in fade-in zoom-in-95 ${isLight ? "bg-white border-slate-200 text-[#18384e]" : "bg-slate-950/95 backdrop-blur-2xl border-white/15 text-slate-300"}`}>
                       <div className="p-3 border-b border-white/10">
                         <div className="font-bold text-white truncate font-display">
                           {user?.full_name || 'Champion Athlete'}
@@ -557,15 +620,23 @@ export function CinematicHeader() {
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <Link
                     to="/login"
-                    className="px-2.5 sm:px-3 py-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 border border-white/10 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                    className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                      isLight
+                        ? 'text-[#18384e] hover:bg-slate-100 border border-slate-200'
+                        : 'text-slate-300 hover:text-white hover:bg-white/10 border border-white/10'
+                    }`}
                   >
                     Sign In
                   </Link>
                   <Link
                     to="/register"
-                    className="px-3 sm:px-3.5 py-1.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs uppercase tracking-wider transition-all shadow-md shadow-cyan-500/20 hover:scale-102 active:scale-95 flex items-center gap-1 cursor-pointer"
+                    className={`px-3 sm:px-3.5 py-1.5 rounded-xl font-black text-xs uppercase tracking-wider transition-all shadow-md hover:scale-102 active:scale-95 flex items-center gap-1 cursor-pointer ${
+                      isLight
+                        ? 'bg-[#d97862] hover:bg-[#c96853] text-white shadow-[#d97862]/20'
+                        : 'bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-cyan-500/20'
+                    }`}
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-slate-950 hidden xs:inline" />
+                    <Sparkles className={`w-3.5 h-3.5 hidden xs:inline ${isLight ? 'text-white' : 'text-slate-950'}`} />
                     <span>Sign Up</span>
                   </Link>
                 </div>
@@ -577,7 +648,7 @@ export function CinematicHeader() {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-slate-950/98 backdrop-blur-2xl border-b border-white/10 p-5 space-y-2 animate-in slide-in-from-top-4 duration-200 max-h-[calc(100vh-4rem)] overflow-y-auto">
+        <div className={`lg:hidden backdrop-blur-2xl border-b p-5 space-y-2 animate-in slide-in-from-top-4 duration-200 max-h-[calc(100vh-4rem)] overflow-y-auto ${isLight ? "bg-white/98 border-slate-200 text-[#18384e] shadow-xl" : "bg-slate-950/98 border-white/10 text-slate-300"}`}>
           <div className="space-y-1">
             <Link
               to="/store"

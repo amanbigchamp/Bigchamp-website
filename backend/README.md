@@ -39,12 +39,12 @@ Single FastAPI backend serving all 3 frontends (Customer, Admin, and Partner).
 
 5. **Run Server**:
    ```bash
-   uvicorn app.main:app --reload --port 3050
+   uvicorn app.main:app --reload --port 4050
    ```
 
 6. **API Documentation**:
-   - Swagger UI: [http://localhost:3050/docs](http://localhost:3050/docs)
-   - ReDoc: [http://localhost:3050/redoc](http://localhost:3050/redoc)
-   - Health check: [http://localhost:3050/api/v1/health](http://localhost:3050/api/v1/health)
-   - DB health check: [http://localhost:3050/api/v1/health/db](http://localhost:3050/api/v1/health/db)
+   - Swagger UI: [http://localhost:4050/docs](http://localhost:4050/docs)
+   - ReDoc: [http://localhost:4050/redoc](http://localhost:4050/redoc)
+   - Health check: [http://localhost:4050/api/v1/health](http://localhost:4050/api/v1/health)
+   - DB health check: [http://localhost:4050/api/v1/health/db](http://localhost:4050/api/v1/health/db)
 

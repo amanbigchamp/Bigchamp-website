@@ -1,28 +1,19 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useSettingsStore } from '../../store/settingsStore';
+import { BrandLockup } from '../brand/BrandLockup';
 
 export function LandingFooter() {
   const { getSiteContact } = useSettingsStore();
   const contact = getSiteContact();
 
   return (
-    <footer className="relative z-20 py-12 px-4 sm:px-6 text-slate-400 text-xs border-t border-white/10 bg-[#02050b]/95 backdrop-blur-2xl">
+    <footer className="relative z-20 py-12 px-4 sm:px-6 text-slate-600 text-xs border-t border-[#e3e4dc] bg-[#fffdf8]">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
         {/* Column 1: Brand & Promise */}
         <div className="text-left">
-          <div className="flex items-center gap-2.5 mb-3">
-            <img
-              src="/assets/logo.png"
-              alt="Bigchamp Logo"
-              className="h-8 w-auto opacity-95"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
-            />
-            <span className="font-syne font-black text-white tracking-widest text-lg">
-              BIG<span className="text-amber-400">CHAMP</span>
-            </span>
+          <div className="mb-3">
+            <BrandLockup tagline="Born to win • Sarhad se stadium tak" />
           </div>
           <p className="text-slate-400 text-xs leading-relaxed mb-4 max-w-sm">
             Born to Win. India ka pehla unified sports, student aur defense ecosystem. Match-grade gear, tournament hostel stays, aur certified physio recovery.

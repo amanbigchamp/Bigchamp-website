@@ -63,7 +63,7 @@ python scripts/dr_drill.py --archive backups/backup_YYYYMMDD_HHMMSS/BC-BKP-YYYYM
 ```
 
 ### Post-Restore Verification Checklist:
-1. Validate health readiness: `GET http://localhost:3050/api/v1/health/ready` (HTTP 200).
-2. Validate diagnostics: `GET http://localhost:3050/api/v1/health/diagnostics`.
-3. Run financial reconciliation scan: `GET http://localhost:3050/api/v1/finance/admin/reconciliation/run`.
+1. Validate health readiness: `GET http://localhost:4050/api/v1/health/ready` (HTTP 200).
+2. Validate diagnostics: `GET http://localhost:4050/api/v1/health/diagnostics`.
+3. Run financial reconciliation scan: `GET http://localhost:4050/api/v1/finance/admin/reconciliation/run`.
 4. Verify wallet ledger integrity: `python test_phase5_7_financial_hardening_suite.py`.

@@ -34,9 +34,7 @@ export default function AdminLoginPage() {
     <div className="min-h-screen flex items-center justify-center p-4 bg-slate-50">
       <Card className="w-full max-w-sm p-6 sm:p-7 shadow-xs">
         <div className="mb-6 text-center">
-          <div className="w-10 h-10 rounded-lg bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-sm mx-auto mb-3 shadow-2xs">
-            BC
-          </div>
+          <img src="/assets/bigchamp-brand.svg" alt="BIGCHAMP" className="w-44 h-auto mx-auto mb-4 object-contain" />
           <h1 className="text-xl font-semibold text-slate-900 tracking-tight">Admin Sign In</h1>
           <p className="text-xs text-slate-500 mt-1">
             Sign in to access your administrative dashboard

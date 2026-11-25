@@ -12,7 +12,7 @@ import json
 import uuid
 import requests
 
-BASE_URL = "http://localhost:3050"
+BASE_URL = "http://localhost:4050"
 API_URL = f"{BASE_URL}/api/v1"
 ADMIN_EMAIL = "admin@bigchamp.in"
 ADMIN_PASS = "Admin@123"
@@ -190,7 +190,7 @@ class Phase55SecurityReadinessRunner:
             options_res = requests.options(
                 f"{API_URL}/products",
                 headers={
-                    "Origin": "http://localhost:3000",
+                    "Origin": "http://localhost:4000",
                     "Access-Control-Request-Method": "GET",
                 },
             )

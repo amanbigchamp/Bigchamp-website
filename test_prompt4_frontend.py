@@ -19,13 +19,13 @@ def test_frontend_serving():
     # 1. Test Nginx HTTP serving of Frontend on port 3000
     print("\n--- 1. Testing HTTP Serving on Port 3000 ---")
     urls_to_test = [
-        ("Root /", "http://localhost:3000/"),
-        ("Register /register", "http://localhost:3000/register"),
-        ("Verify OTP /register/verify-otp", "http://localhost:3000/register/verify-otp"),
-        ("Password /register/password", "http://localhost:3000/register/password"),
-        ("Success /register/success", "http://localhost:3000/register/success"),
-        ("Login /login", "http://localhost:3000/login"),
-        ("Dashboard /dashboard", "http://localhost:3000/dashboard"),
+        ("Root /", "http://localhost:4000/"),
+        ("Register /register", "http://localhost:4000/register"),
+        ("Verify OTP /register/verify-otp", "http://localhost:4000/register/verify-otp"),
+        ("Password /register/password", "http://localhost:4000/register/password"),
+        ("Success /register/success", "http://localhost:4000/register/success"),
+        ("Login /login", "http://localhost:4000/login"),
+        ("Dashboard /dashboard", "http://localhost:4000/dashboard"),
     ]
 
     all_http_ok = True

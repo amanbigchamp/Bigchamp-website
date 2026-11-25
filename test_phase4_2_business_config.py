@@ -39,7 +39,7 @@ try:
 except Exception:
     pass
 
-BASE_API = "http://localhost:3050/api/v1"
+BASE_API = "http://localhost:4050/api/v1"
 ADMIN_EMAIL = "admin@bigchamp.in"
 ADMIN_PASS = "Admin@123"
 CUST_EMAIL = "freeuser@bigchamp.in"

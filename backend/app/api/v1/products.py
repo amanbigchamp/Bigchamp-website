@@ -5,6 +5,7 @@ from bson import ObjectId
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from app.core.database import db
 from app.core.dependencies import get_current_admin, get_optional_current_user
+from app.core.cache import cache_get, cache_set, cache_delete
 from app.schemas.product_schema import ProductCreateRequest, ProductUpdateRequest, StockAdjustRequest
 from app.services.inventory_service import record_stock_change, get_inventory_logs, get_low_stock_products
 from app.services.order_service import check_cookey_eligibility
@@ -48,6 +49,24 @@ async def get_products(
     ids: Optional[str] = Query(None, description="Comma-separated product IDs or slugs to filter"),
 ):
     """Retrieve catalog products matching filters, active state, and pagination."""
+    is_default_public = (
+        active in (True, None)
+        and not ids
+        and not search
+        and not category
+        and not sport
+        and is_cookey is None
+        and featured is None
+        and not sort
+        and skip == 0
+        and limit in (50, 100)
+    )
+    cache_key = f"products:public:{limit}" if is_default_public else None
+    if cache_key:
+        cached = await cache_get(cache_key)
+        if cached is not None:
+            return cached
+
     query = {}
     if active is not None:
         query["active"] = active
@@ -99,6 +118,8 @@ async def get_products(
     products = []
     async for doc in cursor:
         products.append(serialize_doc(doc))
+    if cache_key:
+        await cache_set(cache_key, products, ttl_seconds=45)
     return products
 
 
@@ -107,6 +128,34 @@ async def get_cookey_eligibility(current_user: Optional[dict] = Depends(get_opti
     """Evaluate whether customer has active membership and can purchase Cookey under DB weekly cooldown."""
     user_id = current_user.get("id") if current_user else None
     return await check_cookey_eligibility(user_id)
+
+
+@router.get("/{id_or_slug}/recommended", summary="Get recommended products for a product")
+async def get_recommended_products(id_or_slug: str, limit: int = Query(8, ge=1, le=20)):
+    """Return active recommended products prioritizing same category, excluding current product."""
+    query = get_id_or_slug_query(id_or_slug)
+    current = await db.products.find_one(query)
+    if not current:
+        raise HTTPException(status_code=404, detail=f"Product '{id_or_slug}' not found")
+
+    current_id = current["_id"]
+    category = current.get("category")
+    results = []
+    seen = {current_id}
+
+    if category:
+        cursor = db.products.find({"active": True, "category": category, "_id": {"$ne": current_id}}).sort([("featured", -1), ("created_at", -1)]).limit(limit)
+        async for doc in cursor:
+            seen.add(doc["_id"])
+            results.append(serialize_doc(doc))
+
+    if len(results) < limit:
+        remaining = limit - len(results)
+        cursor = db.products.find({"active": True, "_id": {"$nin": list(seen)}}).sort([("featured", -1), ("created_at", -1)]).limit(remaining)
+        async for doc in cursor:
+            results.append(serialize_doc(doc))
+
+    return results
 
 
 @router.get("/{id_or_slug}", summary="Get product details by slug or ID")
@@ -176,14 +225,22 @@ async def create_product(
     new_doc = {
         "name": payload.name.strip(),
         "slug": slug,
+        "subtitle": payload.subtitle.strip() if payload.subtitle else "",
+        "brand": payload.brand.strip() if payload.brand else "BIGCHAMP",
         "description": payload.description.strip() if payload.description else "",
         "category": category_upper,
         "sport": payload.sport.strip().lower() if payload.sport else "general",
         "sku": sku_val,
         "price_paise": payload.price_paise,
+        "compare_at_price_paise": payload.compare_at_price_paise,
         "member_price_paise": member_price,
         "stock": payload.stock,
         "images": payload.images or [],
+        "sizes": [s.strip() for s in (payload.sizes or []) if s.strip()],
+        "colors": [c.strip() for c in (payload.colors or []) if c.strip()],
+        "highlights": [h.strip() for h in (payload.highlights or []) if h.strip()],
+        "specifications": {k.strip(): str(v).strip() for k, v in (payload.specifications or {}).items() if k.strip() and str(v).strip()},
+        "shipping_info": payload.shipping_info.strip() if payload.shipping_info else "",
         "is_cookey": payload.is_cookey,
         "featured": payload.featured,
         "active": payload.active,
@@ -193,6 +250,7 @@ async def create_product(
     }
 
     result = await db.products.insert_one(new_doc)
+    await cache_delete("products:public:50", "products:public:100", "categories:public")
     created = await db.products.find_one({"_id": result.inserted_id})
     return serialize_doc(created)
 
@@ -221,6 +279,10 @@ async def update_product(
                 raise HTTPException(status_code=409, detail=f"Product slug '{new_slug}' already exists")
             update_fields["slug"] = new_slug
 
+    if payload.subtitle is not None:
+        update_fields["subtitle"] = payload.subtitle.strip()
+    if payload.brand is not None:
+        update_fields["brand"] = payload.brand.strip() or "BIGCHAMP"
     if payload.description is not None:
         update_fields["description"] = payload.description.strip()
 
@@ -240,12 +302,24 @@ async def update_product(
 
     if payload.price_paise is not None:
         update_fields["price_paise"] = payload.price_paise
+    if payload.compare_at_price_paise is not None:
+        update_fields["compare_at_price_paise"] = payload.compare_at_price_paise
     if payload.member_price_paise is not None:
         update_fields["member_price_paise"] = payload.member_price_paise
     if payload.stock is not None:
         update_fields["stock"] = payload.stock
     if payload.images is not None:
         update_fields["images"] = payload.images
+    if payload.sizes is not None:
+        update_fields["sizes"] = [s.strip() for s in payload.sizes if s.strip()]
+    if payload.colors is not None:
+        update_fields["colors"] = [c.strip() for c in payload.colors if c.strip()]
+    if payload.highlights is not None:
+        update_fields["highlights"] = [h.strip() for h in payload.highlights if h.strip()]
+    if payload.specifications is not None:
+        update_fields["specifications"] = {k.strip(): str(v).strip() for k, v in payload.specifications.items() if k.strip() and str(v).strip()}
+    if payload.shipping_info is not None:
+        update_fields["shipping_info"] = payload.shipping_info.strip()
     if payload.is_cookey is not None:
         update_fields["is_cookey"] = payload.is_cookey
     if payload.featured is not None:
@@ -261,6 +335,7 @@ async def update_product(
         {"$set": update_fields},
         return_document=True,
     )
+    await cache_delete("products:public:50", "products:public:100", "categories:public")
     return serialize_doc(updated)
 
 
@@ -284,6 +359,7 @@ async def toggle_product_archive(
         {"$set": {"active": new_active, "updated_at": now, "updated_by": current_admin.get("email", "admin")}},
         return_document=True,
     )
+    await cache_delete("products:public:50", "products:public:100", "categories:public")
     return serialize_doc(updated)
 
 
@@ -301,6 +377,7 @@ async def delete_product(
 
     if hard_delete:
         await db.products.delete_one({"_id": existing["_id"]})
+        await cache_delete("products:public:50", "products:public:100", "categories:public")
         return {"message": f"Product '{existing.get('name')}' permanently deleted", "deleted": True}
 
     now = datetime.now(timezone.utc)
@@ -308,6 +385,7 @@ async def delete_product(
         {"_id": existing["_id"]},
         {"$set": {"active": False, "updated_at": now, "updated_by": current_admin.get("email", "admin")}},
     )
+    await cache_delete("products:public:50", "products:public:100", "categories:public")
     return {"message": f"Product '{existing.get('name')}' archived", "archived": True}
 
 

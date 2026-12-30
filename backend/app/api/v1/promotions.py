@@ -5,6 +5,7 @@ from bson import ObjectId
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from app.core.database import db
 from app.core.dependencies import get_current_admin
+from app.core.cache import cache_get, cache_set
 from app.schemas.promotion_schema import (
     PromotionalPopupCreateRequest,
     PromotionalPopupUpdateRequest,
@@ -134,6 +135,9 @@ async def delete_popup(
 @router.get("/offers", summary="Get all current promotions and offers (Public)")
 async def get_current_offers():
     """Retrieve verified active promotions, coupons, and rules for /offers page."""
+    cached = await cache_get("promotions:offers:public")
+    if cached is not None:
+        return cached
     # 1. Active Marketing Coupons from db.coupons (exclude internal test artifacts)
     coupons = []
     c_cursor = db.coupons.find({
@@ -193,4 +197,5 @@ async def get_current_offers():
         },
     }
 
+    await cache_set("promotions:offers:public", offers, ttl_seconds=30)
     return offers

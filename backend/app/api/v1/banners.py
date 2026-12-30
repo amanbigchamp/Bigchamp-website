@@ -30,24 +30,8 @@ async def get_banners(
     position: Optional[str] = Query(None, description="Filter by banner position slot"),
     include_inactive: bool = Query(False, description="Include inactive/expired banners (admin)"),
 ):
-    """Retrieve active promotional banners matching position and schedule."""
-    query = {}
-    if not include_inactive:
-        now = datetime.now(timezone.utc)
-        query["active"] = True
-        query["$and"] = [
-            {"$or": [{"start_date": None}, {"start_date": {"$lte": now}}]},
-            {"$or": [{"end_date": None}, {"end_date": {"$gte": now}}]},
-        ]
-
-    if position:
-        query["position"] = position
-
-    cursor = db.banners.find(query).sort("order", 1)
-    banners = []
-    async for doc in cursor:
-        banners.append(serialize_doc(doc))
-    return banners
+    """Promotional banners feature is disabled."""
+    return []
 
 
 @router.post("", summary="Create a new promotional banner (Admin)", status_code=status.HTTP_201_CREATED)
@@ -55,16 +39,8 @@ async def create_banner(
     payload: BannerCreateRequest,
     current_admin: dict = Depends(get_current_admin),
 ):
-    """Create a new promotional banner in MongoDB."""
-    now = datetime.now(timezone.utc)
-    doc_data = payload.model_dump()
-    doc_data["created_at"] = now
-    doc_data["updated_at"] = now
-    doc_data["created_by"] = current_admin.get("email", "admin")
-
-    res = await db.banners.insert_one(doc_data)
-    doc_data["_id"] = str(res.inserted_id)
-    return doc_data
+    """Promotional banners feature is disabled."""
+    raise HTTPException(status_code=status.HTTP_410_GONE, detail="Promotional banners are disabled.")
 
 
 @router.put("/{banner_id}", summary="Update promotional banner (Admin)")

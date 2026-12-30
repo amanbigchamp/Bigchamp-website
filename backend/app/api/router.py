@@ -32,6 +32,8 @@ from app.api.v1.lucky_draw import router as lucky_draw_router
 from app.api.v1.media import router as media_router
 from app.api.v1.storefront import router as storefront_router, admin_router as storefront_admin_router
 from app.api.v1.promotions import router as promotions_router
+from app.api.v1.stays_medical import router as stays_medical_router
+from app.api.v1.portal import router as portal_router
 from app.api.v1.claim import customer_router as claim_customer_router, admin_router as claim_admin_router
 from app.api.v1.cookey import customer_router as cookey_customer_router, admin_router as cookey_admin_router
 
@@ -55,6 +57,8 @@ api_router.include_router(media_router, prefix="/v1")
 api_router.include_router(storefront_router, prefix="/v1")
 api_router.include_router(storefront_admin_router, prefix="/v1")
 api_router.include_router(promotions_router, prefix="/v1")
+api_router.include_router(stays_medical_router, prefix="/v1")
+api_router.include_router(portal_router, prefix="/v1")
 api_router.include_router(coupons_router, prefix="/v1")
 api_router.include_router(orders_router, prefix="/v1")
 api_router.include_router(wallet_router, prefix="/v1")

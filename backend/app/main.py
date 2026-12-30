@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.core.config import settings
-from app.core.database import close_db
+from app.core.database import close_db, ensure_performance_indexes
 from app.core.logging import setup_structured_logging
 from app.core.metrics import metrics
 from app.api.router import api_router
@@ -28,6 +28,7 @@ logger = logging.getLogger("bigchamp")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    await ensure_performance_indexes()
     logger.info("Bigchamp API operational lifecycle started")
     yield
     await close_db()

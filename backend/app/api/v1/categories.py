@@ -5,6 +5,7 @@ from bson import ObjectId
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from app.core.database import db
 from app.core.dependencies import get_current_admin
+from app.core.cache import cache_get, cache_set, cache_delete
 from app.schemas.product_schema import CategoryCreateRequest, CategoryUpdateRequest
 
 router = APIRouter(prefix="/categories", tags=["categories"])
@@ -46,6 +47,11 @@ async def ensure_default_categories():
 async def get_categories(
     active: Optional[bool] = Query(None, description="Filter by active status. If omitted, returns active categories for public."),
 ):
+    if active is None or active is True:
+        cached = await cache_get("categories:public")
+        if cached is not None:
+            return cached
+
     await ensure_default_categories()
     query = {}
     if active is not None:
@@ -62,6 +68,8 @@ async def get_categories(
         prod_count = await db.products.count_documents({"category": cat_name, "active": True})
         serialized["product_count"] = prod_count
         categories.append(serialized)
+    if active is None or active is True:
+        await cache_set("categories:public", categories, ttl_seconds=60)
     return categories
 
 
@@ -95,6 +103,7 @@ async def create_category(
     }
     result = await db.categories.insert_one(new_doc)
     created = await db.categories.find_one({"_id": result.inserted_id})
+    await cache_delete("categories:public")
     return serialize_doc(created)
 
 
@@ -146,6 +155,7 @@ async def update_category(
         {"$set": update_fields},
         return_document=True,
     )
+    await cache_delete("categories:public")
     return serialize_doc(updated)
 
 
@@ -164,6 +174,7 @@ async def delete_category(
     if prod_count > 0:
         # Prevent destructive delete of in-use category; soft-archive instead
         await db.categories.update_one({"_id": existing["_id"]}, {"$set": {"active": False, "updated_at": datetime.now(timezone.utc)}})
+        await cache_delete("categories:public")
         return {
             "message": f"Category '{cat_name}' has {prod_count} active product(s) and was archived rather than deleted.",
             "archived": True,
@@ -171,4 +182,5 @@ async def delete_category(
         }
 
     await db.categories.delete_one({"_id": existing["_id"]})
+    await cache_delete("categories:public")
     return {"message": f"Category '{cat_name}' successfully deleted", "deleted": True}

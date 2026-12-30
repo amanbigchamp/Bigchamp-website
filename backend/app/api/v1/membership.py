@@ -1,6 +1,11 @@
 """FastAPI endpoints for customer membership lifecycle (Phase 4.1)."""
+import base64
 from typing import Optional
+from bson import ObjectId
 from fastapi import APIRouter, Depends, Query, status
+from app.core.database import db
+from app.core.cache import cache_get, cache_set
+from app.services.storage_service import StorageService
 
 from app.core.dependencies import get_current_user
 from app.schemas.membership_schema import (
@@ -30,8 +35,11 @@ router = APIRouter(prefix="/membership", tags=["Membership"])
 )
 async def get_public_membership_settings():
     """Returns dynamic membership configuration, pricing, validity duration, and display text."""
+    cached = await cache_get("membership:settings")
+    if cached is not None:
+        return cached
     settings_obj = await get_membership_settings()
-    return {
+    data = {
         "enabled": settings_obj.enabled,
         "price_paise": settings_obj.price_paise,
         "price_inr": settings_obj.price_paise / 100.0,
@@ -44,6 +52,8 @@ async def get_public_membership_settings():
         "benefits": settings_obj.benefits,
         "version": settings_obj.version,
     }
+    await cache_set("membership:settings", data, ttl_seconds=60)
+    return data
 
 
 @router.get(
@@ -53,7 +63,14 @@ async def get_public_membership_settings():
 )
 async def get_membership_status(current_user: dict = Depends(get_current_user)):
     """Authoritative status, remaining days, and dynamic renewal eligibility."""
-    return await get_customer_membership_status(current_user["id"])
+    res = await get_customer_membership_status(current_user["id"])
+    user_doc = None
+    if ObjectId.is_valid(current_user["id"]):
+        user_doc = await db.users.find_one({"_id": ObjectId(current_user["id"])}, {"dob": 1, "live_photo": 1})
+    if user_doc:
+        res["dob"] = user_doc.get("dob")
+        res["live_photo"] = user_doc.get("live_photo")
+    return res
 
 
 @router.post(
@@ -67,6 +84,28 @@ async def initiate_purchase(
     current_user: dict = Depends(get_current_user),
 ):
     """Snapshots current dynamic price and duration, creates Razorpay test order, and initiates pending purchase."""
+    updates = {}
+    if payload.dob:
+        updates["dob"] = payload.dob.strip()
+    if payload.live_photo:
+        raw_photo = payload.live_photo.strip()
+        if raw_photo.startswith("data:image/"):
+            try:
+                header, b64data = raw_photo.split(",", 1)
+                img_bytes = base64.b64decode(b64data)
+                up = StorageService.upload_product_image(
+                    file_bytes=img_bytes,
+                    original_filename=f"member_{current_user['id']}.jpg",
+                    declared_mime="image/jpeg",
+                )
+                raw_photo = up.get("url") or up.get("secure_url") or up.get("path") or raw_photo
+            except Exception:
+                # Safe fallback: keep raw_photo if Cloudinary is unavailable
+                pass
+        updates["live_photo"] = raw_photo
+    if updates and ObjectId.is_valid(current_user["id"]):
+        await db.users.update_one({"_id": ObjectId(current_user["id"])}, {"$set": updates})
+
     return await initiate_membership_purchase(
         user_id=current_user["id"],
         idempotency_key=payload.idempotency_key,

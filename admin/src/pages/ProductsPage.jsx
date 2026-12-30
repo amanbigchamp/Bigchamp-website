@@ -69,14 +69,23 @@ export default function ProductsPage() {
   const [productForm, setProductForm] = useState({
     name: '',
     slug: '',
+    subtitle: '',
+    brand: 'BIGCHAMP',
     category: 'GEARS',
     sport: 'general',
     sku: '',
     price_rupees: '',
+    compare_at_price_rupees: '',
     member_price_rupees: '',
     stock: 0,
     description: '',
     image_url: '',
+    gallery_urls_text: '',
+    sizes_text: '',
+    colors_text: '',
+    highlights_text: '',
+    specifications_text: '',
+    shipping_info: '',
     is_cookey: false,
     featured: false,
     active: true,
@@ -237,14 +246,23 @@ export default function ProductsPage() {
     setProductForm({
       name: '',
       slug: '',
+      subtitle: '',
+      brand: 'BIGCHAMP',
       category: categories.length > 0 ? categories[0].name : 'GEARS',
       sport: 'general',
       sku: '',
       price_rupees: '',
+      compare_at_price_rupees: '',
       member_price_rupees: '',
       stock: 10,
       description: '',
       image_url: '',
+      gallery_urls_text: '',
+      sizes_text: '',
+      colors_text: '',
+      highlights_text: '',
+      specifications_text: '',
+      shipping_info: 'Free pan-India dispatch within 24 hours. 7-day easy replacement.',
       is_cookey: false,
       featured: false,
       active: true,
@@ -255,17 +273,32 @@ export default function ProductsPage() {
 
   const openEditProductModal = (prod) => {
     setEditingProduct(prod);
+    const imgs = Array.isArray(prod.images) ? prod.images : [];
+    const specsObj = prod.specifications && typeof prod.specifications === 'object' ? prod.specifications : {};
+    const specsText = Object.entries(specsObj)
+      .map(([k, v]) => `${k}: ${v}`)
+      .join('\n');
+
     setProductForm({
       name: prod.name || '',
       slug: prod.slug || '',
+      subtitle: prod.subtitle || '',
+      brand: prod.brand || 'BIGCHAMP',
       category: prod.category || 'GEARS',
       sport: prod.sport || 'general',
       sku: prod.sku || '',
       price_rupees: (prod.price_paise || 0) / 100,
+      compare_at_price_rupees: prod.compare_at_price_paise ? prod.compare_at_price_paise / 100 : '',
       member_price_rupees: prod.member_price_paise !== undefined ? prod.member_price_paise / 100 : '',
       stock: prod.stock !== undefined ? prod.stock : 0,
       description: prod.description || '',
-      image_url: (prod.images && prod.images.length > 0) ? prod.images[0] : '',
+      image_url: imgs.length > 0 ? imgs[0] : '',
+      gallery_urls_text: imgs.slice(1).join('\n'),
+      sizes_text: Array.isArray(prod.sizes) ? prod.sizes.join(', ') : '',
+      colors_text: Array.isArray(prod.colors) ? prod.colors.join(', ') : '',
+      highlights_text: Array.isArray(prod.highlights) ? prod.highlights.join('\n') : '',
+      specifications_text: specsText,
+      shipping_info: prod.shipping_info || '',
       is_cookey: Boolean(prod.is_cookey),
       featured: Boolean(prod.featured),
       active: prod.active !== false,
@@ -319,20 +352,63 @@ export default function ProductsPage() {
     try {
       setActionLoading(true);
       const pricePaise = Math.round(Number(productForm.price_rupees) * 100);
+      const compareAtPaise = productForm.compare_at_price_rupees
+        ? Math.round(Number(productForm.compare_at_price_rupees) * 100)
+        : undefined;
       const memberPricePaise = productForm.member_price_rupees
         ? Math.round(Number(productForm.member_price_rupees) * 100)
         : Math.round(pricePaise * 0.9);
 
+      const extraImages = (productForm.gallery_urls_text || '')
+        .split('\n')
+        .map((u) => u.trim())
+        .filter(Boolean);
+      const allImages = [
+        ...(productForm.image_url.trim() ? [productForm.image_url.trim()] : []),
+        ...extraImages,
+      ];
+      const sizes = (productForm.sizes_text || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const colors = (productForm.colors_text || '')
+        .split(',')
+        .map((c) => c.trim())
+        .filter(Boolean);
+      const highlights = (productForm.highlights_text || '')
+        .split('\n')
+        .map((h) => h.trim())
+        .filter(Boolean);
+      const specifications = {};
+      (productForm.specifications_text || '')
+        .split('\n')
+        .forEach((line) => {
+          const idx = line.indexOf(':');
+          if (idx > 0) {
+            const k = line.slice(0, idx).trim();
+            const v = line.slice(idx + 1).trim();
+            if (k && v) specifications[k] = v;
+          }
+        });
+
       const payload = {
         name: productForm.name.trim(),
+        subtitle: productForm.subtitle.trim(),
+        brand: productForm.brand.trim() || 'BIGCHAMP',
         category: productForm.category,
         sport: productForm.sport,
         sku: productForm.sku.trim() || undefined,
         price_paise: pricePaise,
+        compare_at_price_paise: compareAtPaise,
         member_price_paise: memberPricePaise,
         stock: Number(productForm.stock),
         description: productForm.description.trim(),
-        images: productForm.image_url.trim() ? [productForm.image_url.trim()] : [],
+        images: allImages,
+        sizes,
+        colors,
+        highlights,
+        specifications,
+        shipping_info: productForm.shipping_info.trim(),
         is_cookey: productForm.is_cookey,
         featured: productForm.featured,
         active: productForm.active,
@@ -887,9 +963,9 @@ export default function ProductsPage() {
           className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
           style={{ zIndex: 1000 }}
         >
-          <div className="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden my-8 border border-slate-200">
+          <div className="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden border border-slate-200 max-h-[90vh] flex flex-col">
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+            <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0 bg-white">
               <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
                 <Package className="w-5 h-5 text-primary-600" />
                 {editingProduct ? 'Edit Product' : 'Add New Product'}
@@ -903,7 +979,7 @@ export default function ProductsPage() {
             </div>
 
             {/* Modal Form */}
-            <form onSubmit={handleSaveProduct} className="p-6 space-y-4">
+            <form onSubmit={handleSaveProduct} className="p-6 space-y-4 overflow-y-auto flex-1">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-slate-700 mb-1">Product Title *</label>
@@ -1044,13 +1120,115 @@ export default function ProductsPage() {
                   />
                 </div>
 
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Compare-At / MRP Price (₹)
+                  </label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={productForm.compare_at_price_rupees}
+                    onChange={(e) => setProductForm({ ...productForm, compare_at_price_rupees: e.target.value })}
+                    placeholder="e.g. 5999"
+                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Brand</label>
+                  <input
+                    type="text"
+                    value={productForm.brand}
+                    onChange={(e) => setProductForm({ ...productForm, brand: e.target.value })}
+                    placeholder="BIGCHAMP"
+                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                  />
+                </div>
+
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Description</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Short Subtitle / Tagline</label>
+                  <input
+                    type="text"
+                    value={productForm.subtitle}
+                    onChange={(e) => setProductForm({ ...productForm, subtitle: e.target.value })}
+                    placeholder="e.g. Match-grade breathable performance gear for high-intensity training"
+                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Full Description</label>
                   <textarea
                     rows={3}
                     value={productForm.description}
                     onChange={(e) => setProductForm({ ...productForm, description: e.target.value })}
-                    placeholder="Provide materials, specs, warranty, or instructions..."
+                    placeholder="Provide detailed product story, materials, usage, warranty..."
+                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Sizes (comma-separated)
+                  </label>
+                  <input
+                    type="text"
+                    value={productForm.sizes_text}
+                    onChange={(e) => setProductForm({ ...productForm, sizes_text: e.target.value })}
+                    placeholder="S, M, L, XL (or UK 7, UK 8, UK 9)"
+                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Colors (comma-separated)
+                  </label>
+                  <input
+                    type="text"
+                    value={productForm.colors_text}
+                    onChange={(e) => setProductForm({ ...productForm, colors_text: e.target.value })}
+                    placeholder="Jet Black, Arctic White, Mint"
+                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Key Highlights / Features (one per line)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={productForm.highlights_text}
+                    onChange={(e) => setProductForm({ ...productForm, highlights_text: e.target.value })}
+                    placeholder={"4-way stretch moisture-wicking fabric\nReinforced flatlock seams\nOfficial Bigchamp embroidered crest"}
+                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Specifications (Key: Value per line)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={productForm.specifications_text}
+                    onChange={(e) => setProductForm({ ...productForm, specifications_text: e.target.value })}
+                    placeholder={"Material: 92% Polyester, 8% Elastane\nFit: Athletic Compression\nCare: Machine Wash Cold"}
+                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg font-mono text-xs"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Delivery &amp; Returns Note
+                  </label>
+                  <input
+                    type="text"
+                    value={productForm.shipping_info}
+                    onChange={(e) => setProductForm({ ...productForm, shipping_info: e.target.value })}
+                    placeholder="Free pan-India dispatch within 24 hours. 7-day easy replacement."
                     className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
                   />
                 </div>
@@ -1126,6 +1304,13 @@ export default function ProductsPage() {
                         value={productForm.image_url}
                         onChange={(e) => setProductForm({ ...productForm, image_url: e.target.value })}
                         placeholder="Or enter image URL (https://res.cloudinary.com/...)"
+                        className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white font-mono"
+                      />
+                      <textarea
+                        rows={2}
+                        value={productForm.gallery_urls_text}
+                        onChange={(e) => setProductForm({ ...productForm, gallery_urls_text: e.target.value })}
+                        placeholder="Additional gallery image URLs (one per line, optional)"
                         className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white font-mono"
                       />
                     </div>

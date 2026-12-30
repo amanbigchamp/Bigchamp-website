@@ -532,7 +532,7 @@ export default function MediaStudioPage() {
         </div>
       ) : (
         /* List Mode Table */
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+        <div className="bg-white rounded-xl border border-slate-200 overflow-x-auto shadow-sm">
           <table className="w-full text-left text-sm text-slate-600">
             <thead className="bg-slate-50 text-slate-500 text-xs uppercase font-bold border-b border-slate-200">
               <tr>

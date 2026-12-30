@@ -22,6 +22,12 @@ import {
   Search,
   Gift,
   Cookie,
+  Stethoscope,
+  Globe,
+  GraduationCap,
+  Shield,
+  Dumbbell,
+  Trophy,
 } from 'lucide-react';
 import { useAdminAuthStore } from '../../store/adminAuthStore';
 
@@ -47,8 +53,23 @@ export function AdminLayout() {
     navigate('/login');
   };
 
+  const isPortalMode = location.pathname.startsWith('/portal');
+
+  const portalNavSections = [
+    {
+      title: 'Aapki Bari Portal',
+      items: [
+        { label: 'All Aspirants', to: '/portal/profiles', icon: Users },
+        { label: 'Army & Defense', to: '/portal/army', icon: Shield },
+        { label: 'Athletes & Cricket', to: '/portal/athletes', icon: Dumbbell },
+        { label: 'Students & Study', to: '/portal/students', icon: GraduationCap },
+        { label: 'Supported Achievers', to: '/portal/achievers', icon: Trophy },
+      ],
+    },
+  ];
+
   // Logical grouping like Shopify / Stripe / Linear
-  const navSections = [
+  const websiteNavSections = [
     {
       title: 'Overview',
       items: [
@@ -69,15 +90,13 @@ export function AdminLayout() {
       items: [
         { label: 'Users', to: '/users', icon: Users },
         { label: 'Memberships', to: '/memberships', icon: ShieldCheck },
-        { label: 'Periodic Claims', to: '/claims', icon: Gift },
         { label: 'Cookies Draw', to: '/cookey', icon: Cookie },
-        { label: 'Partners', to: '/partners', icon: Building2 },
+        { label: 'Stay & Medical', to: '/stays-medical', icon: Stethoscope },
       ],
     },
     {
       title: 'Platform',
       items: [
-        { label: 'Banners', to: '/banners', icon: ImageIcon },
         { label: 'FAQs', to: '/faqs', icon: HelpCircle },
         { label: 'Settings', to: '/settings', icon: Settings },
       ],
@@ -94,10 +113,7 @@ export function AdminLayout() {
       coupons: 'Offers & Coupons',
       users: 'Users Directory',
       memberships: 'Memberships',
-      claims: 'Membership Periodic Claims',
       payments: 'Payments & Transactions',
-      partners: 'Partners',
-      banners: 'Promotional Banners',
       faqs: 'Frequently Asked Questions',
       settings: 'Settings & Business Rules',
       kyc: 'KYC Verification',
@@ -121,7 +137,7 @@ export function AdminLayout() {
 
       {/* Clean Admin Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 bg-white border-r border-slate-200/80 transition-all duration-200 ease-in-out lg:static flex flex-col justify-between shrink-0 shadow-xs lg:shadow-none ${
+        className={`fixed inset-y-0 left-0 z-50 bg-white border-r border-slate-200/80 transition-all duration-200 ease-in-out lg:sticky lg:top-0 lg:h-screen flex flex-col justify-between shrink-0 shadow-xs lg:shadow-none ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         } ${collapsed ? 'w-18' : 'w-60'}`}
       >
@@ -129,20 +145,15 @@ export function AdminLayout() {
           {/* Header & Logo */}
           <div className="h-14 px-4 flex items-center justify-between border-b border-slate-200/80 shrink-0">
             {!collapsed ? (
-              <Link to="/dashboard" className="flex items-center gap-2.5">
-                <img src="/assets/bigchamp-brand.svg" alt="BIGCHAMP" className="h-10 w-36 object-contain" />
-                <div className="flex items-center gap-1.5">
-                  <span className="font-semibold text-sm tracking-tight text-slate-900">
-                    Bigchamp
-                  </span>
-                  <span className="text-[10px] font-medium text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
-                    Admin
-                  </span>
-                </div>
+              <Link to="/dashboard" className="flex items-center gap-2 min-w-0">
+                <img src="/assets/bigchamp-wordmark.png" alt="Bigchamp" className="h-7 w-auto object-contain shrink-0" />
+                <span className="text-[10px] font-semibold text-slate-700 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded">
+                  Admin
+                </span>
               </Link>
             ) : (
               <Link to="/dashboard" className="mx-auto">
-                <img src="/assets/bigchamp-emblem.svg" alt="BIGCHAMP" className="h-8 w-auto object-contain" />
+                <img src="/assets/bigchamp-emblem.svg" alt="BIGCHAMP" className="h-7 w-7 object-contain" />
               </Link>
             )}
 
@@ -164,7 +175,7 @@ export function AdminLayout() {
 
           {/* Navigation Links */}
           <nav className="p-3 space-y-5 overflow-y-auto flex-1 custom-scrollbar">
-            {navSections.map((sec) => (
+            {(isPortalMode ? portalNavSections : websiteNavSections).map((sec) => (
               <div key={sec.title} className="space-y-1">
                 {!collapsed && (
                   <p className="px-2.5 text-[11px] font-medium uppercase tracking-wider text-slate-600 mb-1">
@@ -180,15 +191,19 @@ export function AdminLayout() {
                       onClick={() => setMobileOpen(false)}
                       title={collapsed ? item.label : undefined}
                       className={({ isActive }) =>
-                        `flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                        `flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                           isActive
-                            ? 'bg-amber-500/10 text-amber-900 font-semibold shadow-2xs'
-                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
+                            ? 'bg-slate-900 text-white font-semibold shadow-xs'
+                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                         } ${collapsed ? 'justify-center px-0' : ''}`
                       }
                     >
-                      <Icon className="w-4 h-4 shrink-0 text-slate-500 group-hover:text-slate-800" />
-                      {!collapsed && <span className="truncate">{item.label}</span>}
+                      {({ isActive }) => (
+                        <>
+                          <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-slate-500'}`} />
+                          {!collapsed && <span className="truncate">{item.label}</span>}
+                        </>
+                      )}
                     </NavLink>
                   );
                 })}
@@ -229,25 +244,62 @@ export function AdminLayout() {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header */}
-        <header className="h-14 bg-white border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
-          <div className="flex items-center gap-3">
+        <header className="h-14 bg-white border-b border-slate-200/80 px-3 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-30 shadow-2xs">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-1.5 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-md cursor-pointer"
+              aria-label="Open admin navigation"
+              className="lg:hidden p-2 -ml-1 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-md cursor-pointer shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="flex items-center gap-2 text-xs">
-              <span className="text-slate-600 font-medium">Bigchamp</span>
-              <span className="text-slate-400">/</span>
-              <span className="font-semibold text-slate-900">{formatBreadcrumb(currentPath)}</span>
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+              {/* Top-Level Mode Switcher: Website | Portal */}
+              <div className="inline-flex items-center p-1 rounded-xl bg-slate-100 border border-slate-200 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (isPortalMode) navigate('/dashboard');
+                  }}
+                  className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                    !isPortalMode
+                      ? 'bg-slate-900 text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <Globe className="w-3.5 h-3.5" /> Website
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!isPortalMode) navigate('/portal/profiles');
+                  }}
+                  className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                    isPortalMode
+                      ? 'bg-slate-900 text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <GraduationCap className="w-3.5 h-3.5" /> Portal
+                </button>
+              </div>
+
+              <div className="hidden md:flex items-center gap-2 text-xs">
+                <span className="text-slate-600 font-medium">
+                  {isPortalMode ? 'Aapki Bari Portal' : 'Bigchamp'}
+                </span>
+                <span className="text-slate-400">/</span>
+                <span className="font-semibold text-slate-900">
+                  {isPortalMode ? 'Aspirant Profiles' : formatBreadcrumb(currentPath)}
+                </span>
+              </div>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
             {/* Live Store link */}
             <a
-              href="http://localhost:4000/store"
+              href="http://localhost:4000/shop"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
@@ -259,9 +311,9 @@ export function AdminLayout() {
             <div className="h-4 w-px bg-slate-200 hidden sm:block" />
 
             {/* Status indicator */}
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/60 text-[11px] font-medium">
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/60 text-[11px] font-medium shrink-0">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              Operational
+              <span className="hidden min-[380px]:inline">Operational</span>
             </span>
           </div>
         </header>

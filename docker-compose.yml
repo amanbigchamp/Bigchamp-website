@@ -10,6 +10,14 @@ services:
     networks:
       - bigchamp-network
 
+  redis:
+    image: redis:7-alpine
+    container_name: bigchamp-redis
+    restart: unless-stopped
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    networks:
+      - bigchamp-network
+
   app:
     build:
       context: .
@@ -23,11 +31,13 @@ services:
       - "4000:4000"         # Customer Frontend Website & App
       - "4001:4001"         # Admin Console Portal
       - "4002:4002"         # Offline Partner Check-in Portal
+      - "4003:4003"         # Standalone Member Portal (Card No. + Email OTP)
     environment:
       - ENV=${ENV:-development}
       - PORT=${PORT:-4050}
       - MONGO_URI=${MONGO_URI:-mongodb+srv://anuraglawaniya0001_db_user:TUyWPN8p5Bj0Cm6x@cluster0.hhqvt0i.mongodb.net/?retryWrites=true&w=majority}
       - MONGO_DB_NAME=${MONGO_DB_NAME:-bigchamp}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
       - JWT_SECRET=${JWT_SECRET:-super_secret_jwt_key_bigchamp_dev_1234567890}
       - JWT_ALGORITHM=${JWT_ALGORITHM:-HS256}
       - ACCESS_TOKEN_EXPIRE_MINUTES=${ACCESS_TOKEN_EXPIRE_MINUTES:-15}
@@ -48,6 +58,7 @@ services:
       - uploads_data:/app/backend/uploads
     depends_on:
       - mongodb
+      - redis
     networks:
       - bigchamp-network
 

@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     PORT: int = 4050
     MONGO_URI: str = Field(..., description="MongoDB connection string")
     MONGO_DB_NAME: str = "bigchamp"
+    REDIS_URL: str = Field(default="redis://redis:6379/0", description="Redis URL for caching & rate limiting")
     JWT_SECRET: str = Field(..., description="Secret key for signing JWT tokens")
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15

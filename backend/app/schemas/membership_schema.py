@@ -94,6 +94,8 @@ class PublicMembershipSettingsResponse(BaseModel):
 
 class MembershipPurchaseInitiateRequest(BaseModel):
     idempotency_key: Optional[str] = Field(None, max_length=120)
+    dob: Optional[str] = Field(None, max_length=30)
+    live_photo: Optional[str] = Field(None, max_length=2000000)
 
 
 class MembershipPurchaseInitiateResponse(BaseModel):
@@ -155,6 +157,8 @@ class MembershipStatusResponse(BaseModel):
     total_periods_count: int = 0
     periods_history: List[MembershipPeriodHistoryItem] = Field(default_factory=list)
     qr_payload: Optional[str] = None
+    dob: Optional[str] = None
+    live_photo: Optional[str] = None
 
 
 class MembershipCancelRequest(BaseModel):

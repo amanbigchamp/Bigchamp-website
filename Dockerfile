@@ -1,11 +1,11 @@
 # Multi-stage Dockerfile: Bigchamp Backend & All Frontends in a Single Container
 
-# --- Stage 1: Build Customer Frontend ---
+# --- Stage 1: Build Customer Frontend (Modern Storefront) ---
 FROM node:20-alpine AS build-frontend
 WORKDIR /app
-COPY frontend/package*.json ./
+COPY frontend2/package*.json ./
 RUN npm install
-COPY frontend/ ./
+COPY frontend2/ ./
 RUN npm run build
 
 # --- Stage 2: Build Admin Console ---
@@ -22,6 +22,14 @@ WORKDIR /app
 COPY partner/package*.json ./
 RUN npm install
 COPY partner/ ./
+RUN npm run build
+
+# --- Stage 4: Build Member Portal ---
+FROM node:20-alpine AS build-member-portal
+WORKDIR /app
+COPY portal/package*.json ./
+RUN npm install
+COPY portal/ ./
 RUN npm run build
 
 # --- Stage 4: Unified Production Container ---
@@ -53,6 +61,7 @@ COPY backend/ /app/backend/
 
 # Copy built frontend distributions to Nginx directories
 COPY --from=build-frontend /app/dist /var/www/frontend
+COPY --from=build-member-portal /app/dist /var/www/member-portal
 COPY --from=build-admin /app/dist /var/www/admin
 COPY --from=build-partner /app/dist /var/www/partner
 
@@ -68,7 +77,7 @@ COPY docker/supervisord.conf /etc/supervisor/conf.d/bigchamp.conf
 # 4000: Customer Frontend
 # 4001: Admin Console
 # 4002: Partner Portal
-EXPOSE 80 443 4050 4000 4001 4002 4080
+EXPOSE 80 443 4050 4000 4001 4002 4003 4080
 
 # Start Supervisord to manage both Uvicorn and Nginx
 CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/supervisord.conf"]

@@ -28,7 +28,6 @@ export default function AdminDashboardPage() {
     total_orders: 0,
     total_payments: 0,
     total_products: 0,
-    total_partners: 0,
     total_coupons: 0,
   });
   const [loading, setLoading] = useState(false);
@@ -85,17 +84,6 @@ export default function AdminDashboardPage() {
         }
       } catch (e) {
         console.warn('Dashboard products fetch:', e);
-      }
-
-      // 5. Fetch Partners Count
-      try {
-        const partRes = await api.get('/partners/admin/list', { params: { limit: 100 } });
-        const paData = partRes.data || partRes;
-        if (Array.isArray(paData?.items)) {
-          setStats((prev) => ({ ...prev, total_partners: paData.items.length }));
-        }
-      } catch (e) {
-        console.warn('Dashboard partners fetch:', e);
       }
 
       // 6. Fetch Coupons Count
@@ -172,14 +160,6 @@ export default function AdminDashboardPage() {
       icon: Tag,
       count: stats.total_coupons,
       countLabel: 'Coupons',
-    },
-    {
-      title: 'Partner Facilities',
-      desc: 'Manage student hostels, dorms, and physio clinics.',
-      to: '/partners',
-      icon: Building2,
-      count: stats.total_partners,
-      countLabel: 'Facilities',
     },
     {
       title: 'VIP Passholders',

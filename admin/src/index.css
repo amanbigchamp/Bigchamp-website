@@ -3,13 +3,24 @@
 @tailwind utilities;
 
 @layer base {
+  html,
   body {
-    background:
-      radial-gradient(circle at 92% 8%, rgba(241, 229, 220, .5), transparent 24rem),
-      #f7f5ef;
-    color: #172d3f;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
+  }
+
+  @media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -44,51 +55,16 @@
   border-radius: 9999px;
 }
 
-:root {
-  --bc-paper: #f7f5ef;
-  --bc-white: #fffdf8;
-  --bc-ink: #172d3f;
-  --bc-muted: #697887;
-  --bc-line: #e3e4dc;
-  --bc-accent: #b56f50;
+/* Ensure all admin modals never clip above the top edge when taller than the viewport */
+.fixed.inset-0.items-center {
+  align-items: safe center;
+  overflow-y: auto;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
 }
-
-.bg-slate-50,
-.bg-slate-100,
-.bg-white {
-  background-color: var(--bc-white) !important;
-}
-
-.text-slate-900,
-.text-slate-800 {
-  color: var(--bc-ink) !important;
-}
-
-.text-slate-600,
-.text-slate-500,
-.text-slate-400 {
-  color: var(--bc-muted) !important;
-}
-
-.border-slate-200,
-.border-slate-200\/80 {
-  border-color: var(--bc-line) !important;
-}
-
-.bg-amber-500,
-.bg-primary-900,
-.bg-amber-500\/10 {
-  background-color: var(--bc-accent) !important;
-}
-
-.text-amber-500,
-.text-amber-900,
-.text-primary-900 {
-  color: var(--bc-accent) !important;
-}
-
-.rounded-lg,
-.rounded-xl,
-.rounded-2xl {
-  border-radius: 10px !important;
+.fixed.inset-0.items-center > * {
+  margin-top: auto;
+  margin-bottom: auto;
+  max-height: 92vh;
+  overflow-y: auto;
 }

@@ -92,12 +92,13 @@ async def get_claim_configuration() -> ClaimConfigurationSchema:
         # Convert rupees if needed
         if "claim_amount_rupees" not in val or val["claim_amount_rupees"] is None:
             val["claim_amount_rupees"] = round(val.get("claim_amount_paise", 10000) / 100.0, 2)
+        val["enabled"] = False
         return ClaimConfigurationSchema(**val)
 
     now = datetime.now(timezone.utc)
     default_config = ClaimConfigurationSchema(
         configuration_name="Standard VIP Member Periodic Reward",
-        enabled=True,
+        enabled=False,
         claim_amount_paise=10000,   # ₹100.00
         claim_amount_rupees=100.0,
         currency="INR",

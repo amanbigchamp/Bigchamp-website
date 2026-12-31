@@ -8,7 +8,7 @@ Is project mein Nginx reverse proxy aur multi-domain routing completely configur
 
 | Domain / Host | Destination | Internal Proxy / Path | Description |
 |---|---|---|---|
-| **`bigchamp.in`** & **`www.bigchamp.in`** | Customer Frontend | `/var/www/frontend` | Main E-Commerce & Sports Store (`frontend2`) |
+| **`bigchamp.in`**, **`www.bigchamp.in`**, **`bigchampindia.com`**, **`www.bigchampindia.com`** | Customer Frontend | `/var/www/frontend` | Main E-Commerce & Sports Store (`frontend2`) |
 | **`aapkibari.com`** & **`www.aapkibari.com`** | Aapki Bari Portal | `/var/www/member-portal` | National Aspirant & Scholarship Portal |
 | **`bcpanel.bigchamp.in`** | Admin Console | `/var/www/admin` | Operations & Customer Management Portal |
 | **`partner.bigchamp.in`** | Partner Portal | `/var/www/partner` | Offline Gym / Partner Check-in System |
@@ -29,7 +29,9 @@ Apne Domain DNS Provider (GoDaddy, Namecheap, Cloudflare, Hostinger, etc.) mein 
 | Type | Name / Host | Points to (Value) | TTL |
 |---|---|---|---|
 | **A** | `@` (bigchamp.in) | `Aapka_VPS_Public_IP` | Auto / 300s |
-| **A** | `www` | `Aapka_VPS_Public_IP` | Auto / 300s |
+| **A** | `www` (bigchamp.in) | `Aapka_VPS_Public_IP` | Auto / 300s |
+| **A** | `@` (bigchampindia.com) | `Aapka_VPS_Public_IP` | Auto / 300s |
+| **A** | `www` (bigchampindia.com) | `Aapka_VPS_Public_IP` | Auto / 300s |
 | **A** | `bcpanel` (bigchamp.in) | `Aapka_VPS_Public_IP` | Auto / 300s |
 | **A** | `partner` (bigchamp.in) | `Aapka_VPS_Public_IP` | Auto / 300s |
 | **A** | `@` (aapkibari.com) | `Aapka_VPS_Public_IP` | Auto / 300s |

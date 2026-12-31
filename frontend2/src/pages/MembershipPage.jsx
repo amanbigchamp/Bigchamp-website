@@ -8,12 +8,13 @@ import {
   CreditCard,
   Sparkles,
   QrCode,
-  Camera,
-  Upload,
-  RotateCcw,
   User as UserIcon,
-  Calendar,
+  ExternalLink,
+  Copy,
+  Check,
+  X,
 } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import { membershipApi, paymentApi } from '../services/apiClient';
 
 export default function MembershipPage({
@@ -28,6 +29,8 @@ export default function MembershipPage({
   const [paying, setPaying] = useState(false);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+  const [showFlashModal, setShowFlashModal] = useState(false);
+  const [copiedCard, setCopiedCard] = useState(false);
 
   // Member identity details required for Digital Card
   const [dob, setDob] = useState('');
@@ -200,6 +203,7 @@ export default function MembershipPage({
           },
         },
         handler: async (res) => {
+          const isFirstPurchase = !isActive && (status?.total_periods_count || 0) === 0;
           try {
             await membershipApi.verify({
               purchase_id: purchase.purchase_id,
@@ -211,6 +215,9 @@ export default function MembershipPage({
             setPaying(false);
             await loadData();
             if (onMembershipActivated) onMembershipActivated();
+            if (isFirstPurchase) {
+              setShowFlashModal(true);
+            }
           } catch (vErr) {
             setError(vErr.message || 'Membership verification failed.');
             setPaying(false);
@@ -299,29 +306,49 @@ export default function MembershipPage({
                   </div>
                 </div>
 
-                {/* Card Middle: Live Photo + Holder Info */}
-                <div className="flex items-center gap-4 mb-8 relative z-10">
-                  <div className="w-20 h-20 rounded-2xl overflow-hidden bg-white/10 border border-white/20 shrink-0 flex items-center justify-center">
-                    {livePhoto ? (
-                      <img src={livePhoto} alt="Member" className="w-full h-full object-cover" />
-                    ) : (
-                      <UserIcon className="w-8 h-8 text-white/40" />
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[10px] text-white/50 uppercase tracking-widest font-bold">
-                      Cardholder
-                    </p>
-                    <h3 className="font-display text-xl font-bold text-white truncate">
-                      {user?.full_name || user?.name || 'Guest Athlete'}
-                    </h3>
-                    <p className="text-xs font-mono text-emerald-300 mt-0.5">{cardNumber}</p>
-                    {dob && (
-                      <p className="text-[11px] text-white/70 mt-1">
-                        DOB: {new Date(dob).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+                {/* Card Middle: Live Photo + Holder Info + Individual Card QR */}
+                <div className="flex items-center justify-between gap-3 mb-8 relative z-10">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-white/10 border border-white/20 shrink-0 flex items-center justify-center">
+                      {livePhoto ? (
+                        <img src={livePhoto} alt="Member" className="w-full h-full object-cover" />
+                      ) : (
+                        <UserIcon className="w-8 h-8 text-white/40" />
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[10px] text-white/50 uppercase tracking-widest font-bold">
+                        Cardholder
                       </p>
-                    )}
+                      <h3 className="font-display text-lg sm:text-xl font-bold text-white truncate">
+                        {user?.full_name || user?.name || 'Guest Athlete'}
+                      </h3>
+                      <p className="text-xs font-mono text-emerald-300 mt-0.5 truncate">{cardNumber}</p>
+                      {dob && (
+                        <p className="text-[11px] text-white/70 mt-1">
+                          DOB: {new Date(dob).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+                        </p>
+                      )}
+                    </div>
                   </div>
+
+                  {isActive && (
+                    <div
+                      title={`Scan QR • ${cardNumber}`}
+                      className="bg-white p-1.5 rounded-xl shadow-lg shrink-0 flex flex-col items-center"
+                    >
+                      <QRCodeSVG
+                        value={status?.qr_payload || cardNumber}
+                        size={64}
+                        level="M"
+                        bgColor="#ffffff"
+                        fgColor="#0f172a"
+                      />
+                      <span className="text-[8px] font-mono font-bold text-slate-700 mt-0.5 tracking-tight">
+                        SCAN ID
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Card Bottom: Validity */}
@@ -413,6 +440,122 @@ export default function MembershipPage({
           </div>
         )}
       </section>
+
+      {/* First-Time Membership Activation Flash Modal */}
+      {showFlashModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+        >
+          <div className="relative w-full max-w-md rounded-3xl bg-white shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-300 my-auto">
+            {/* Top Tricolor / Emerald Celebration Strip */}
+            <div className="h-1.5 w-full bg-gradient-to-r from-[#FF9933] via-emerald-500 to-[#138808]" />
+
+            <button
+              type="button"
+              onClick={() => setShowFlashModal(false)}
+              aria-label="Close"
+              className="absolute top-4 right-4 p-1.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="p-6 sm:p-7 text-center space-y-5">
+              <div className="relative mx-auto w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center">
+                <span className="absolute inset-0 rounded-2xl bg-emerald-400/25 animate-ping" />
+                <Sparkles className="w-8 h-8 text-emerald-600 relative z-10" />
+              </div>
+
+              <div>
+                <span className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full mb-2">
+                  Membership Activated
+                </span>
+                <h2 className="font-display text-2xl font-bold text-[#1a1a21]">
+                  Welcome to Bigchamp!
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                  Your Digital Athlete Pass &amp; personal QR ID are now live.
+                </p>
+              </div>
+
+              {/* Card Number + Individual QR Preview */}
+              <div className="rounded-2xl bg-[#0f172a] text-white p-4 flex items-center justify-between gap-3 text-left">
+                <div className="min-w-0">
+                  <p className="text-[10px] uppercase tracking-widest text-white/50 font-bold">
+                    Your Card Number
+                  </p>
+                  <p className="font-mono text-sm font-bold text-emerald-300 mt-0.5 truncate">
+                    {cardNumber}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(cardNumber);
+                      setCopiedCard(true);
+                      setTimeout(() => setCopiedCard(false), 1800);
+                    }}
+                    className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-white/80 hover:text-white cursor-pointer"
+                  >
+                    {copiedCard ? (
+                      <>
+                        <Check className="w-3 h-3 text-emerald-400" /> Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3 h-3" /> Copy Card No.
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <div className="bg-white p-1.5 rounded-xl shrink-0">
+                  <QRCodeSVG
+                    value={status?.qr_payload || cardNumber}
+                    size={64}
+                    level="M"
+                    bgColor="#ffffff"
+                    fgColor="#0f172a"
+                  />
+                </div>
+              </div>
+
+              {/* Aapki Bari Portal Callout */}
+              <div className="rounded-2xl bg-gradient-to-br from-orange-50 via-white to-emerald-50 border border-slate-200 p-4 text-left space-y-2">
+                <p className="text-xs font-bold text-[#0A1F44]">
+                  Next Step: Go to Aapki Bari Portal
+                </p>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Sign in with your Card Number on <strong>Aapki Bari Portal</strong> to complete your aspirant profile, upload your Live Photo, and unlock scholarships &amp; support.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-2.5 pt-1">
+                <a
+                  href={
+                    typeof window !== 'undefined' && window.location.hostname === 'localhost'
+                      ? 'http://localhost:4003'
+                      : 'https://aapkibari.com'
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3.5 px-5 rounded-full bg-[#0A1F44] hover:bg-black text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-md transition"
+                >
+                  <span>Go to Aapki Bari Portal</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setShowFlashModal(false)}
+                  className="w-full py-2.5 rounded-full text-xs font-semibold text-slate-500 hover:text-[#1a1a21] cursor-pointer"
+                >
+                  Stay on Membership Card
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
